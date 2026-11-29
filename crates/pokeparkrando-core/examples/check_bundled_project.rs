@@ -1336,5 +1336,17 @@ fn build_config() -> BuildConfig {
             "FLOWER_ZONE_MAIN_AREA_GRANITE_DRIFBLIM_FAST_TRAVEL_POSITION".into(),
             BuildConfigValue::Integer(2),
         ),
+        (
+            "POKEPARK_ENTRANCE_MEADOW_ZONE_GATE_ZONE".into(),
+            BuildConfigValue::Integer(1),
+        ),
+        (
+            "POKEPARK_ENTRANCE_MEADOW_ZONE_GATE_AREA".into(),
+            BuildConfigValue::Integer(1),
+        ),
+        (
+            "POKEPARK_ENTRANCE_MEADOW_ZONE_GATE_POSITION".into(),
+            BuildConfigValue::Integer(0),
+        ),
     ])
 }
