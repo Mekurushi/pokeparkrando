@@ -1,7 +1,6 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use crate::Appkprk;
 use crate::bundled_project::BundledProject;
 use crate::entrance;
 use crate::error::{
@@ -13,6 +12,7 @@ use crate::original::{
 use crate::parkforge::{
     self, BuildConfig, BuildConfigValue, BuildDiagnostic, BuildProgress, GameId, RebuildProgress,
 };
+use crate::{Appkprk, Goal};
 
 pub enum PatchProgress {
     Preparing,
@@ -36,6 +36,13 @@ impl Patcher {
             (
                 "BATTLE_COUNT".to_owned(),
                 BuildConfigValue::Integer(appkprk.options().required_battle_count().cast_signed()),
+            ),
+            (
+                "GOAL".to_owned(),
+                BuildConfigValue::Integer(match appkprk.options().goal() {
+                    Goal::Mew => 0,
+                    Goal::Postgame => 1,
+                }),
             ),
             (
                 "EACH_ZONE".to_owned(),

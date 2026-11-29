@@ -45,6 +45,7 @@ fn main() -> ExitCode {
 fn build_config() -> BuildConfig {
     BuildConfig::from_iter([
         ("BATTLE_COUNT".into(), BuildConfigValue::Integer(5)),
+        ("GOAL".into(), BuildConfigValue::Integer(0)),
         ("EACH_ZONE".into(), BuildConfigValue::Boolean(true)),
         (
             "SKYGARDEN_PRISMA_COUNT".into(),
@@ -61,6 +62,18 @@ fn build_config() -> BuildConfig {
         (
             "TREEHOUSE_PIPLUP_SKYBALLOON_POSITION".into(),
             BuildConfigValue::Integer(0),
+        ),
+        (
+            "SKYGARDEN_PIPLUP_SKYBALLOON_ZONE".into(),
+            BuildConfigValue::Integer(2),
+        ),
+        (
+            "SKYGARDEN_PIPLUP_SKYBALLOON_AREA".into(),
+            BuildConfigValue::Integer(1),
+        ),
+        (
+            "SKYGARDEN_PIPLUP_SKYBALLOON_POSITION".into(),
+            BuildConfigValue::Integer(6),
         ),
         (
             "TREEHOUSE_MEADOW_PASSAGE_MEADOW_ZONE_CONNECTION_ZONE".into(),
