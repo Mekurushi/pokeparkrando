@@ -87,7 +87,6 @@ extern void run_double_dash_unlock_dialog(
     string success_dialog_id,
     string unlock_flag
 );
-extern void choose_fast_travel_destination(int param_1, int object_id, int current_destination);
 extern void show_message_box(int mode, string message_id);
 extern void show_npc_dialog(int param_1, string dialog_id);
 extern void show_npc_dialog_mode_0(int param_1, string dialog_id);
@@ -140,7 +139,6 @@ config int TREEHOUSE_GRANITE_DRIFBLIM_FAST_TRAVEL_POSITION;
 config int TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_ZONE;
 config int TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_AREA;
 config int TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_POSITION;
-
 
 void A02_Z01_INIT(int param_1){
 	int global_manager = get_module("GlobalManager");
@@ -592,6 +590,131 @@ void primeape_dialog(int param_1){
 
     rotate_object(object_id,0,0xb7,0);
     end_event_script(param_1);
+}
+
+void choose_fast_travel_destination(int param_1, int object_id, int current_destination){
+    int field_info = get_module("mnFieldInfo");
+    @syscall(0,0x15,0x28,field_info,0);
+    int global_manager = get_module("GlobalManager");
+
+    int option_count = 0;
+    int meeting_place_option = 0;
+    int meadow_option = 0;
+    int beach_option = 0;
+    int ice_option = 0;
+    int cavern_option = 0;
+    int magma_option = 0;
+    int haunted_option = 0;
+    int granite_option = 0;
+    int flower_option = 0;
+
+    if(current_destination != 0x15){
+        @syscall(0,0x15,0x29,field_info,"02_80000");
+        option_count = option_count + 1;
+        meeting_place_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0101FuwarideTaxiStop") == 1 &&
+        current_destination != 0xb
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80010");
+        option_count = option_count + 1;
+        meadow_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0301FuwarideTaxiStop") == 1 &&
+        current_destination != 0x1f
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80020");
+        option_count = option_count + 1;
+        beach_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0302FuwarideTaxiStop") == 1 &&
+        current_destination != 0x20
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80030");
+        option_count = option_count + 1;
+        ice_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0401FuwarideTaxiStop") == 1 &&
+        current_destination != 0x29
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80040");
+        option_count = option_count + 1;
+        cavern_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0402FuwarideTaxiStop") == 1 &&
+        current_destination != 0x2a
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80050");
+        option_count = option_count + 1;
+        magma_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0501FuwarideTaxiStop") == 1 &&
+        current_destination != 0x33
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80070");
+        option_count = option_count + 1;
+        haunted_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0601FuwarideTaxiStop") == 1 &&
+        current_destination != 0x3d
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80080");
+        option_count = option_count + 1;
+        granite_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0602FuwarideTaxiStop") == 1 &&
+        current_destination != 0x3e
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80090");
+        option_count = option_count + 1;
+        flower_option = option_count;
+    }
+
+    // adding a second close if there is no fast travel option available;
+    // because the list selection dialog implementation clamps list entry count to 2-10
+    // and even loosening the clamp breaks at 1 entry; so this is the best possible behavior right now
+    if(option_count == 0){
+        @syscall(0,0x15,0x29,field_info,"02_80100");
+    }
+    @syscall(0,0x15,0x29,field_info,"02_80100");
+    int selected_option = run_selection_dialog(0x62,0,"02_80130") + 1;
+    int destination = 99;
+    if(selected_option == meeting_place_option){
+        destination = 0x15;
+    }
+    else if(selected_option == meadow_option){
+        destination = 0xb;
+    }
+    else if(selected_option == beach_option){
+        destination = 0x1f;
+    }
+    else if(selected_option == ice_option){
+        destination = 0x20;
+    }
+    else if(selected_option == cavern_option){
+        destination = 0x29;
+    }
+    else if(selected_option == magma_option){
+        destination = 0x2a;
+    }
+    else if(selected_option == haunted_option){
+        destination = 0x33;
+    }
+    else if(selected_option == granite_option){
+        destination = 0x3d;
+    }
+    else if(selected_option == flower_option){
+        destination = 0x3e;
+    }
+    @syscall(0,0x15,0,global_manager,"rfFuwarideTaxi",destination);
 }
 
 void drifblim_dialog(int param_1){
