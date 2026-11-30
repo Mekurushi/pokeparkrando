@@ -261,6 +261,207 @@ void show_treehouse_unlock_scenes(int param_1){
 	}
 }
 
+void simple_npc_dialog(int param_1, int object_id, int sound_id, string dialog_id){
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
+    show_npc_dialog(param_1,dialog_id);
+    end_event_script(param_1);
+}
+
+// eA02_Z01_00
+void buneary_dialog(int param_1){
+    const int object_id = 0x38;
+    simple_npc_dialog(param_1,object_id,0x9b9,"21_10050");
+}
+
+// eA02_Z01_01
+void corphish_dialog(int param_1){
+    const int object_id = 0x39;
+    simple_npc_dialog(param_1,object_id,0xb3f,"21_10110");
+}
+
+// eA02_Z01_02
+void starly_dialog(int param_1){
+    const int object_id = 0x3a;
+    simple_npc_dialog(param_1,object_id,0xbe4,"21_10170");
+}
+
+// eA02_Z01_03
+void lotad_dialog(int param_1){
+    const int object_id = 0x3b;
+    simple_npc_dialog(param_1,object_id,0xaa9,"21_10230");
+}
+
+// eA02_Z01_04
+void eevee1_dialog(int param_1){
+    const int object_id = 0x3c;
+    simple_npc_dialog(param_1,object_id,0xd79,"21_10290");
+}
+
+// eA02_Z01_05
+void eevee2_dialog(int param_1){
+    const int object_id = 0x3d;
+    simple_npc_dialog(param_1,object_id,0x1094,"21_10350");
+}
+
+// eA02_Z01_06
+void teddiursa_dialog(int param_1){
+    const int object_id = 0x3e;
+    simple_npc_dialog(param_1,object_id,0x12b0,"21_10410");
+}
+
+// eA02_Z01_07
+void wynaut_dialog(int param_1){
+    const int object_id = 0x3f;
+    simple_npc_dialog(param_1,object_id,0xae5,"21_10470");
+}
+
+// eA02_Z01_08
+void eevee3_dialog(int param_1){
+    const int object_id = 0x40;
+    simple_npc_dialog(param_1,object_id,0xda6,"21_10530");
+}
+
+// eA02_Z01_09
+void eevee4_dialog(int param_1){
+    const int object_id = 0x41;
+    simple_npc_dialog(param_1,object_id,0xe0f,"21_10580");
+}
+
+// eA02_Z01_10
+void cranidos_dialog(int param_1){
+    const int object_id = 0x42;
+    simple_npc_dialog(param_1,object_id,0xfa4,"21_10630");
+}
+
+// eA02_Z01_11
+void torchic_dialog(int param_1){
+    const int object_id = 0x43;
+    simple_npc_dialog(param_1,object_id,0xce3,"21_10680");
+}
+
+// eA02_Z01_12
+void charmander_dialog(int param_1){
+    const int object_id = 0x44;
+    simple_npc_dialog(param_1,object_id,0x13cd,"21_10730");
+}
+
+// eA02_Z01_14
+void meowth_dialog(int param_1){
+    const int object_id = 0x46;
+    simple_npc_dialog(param_1,object_id,0x1085,"21_10820");
+}
+
+// eA02_Z01_15
+void riolu_dialog(int param_1){
+    const int object_id = 0x47;
+    simple_npc_dialog(param_1,object_id,0xa31,"21_10860");
+}
+
+// eA02_Z01_16
+void duskull_dialog(int param_1){
+    const int object_id = 0x48;
+    simple_npc_dialog(param_1,object_id,0xab8,"21_10900");
+}
+
+// eA02_Z01_18
+void skorupi_dialog(int param_1){
+    const int object_id = 0x4a;
+    simple_npc_dialog(param_1,object_id,0xac7,"21_10980");
+}
+
+// eA02_Z01_20
+void furret_dialog(int param_1){
+    const int object_id = 0x4c;
+    simple_npc_dialog(param_1,object_id,0x1283,"21_11040");
+}
+
+// eA02_Z01_21
+void budew_dialog(int param_1){
+    const int object_id = 0x4d;
+    simple_npc_dialog(param_1,object_id,0xfe0,"21_11070");
+}
+
+// eA02_Z01_22
+void eevee5_dialog(int param_1){
+    const int object_id = 0x4e;
+    simple_npc_dialog(param_1,object_id,0x13eb,"21_11100");
+}
+
+// eA02_Z01_23
+void eevee6_dialog(int param_1){
+    const int object_id = 0x4f;
+    simple_npc_dialog(param_1,object_id,0x95f,"21_11130");
+}
+
+// eA02_Z01_27
+void misdreavus_dialog(int param_1){
+    const int object_id = 0x53;
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xcd4,0,1.0,1.0);
+    show_npc_dialog(param_1,"21_60220");
+    end_event_script(param_1);
+}
+
+// eA02_Z01_32
+void chatot_dialog(int param_1){
+    const int object_id = 0x58;
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0x96e,0,1.0,1.0);
+    show_npc_dialog_mode_0(param_1,"21_11310");
+    // TODO: hint system or similar
+    end_event_script(param_1);
+}
+
+// eA02_Z01_33
+void unknown_npc1_dialog(int param_1){
+    const int object_id = 0x59;
+}
+
+// eA02_Z01_34
+void unknown_npc2_dialog(int param_1){
+    const int object_id = 0x5a;
+}
+
+// eA02_Z01_35
+void unknown_npc3_dialog(int param_1){
+    const int object_id = 0x5b;
+}
+
+// eA02_Z01_36
+void unknown_npc4_dialog(int param_1){
+    const int object_id = 0x5c;
+}
+
+// eA02_Z01_37
+void unknown_npc5_dialog(int param_1){
+    const int object_id = 0x5d;
+}
+
+// eA02_Z01_38
+void unknown_npc6_dialog(int param_1){
+    const int object_id = 0x5e;
+}
+
+// eA02_Z01_39
+void unknown_npc7_dialog(int param_1){
+    const int object_id = 0x5f;
+}
+
+// eA02_Z01_40
+void unknown_npc8_dialog(int param_1){
+    const int object_id = 0x60;
+}
+
+// eA02_Z01_29
 void ponyta_dialog(int param_1){
     int player_accessor = lock_player_and_get_accessor();
     int global_manager = get_module("GlobalManager");
@@ -354,6 +555,7 @@ void ponyta_dialog(int param_1){
     end_event_script(param_1);
 }
 
+// eA02_Z01_25
 void electabuzz_dialog(int param_1){
     int player_accessor = lock_player_and_get_accessor();
     int global_manager = get_module("GlobalManager");
@@ -433,6 +635,7 @@ void electabuzz_dialog(int param_1){
     end_event_script(param_1);
 }
 
+// eA02_Z01_30
 void bibarel_dialog(int param_1){
     int player_accessor = lock_player_and_get_accessor();
     int global_manager = get_module("GlobalManager");
@@ -512,6 +715,7 @@ void bibarel_dialog(int param_1){
     end_event_script(param_1);
 }
 
+// eA02_Z01_31
 void primeape_dialog(int param_1){
     int player_accessor = lock_player_and_get_accessor();
     int global_manager = get_module("GlobalManager");
@@ -717,6 +921,7 @@ void choose_fast_travel_destination(int param_1, int object_id, int current_dest
     @syscall(0,0x15,0,global_manager,"rfFuwarideTaxi",destination);
 }
 
+// eA02_Z01_28
 void drifblim_dialog(int param_1){
     int object_id = 0x54;
     int player_accessor = lock_player_and_get_accessor();
@@ -809,6 +1014,7 @@ void drifblim_dialog(int param_1){
     end_event_script(param_1);
 }
 
+// eA02_Z01_13
 void mime_jr_dialog(int param_1){
     lock_player_and_get_accessor();
     int global_manager = get_module("GlobalManager");
@@ -930,6 +1136,7 @@ void mime_jr_dialog(int param_1){
     end_event_script(param_1);
 }
 
+// eA02_Z01_17
 void abra_dialog(int param_1){
     lock_player_and_get_accessor();
     int event_script = get_module("EventScript");
@@ -1069,6 +1276,7 @@ void abra_dialog(int param_1){
     end_event_script(param_1);
 }
 
+// eA02_Z01_19
 void burmy_dialog(int param_1){
 	lock_player_and_get_accessor();
 	int event_script = get_module("EventScript");
@@ -1125,6 +1333,7 @@ void burmy_dialog(int param_1){
 	end_event_script(param_1);
 }
 
+// eA02_Z01_24
 void chikorita_dialog(int param_1){
 	lock_player_and_get_accessor();
 	const int object_id = 0x50;
@@ -1140,6 +1349,7 @@ void chikorita_dialog(int param_1){
 	end_event_script(param_1);
 }
 
+// eA02_Z01_26
 void piplup_dialog(int param_1){
 	lock_player_and_get_accessor();
 	int event_script = get_module("EventScript");
