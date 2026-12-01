@@ -408,6 +408,10 @@ fn build_config() -> BuildConfig {
             BuildConfigValue::Boolean(true),
         ),
         ("FPS_ENHANCEMENT".into(), BuildConfigValue::Boolean(true)),
+        ("HARDER_ENEMY_AI".into(), BuildConfigValue::Boolean(true)),
+        ("PATCHER_VERSION_MAJOR".into(), BuildConfigValue::Integer(1)),
+        ("PATCHER_VERSION_MINOR".into(), BuildConfigValue::Integer(2)),
+        ("PATCHER_VERSION_PATCH".into(), BuildConfigValue::Integer(5)),
         (
             "UNLOCK_FAST_TRAVEL_WITH_TAXI_STOP".into(),
             BuildConfigValue::Boolean(true),
