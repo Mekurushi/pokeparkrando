@@ -7,3 +7,15 @@ encoding = "bool"
 
 [FPS_ENHANCEMENT]
 encoding = "bool"
+
+[HARDER_ENEMY_AI]
+encoding = "bool"
+
+[PATCHER_VERSION_MAJOR]
+encoding = "u32"
+
+[PATCHER_VERSION_MINOR]
+encoding = "u32"
+
+[PATCHER_VERSION_PATCH]
+encoding = "u32"

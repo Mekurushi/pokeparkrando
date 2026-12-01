@@ -61,12 +61,34 @@ impl Patcher {
                 BuildConfigValue::Boolean(appkprk.options().fps_enhancement_patch()),
             ),
             (
+                "HARDER_ENEMY_AI".to_owned(),
+                BuildConfigValue::Boolean(appkprk.options().harder_enemy_ai()),
+            ),
+            (
                 "UNLOCK_FAST_TRAVEL_WITH_TAXI_STOP".to_owned(),
                 BuildConfigValue::Boolean(appkprk.options().unlock_fast_travel_with_taxi_stop()),
             ),
             (
                 "REMOVE_ERRAND_POWER_COMP_LOCATIONS".to_owned(),
                 BuildConfigValue::Boolean(appkprk.options().remove_errand_power_comp_locations()),
+            ),
+            (
+                "PATCHER_VERSION_MAJOR".to_owned(),
+                BuildConfigValue::Integer(
+                    env!("CARGO_PKG_VERSION_MAJOR").parse().unwrap_or_default(),
+                ),
+            ),
+            (
+                "PATCHER_VERSION_MINOR".to_owned(),
+                BuildConfigValue::Integer(
+                    env!("CARGO_PKG_VERSION_MINOR").parse().unwrap_or_default(),
+                ),
+            ),
+            (
+                "PATCHER_VERSION_PATCH".to_owned(),
+                BuildConfigValue::Integer(
+                    env!("CARGO_PKG_VERSION_PATCH").parse().unwrap_or_default(),
+                ),
             ),
         ]);
 

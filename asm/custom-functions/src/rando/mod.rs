@@ -40,7 +40,15 @@ static mut ARCHIPELAGO_TEXT_BUFFER: [u8; 0x200] = [0; 0x200];
 
 #[link_section = "data"]
 #[no_mangle]
-static mut PATCHER_VERSION: [u32; 3] = [0; 3];
+static mut PATCHER_VERSION_MAJOR: u32 = 0;
+
+#[link_section = "data"]
+#[no_mangle]
+static mut PATCHER_VERSION_MINOR: u32 = 0;
+
+#[link_section = "data"]
+#[no_mangle]
+static mut PATCHER_VERSION_PATCH: u32 = 0;
 
 #[link_section = "data"]
 #[no_mangle]
@@ -53,6 +61,15 @@ static mut IS_DEATH: bool = false;
 #[link_section = "data"]
 #[no_mangle]
 static mut FPS_ENHANCEMENT: bool = false;
+
+#[link_section = "data"]
+#[no_mangle]
+static mut HARDER_ENEMY_AI: bool = false;
+
+#[no_mangle]
+pub extern "C" fn ai_difficulty_request_wrapper() -> bool {
+    unsafe { HARDER_ENEMY_AI }
+}
 
 #[link_section = "data"]
 static mut FROM_RANDO: bool = false;
