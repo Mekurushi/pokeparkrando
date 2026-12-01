@@ -33,6 +33,8 @@ extern void despawn_debug_prisma(int object_id);
 extern void setup_player_for_zone();
 extern void update_npc_story_state(int param_1);
 extern void clear_wand_check();
+extern void show_message_box(int mode, string dialog_id);
+extern void restore_player_control();
 extern void spawn_object_if_missing(int object_id);
 extern void set_object_position(int object_id, int x, int y, int z);
 extern void set_object_rotation_instantly(int object_id, int x, int y, int z);
@@ -158,19 +160,38 @@ void do_unlock_scenes(int param_1){
     }
 }
 
-void set_chase_ai_path_state(int param_1){
+void SETITEMS(int param_1){
     int global_manager = get_module("GlobalManager");
-    // f0502DoorA is the flag for all doors; needs to be updated if this is changed
-    int doors_unlocked = @syscall(0,0x15,1,global_manager,"f0502DoorA");
-    if(doors_unlocked == 1){
-        @syscall(0,0x15,0x2d,param_1,5,2,5);
+    int object_manager = get_module("ObjectManager");
+
+    int has_dusknoir_prisma = @syscall(0,0x15,0x51,global_manager,0x4);
+    if(has_dusknoir_prisma != 0){
+        int bookshelf = @syscall(0,0x15,4,object_manager,0x4e22);
+        int bookshelf_accessor = @syscall(0,0x15,1,object_manager,bookshelf);
+        @syscall(0,0x15,0,bookshelf_accessor,3);
     }
+}
+
+void BOOKSHELF(int param_1){
+    int global_manager = get_module("GlobalManager");
+    lock_player_and_get_accessor();
+
+    int has_dusknoir_prisma = @syscall(0,0x15,0x51,global_manager,0x4);
+    if(has_dusknoir_prisma == 0){
+        show_message_box(1,"52_00470");
+    }
+    else{
+        show_message_box(1,"52_00471");
+    }
+
+    restore_player_control();
+    end_event_script(param_1);
 }
 
 void setup_field(int param_1){
     lock_player_and_get_accessor();
     setup_player_for_zone();
-    set_chase_ai_path_state(param_1);
+    SETITEMS(param_1);
     do_unlock_scenes(param_1);
     special_spawn_conditions(param_1);
     update_npc_story_state(param_1);
@@ -780,8 +801,91 @@ void power_competition_dialog_with_win_count_check(
     end_event_script(param_1);
 }
 
+void restore_paths(){
+    int object_manager = get_module("ObjectManager");
+    int global_manager = get_module("GlobalManager");
+    if(@syscall(0,0x15,1,global_manager,"f0502DoorA") == 0){
+        int object_handle_door_a = @syscall(0,0x15,0x4,object_manager,0x4e23);
+        int object_accessor_door_a = @syscall(0,0x15,0x1,object_manager,object_handle_door_a);
+        @syscall(0,0x15,0x0,object_accessor_door_a,0x0);
+
+        int object_handle_door_b = @syscall(0,0x15,0x4,object_manager,0x4e24);
+        int object_accessor_door_b = @syscall(0,0x15,0x1,object_manager,object_handle_door_b);
+        @syscall(0,0x15,0x0,object_accessor_door_b,0x0);
+
+        int object_handle_door_c = @syscall(0,0x15,0x4,object_manager,0x4e25);
+        int object_accessor_door_c = @syscall(0,0x15,0x1,object_manager,object_handle_door_c);
+        @syscall(0,0x15,0x0,object_accessor_door_c,0x0);
+
+        int object_handle_door_d = @syscall(0,0x15,0x4,object_manager,0x4e26);
+        int object_accessor_door_d = @syscall(0,0x15,0x1,object_manager,object_handle_door_d);
+        @syscall(0,0x15,0x0,object_accessor_door_d,0x0);
+
+        int object_handle_door_e = @syscall(0,0x15,0x4,object_manager,0x4e27);
+        int object_accessor_door_e = @syscall(0,0x15,0x1,object_manager,object_handle_door_e);
+        @syscall(0,0x15,0x0,object_accessor_door_e,0x0);
+
+        int object_handle_door_f = @syscall(0,0x15,0x4,object_manager,0x4e28);
+        int object_accessor_door_f = @syscall(0,0x15,0x1,object_manager,object_handle_door_f);
+        @syscall(0,0x15,0x0,object_accessor_door_f,0x0);
+
+        int object_handle_door_g = @syscall(0,0x15,0x4,object_manager,0x4e29);
+        int object_accessor_door_g = @syscall(0,0x15,0x1,object_manager,object_handle_door_g);
+        @syscall(0,0x15,0x0,object_accessor_door_g,0x0);
+
+        int object_handle_door_h = @syscall(0,0x15,0x4,object_manager,0x4e2A);
+        int object_accessor_door_h = @syscall(0,0x15,0x1,object_manager,object_handle_door_h);
+        @syscall(0,0x15,0x0,object_accessor_door_h,0x0);
+
+        int object_handle_door_i = @syscall(0,0x15,0x4,object_manager,0x4e2B);
+        int object_accessor_door_i = @syscall(0,0x15,0x1,object_manager,object_handle_door_i);
+        @syscall(0,0x15,0x0,object_accessor_door_i,0x0);   
+    }
+
+}
+
+void free_paths_for_chase(){
+    int object_manager = get_module("ObjectManager");
+    int object_handle_door_a = @syscall(0,0x15,0x4,object_manager,0x4e23);
+    int object_accessor_door_a = @syscall(0,0x15,0x1,object_manager,object_handle_door_a);
+    @syscall(0,0x15,0x0,object_accessor_door_a,0x1);
+
+    int object_handle_door_b = @syscall(0,0x15,0x4,object_manager,0x4e24);
+    int object_accessor_door_b = @syscall(0,0x15,0x1,object_manager,object_handle_door_b);
+    @syscall(0,0x15,0x0,object_accessor_door_b,0x1);
+
+    int object_handle_door_c = @syscall(0,0x15,0x4,object_manager,0x4e25);
+    int object_accessor_door_c = @syscall(0,0x15,0x1,object_manager,object_handle_door_c);
+    @syscall(0,0x15,0x0,object_accessor_door_c,0x1);
+
+    int object_handle_door_d = @syscall(0,0x15,0x4,object_manager,0x4e26);
+    int object_accessor_door_d = @syscall(0,0x15,0x1,object_manager,object_handle_door_d);
+    @syscall(0,0x15,0x0,object_accessor_door_d,0x1);
+
+    int object_handle_door_e = @syscall(0,0x15,0x4,object_manager,0x4e27);
+    int object_accessor_door_e = @syscall(0,0x15,0x1,object_manager,object_handle_door_e);
+    @syscall(0,0x15,0x0,object_accessor_door_e,0x1);
+
+    int object_handle_door_f = @syscall(0,0x15,0x4,object_manager,0x4e28);
+    int object_accessor_door_f = @syscall(0,0x15,0x1,object_manager,object_handle_door_f);
+    @syscall(0,0x15,0x0,object_accessor_door_f,0x1);
+
+    int object_handle_door_g = @syscall(0,0x15,0x4,object_manager,0x4e29);
+    int object_accessor_door_g = @syscall(0,0x15,0x1,object_manager,object_handle_door_g);
+    @syscall(0,0x15,0x0,object_accessor_door_g,0x1);
+
+    int object_handle_door_h = @syscall(0,0x15,0x4,object_manager,0x4e2A);
+    int object_accessor_door_h = @syscall(0,0x15,0x1,object_manager,object_handle_door_h);
+    @syscall(0,0x15,0x0,object_accessor_door_h,0x1);
+
+    int object_handle_door_i = @syscall(0,0x15,0x4,object_manager,0x4e2B);
+    int object_accessor_door_i = @syscall(0,0x15,0x1,object_manager,object_handle_door_i);
+    @syscall(0,0x15,0x0,object_accessor_door_i,0x1);
+}
+
 int start_power_competition(int param_1, int player_object_id, int enemy_object_id){
     store_pre_competition_state();
+    free_paths_for_chase();
     int global_manager = get_module("GlobalManager");
     int event_script = get_module("EventScript");
     int dispos_manager = get_module("DisposManager");
@@ -833,6 +937,7 @@ int start_power_competition(int param_1, int player_object_id, int enemy_object_
     @syscall(0,0x15,0xca,event_script,-1);
     @syscall(0,0x15,0xd7,event_script,enemy_object_id);
     restore_pre_competition_state(enemy_object_id);
+    restore_paths();
     return result;
 }
 

@@ -9,6 +9,25 @@ extern void despawn(int object_id);
 extern void complete_event();
 extern void set_object_position(int object_id, int x, int y, int z);
 extern void set_object_rotation_instantly(int object_id, int x, int y, int z);
+extern int lock_player_and_get_accessor();
+extern void show_message_box(int mode, string dialog_id);
+extern void restore_player_control();
+
+void BOOKSHELF(int param_1){
+    int global_manager = get_module("GlobalManager");
+    lock_player_and_get_accessor();
+
+    int has_dusknoir_prisma = @syscall(0,0x15,0x51,global_manager,0x4);
+    if(has_dusknoir_prisma == 0){
+        show_message_box(1,"52_00470");
+    }
+    else{
+        show_message_box(1,"52_00471");
+    }
+
+    restore_player_control();
+    end_event_script(param_1);
+}
 
 bool is_unlocked(int object_id){
     int dispos_manager = get_module("DisposManager");

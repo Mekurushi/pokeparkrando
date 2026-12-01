@@ -150,7 +150,6 @@ void do_unlock_scenes(int param_1){
 
 void setup_field(int param_1){
     set_rotating_bridge_state();
-    set_chase_ai_path_state();
     lock_player_and_get_accessor();
     setup_player_for_zone();
     do_unlock_scenes(param_1);
@@ -960,17 +959,6 @@ void power_competition_dialog_with_friendship_count_check(
     end_event_script(param_1);
 }
 
-void set_chase_ai_path_state(){
-    int global_manager = get_module("GlobalManager");
-    if(@syscall(0,0x15,1,global_manager,"fMap0601RotBridge") == 0){
-        @syscall(0,0x15,0x2d,global_manager,6,1,2);
-    }
-    else{
-        @syscall(0,0x15,0x2d,global_manager,6,1,5);
-    }
-
-}
-
 void set_rotating_bridge_state(){
     int global_manager = get_module("GlobalManager");
     int object_manager = get_module("ObjectManager");
@@ -1003,8 +991,6 @@ void restore_paths(){
 }
 
 void free_paths_for_chase(){
-    set_chase_ai_path_state();
-
     int object_manager = get_module("ObjectManager");
     int object_handle_fire = @syscall(0,0x15,0x4,object_manager,0x4e29);
     int object_accessor_fire = @syscall(0,0x15,0x1,object_manager,object_handle_fire);
