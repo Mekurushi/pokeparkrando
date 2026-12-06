@@ -54,6 +54,7 @@ extern void fade_out_sound(int sound_id);
 extern void travel_to(int zone, int area, int position);
 
 config int BATTLE_COUNT;
+config bool EACH_ZONE;
 config int FLOWER_ZONE_MAIN_AREA_RAYQUAZA_ATTRACTION_ID;
 
 config int FLOWER_ZONE_MAIN_AREA_MEADOW_DRIFBLIM_FAST_TRAVEL_ZONE;
@@ -823,10 +824,43 @@ bool is_bestfriend(int object_id){
 }
 
 bool is_location_checked(int object_id){
+    if(EACH_ZONE){
+        int global_manager = get_module("GlobalManager");
+        // Teddiursa
+        if(object_id == 0x1da){
+            return @syscall(0,0x15,0x6e,global_manager,13,1) != 0;
+        }
+        // Furret
+        if(object_id == 0x1d8){
+            return @syscall(0,0x15,0x6e,global_manager,13,2) != 0;
+        }
+        // Meditite
+        if(object_id == 0x1e1){
+            return @syscall(0,0x15,0x6d,global_manager,13,3) != 0;
+        }
+    }
     return is_bestfriend(object_id);
 }
 
 void check_location(int object_id){
+    if(EACH_ZONE){
+        int global_manager = get_module("GlobalManager");
+        // Teddiursa
+        if(object_id == 0x1da){
+            @syscall(0,0x15,0x6d,global_manager,13,1,1);
+            return;
+        }
+        // Furret
+        if(object_id == 0x1d8){
+            @syscall(0,0x15,0x6d,global_manager,13,2,1);
+            return;
+        }
+        // Meditite
+        if(object_id == 0x1e1){
+            @syscall(0,0x15,0x6d,global_manager,13,3,1);
+            return;
+        }
+    }
     set_bestfriend(object_id);
 }
 
