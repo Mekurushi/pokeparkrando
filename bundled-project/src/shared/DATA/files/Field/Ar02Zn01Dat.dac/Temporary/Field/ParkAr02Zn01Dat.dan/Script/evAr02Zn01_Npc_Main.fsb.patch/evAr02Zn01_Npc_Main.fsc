@@ -166,24 +166,6 @@ void A02_Z01_INIT(int param_1){
 	end_event_script(param_1);
 }
 
-void update_chase_ai_paths(){
-    int global_manager = get_module("GlobalManager");
-
-    // roadblocks will be temporarily opened for power competition and the chase ai paths will be initial set here
-    // because it is only resolved before the zone is actually loaded
-
-    // granite zone
-    if(@syscall(0,0x15,1,global_manager,"fMap0601RotBridge") == 0){
-        @syscall(0,0x15,0x2d,global_manager,6,1,2);
-    }
-    else{
-        @syscall(0,0x15,0x2d,global_manager,6,1,5);
-    }
-
-    // haunted zone
-    @syscall(0,0x15,0x2d,global_manager,5,2,4);
-}
-
 void update_gate_states(){
     int global_manager = get_module("GlobalManager");
     @syscall(0,0x15,0x2d,global_manager,5,2,4);

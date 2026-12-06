@@ -50,6 +50,7 @@ void MAIN(){
         if(load_new_file){
             @syscall(0,0x15,0x23,global_manager,1);
             @syscall(0,0x15,0x1e,global_manager,1);
+            update_chase_ai_paths();
         }
     }
 
@@ -57,4 +58,22 @@ void MAIN(){
     while(true){
         @pause(0);
     }
+}
+
+void update_chase_ai_paths(){
+    int global_manager = get_module("GlobalManager");
+
+    // roadblocks will be temporarily opened for power competition and the chase ai paths will be initial set here
+    // because it is only resolved before the zone is actually loaded
+
+    // granite zone
+    if(@syscall(0,0x15,1,global_manager,"fMap0601RotBridge") == 0){
+        @syscall(0,0x15,0x2d,global_manager,6,1,2);
+    }
+    else{
+        @syscall(0,0x15,0x2d,global_manager,6,1,5);
+    }
+
+    // haunted zone
+    @syscall(0,0x15,0x2d,global_manager,5,2,4);
 }
