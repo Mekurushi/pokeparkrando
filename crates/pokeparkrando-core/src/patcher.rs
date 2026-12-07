@@ -189,9 +189,15 @@ impl Patcher {
             destination: build_destination.clone(),
             source: Box::new(source),
         })?;
-        parkforge::rebuild_with_paths(&build_destination, destination_iso, |rebuild_progress| {
-            progress(PatchProgress::Rebuild(rebuild_progress));
-        })
+        let game_title = self.project.game_title();
+        parkforge::rebuild_with_paths(
+            &build_destination,
+            destination_iso,
+            self.project.disc_metadata(&game_title),
+            |rebuild_progress| {
+                progress(PatchProgress::Rebuild(rebuild_progress));
+            },
+        )
         .map_err(|source| BuildPatchError::Rebuild {
             destination: destination_iso.to_path_buf(),
             source: Box::new(source),

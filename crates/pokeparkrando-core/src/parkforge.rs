@@ -6,7 +6,7 @@ pub use parkforge::{
 };
 pub(crate) use parkforge::{
     BuildError, BuildPaths, CheckError, ExtractError, ExtractionProgress, IdentifyError,
-    ProjectConfig, ProjectError, RebuildError, SourceMount,
+    DiscMetadata, ProjectConfig, ProjectError, RebuildError, SourceMount,
 };
 
 #[allow(clippy::too_many_arguments)]
@@ -41,6 +41,7 @@ where
 pub(crate) fn rebuild_with_paths<P>(
     source: &Path,
     destination: &Path,
+    metadata: DiscMetadata<'_>,
     progress: P,
 ) -> Result<(), RebuildError>
 where
@@ -50,6 +51,7 @@ where
         RebuildPaths {
             source,
             destination_iso: destination,
+            metadata,
         },
         progress,
     )
