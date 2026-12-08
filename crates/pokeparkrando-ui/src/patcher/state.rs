@@ -8,6 +8,7 @@ pub(super) enum PatcherState {
     Ready {
         patcher: Arc<Patcher>,
         originals: Vec<OriginalStatus>,
+        selected_original: Option<GameId>,
     },
     Failed,
 }
@@ -37,6 +38,7 @@ impl PatcherState {
         let mut state = Self::Ready {
             patcher: Arc::new(patcher),
             originals: Vec::new(),
+            selected_original: None,
         };
         let failures = state.refresh_originals();
         Ok((state, failures))
@@ -51,7 +53,12 @@ impl PatcherState {
 
     pub(super) fn refresh_originals(&mut self) -> Vec<ReadinessFailure> {
         let mut failures = Vec::new();
-        if let Self::Ready { patcher, originals } = self {
+        if let Self::Ready {
+            patcher,
+            originals,
+            selected_original,
+        } = self
+        {
             *originals = patcher
                 .supported_game_ids()
                 .map(|game_id| {
@@ -72,6 +79,7 @@ impl PatcherState {
                     }
                 })
                 .collect();
+            reconcile_original_selection(originals, selected_original);
         }
         failures
     }
@@ -85,6 +93,33 @@ impl PatcherState {
 
     pub(super) fn is_ready(&self) -> bool {
         matches!(self, Self::Ready { .. })
+    }
+
+    pub(super) fn selected_original(&self) -> Option<&GameId> {
+        match self {
+            Self::Ready {
+                selected_original, ..
+            } => selected_original.as_ref(),
+            Self::Unavailable | Self::Failed => None,
+        }
+    }
+
+    pub(super) fn select_original(&mut self, game_id: &GameId) {
+        let Self::Ready {
+            originals,
+            selected_original,
+            ..
+        } = self
+        else {
+            return;
+        };
+
+        if originals
+            .iter()
+            .any(|original| original.game_id() == game_id && original.is_ready())
+        {
+            *selected_original = Some(game_id.clone());
+        }
     }
 }
 
@@ -100,4 +135,31 @@ impl OriginalStatus {
     pub(super) fn readiness(&self) -> OriginalStatusReadiness {
         self.readiness
     }
+
+    fn is_ready(&self) -> bool {
+        matches!(
+            self.readiness,
+            OriginalStatusReadiness::Available(OriginalReadiness::Ready)
+        )
+    }
+}
+
+fn reconcile_original_selection(
+    originals: &[OriginalStatus],
+    selected_original: &mut Option<GameId>,
+) {
+    if selected_original.as_ref().is_some_and(|selected| {
+        originals
+            .iter()
+            .any(|original| original.game_id() == selected && original.is_ready())
+    }) {
+        return;
+    }
+
+    let mut ready_originals = originals.iter().filter(|original| original.is_ready());
+    let only_ready = ready_originals.next();
+    *selected_original = match (only_ready, ready_originals.next()) {
+        (Some(original), None) => Some(original.game_id().clone()),
+        _ => None,
+    };
 }

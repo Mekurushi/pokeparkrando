@@ -16,6 +16,7 @@ pub(super) struct PatcherReady<'a> {
     originals: Vec<OriginalPresentation<'a>>,
     select_patch_file_enabled: bool,
     import_original_enabled: bool,
+    patch_action_enabled: bool,
 }
 
 pub(super) struct PatchFilePresentation<'a> {
@@ -28,7 +29,7 @@ pub(super) struct OriginalPresentation<'a> {
     game_id: &'a GameId,
     name: String,
     readiness: OriginalPresentationReadiness,
-    patch_enabled: bool,
+    selection: OriginalSelectionPresentation,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -37,6 +38,12 @@ pub(super) enum OriginalPresentationReadiness {
     Missing,
     Invalid,
     Unavailable,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) enum OriginalSelectionPresentation {
+    Unavailable,
+    Available { selected: bool, enabled: bool },
 }
 
 impl<'a> PatcherScreen<'a> {
@@ -63,9 +70,9 @@ impl<'a> PatcherScreen<'a> {
                                 |name| format!("{name} ({})", original.game_id()),
                             ),
                             readiness,
-                            patch_enabled: can_patch(
+                            selection: selection_presentation(
                                 readiness,
-                                patch_file.is_some(),
+                                state.selected_original() == Some(original.game_id()),
                                 actions_enabled,
                             ),
                         }
@@ -73,6 +80,11 @@ impl<'a> PatcherScreen<'a> {
                     .collect(),
                 select_patch_file_enabled: actions_enabled,
                 import_original_enabled: actions_enabled,
+                patch_action_enabled: patch_action_enabled(
+                    state.selected_original().is_some(),
+                    patch_file.is_some(),
+                    actions_enabled,
+                ),
             }),
         }
     }
@@ -93,6 +105,10 @@ impl<'a> PatcherReady<'a> {
 
     pub(super) fn import_original_enabled(&self) -> bool {
         self.import_original_enabled
+    }
+
+    pub(super) fn patch_action_enabled(&self) -> bool {
+        self.patch_action_enabled
     }
 }
 
@@ -133,8 +149,8 @@ impl OriginalPresentation<'_> {
         self.readiness
     }
 
-    pub(super) fn patch_enabled(&self) -> bool {
-        self.patch_enabled
+    pub(super) fn selection(&self) -> OriginalSelectionPresentation {
+        self.selection
     }
 }
 
@@ -149,10 +165,25 @@ impl From<OriginalStatusReadiness> for OriginalPresentationReadiness {
     }
 }
 
-fn can_patch(
-    readiness: OriginalPresentationReadiness,
+fn patch_action_enabled(
+    original_selected: bool,
     patch_file_selected: bool,
     actions_enabled: bool,
 ) -> bool {
-    actions_enabled && patch_file_selected && readiness == OriginalPresentationReadiness::Ready
+    actions_enabled && patch_file_selected && original_selected
+}
+
+fn selection_presentation(
+    readiness: OriginalPresentationReadiness,
+    selected: bool,
+    actions_enabled: bool,
+) -> OriginalSelectionPresentation {
+    if readiness == OriginalPresentationReadiness::Ready {
+        OriginalSelectionPresentation::Available {
+            selected,
+            enabled: actions_enabled,
+        }
+    } else {
+        OriginalSelectionPresentation::Unavailable
+    }
 }

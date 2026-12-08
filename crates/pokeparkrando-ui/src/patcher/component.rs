@@ -86,15 +86,16 @@ impl PatcherComponent {
         match action {
             PatcherAction::ImportOriginal => self.choose_original(context),
             PatcherAction::SelectPatchFile => self.choose_patch_file(),
-            PatcherAction::Patch(game_id) => self.choose_patch_destination(game_id, context),
+            PatcherAction::SelectOriginal(game_id) => {
+                self.state.select_original(&game_id);
+                None
+            }
+            PatcherAction::CreatePatch => self.choose_patch_destination(context),
         }
     }
 
-    fn choose_patch_destination(
-        &mut self,
-        game_id: pokeparkrando_core::GameId,
-        context: &egui::Context,
-    ) -> Option<PatcherEvent> {
+    fn choose_patch_destination(&mut self, context: &egui::Context) -> Option<PatcherEvent> {
+        let game_id = self.state.selected_original()?.clone();
         let patch_file = self.patch_file.as_ref()?;
         let patcher = self.state.patcher_handle()?;
         let stem = patch_file.path().file_stem().map_or_else(

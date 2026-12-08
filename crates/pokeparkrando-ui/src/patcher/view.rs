@@ -1,11 +1,14 @@
 use eframe::egui;
 
-use super::presentation::{OriginalPresentationReadiness, PatcherReady, PatcherScreen};
+use super::presentation::{
+    OriginalPresentationReadiness, OriginalSelectionPresentation, PatcherReady, PatcherScreen,
+};
 
 pub(super) enum PatcherAction {
     ImportOriginal,
     SelectPatchFile,
-    Patch(pokeparkrando_core::GameId),
+    SelectOriginal(pokeparkrando_core::GameId),
+    CreatePatch,
 }
 
 pub(super) struct PatcherView<'a> {
@@ -85,7 +88,7 @@ impl<'a> PatcherView<'a> {
             .num_columns(3)
             .show(ui, |ui| {
                 for original in ready.originals() {
-                    let _game = ui.label(original.name());
+                    let game_label = ui.label(original.name());
                     match original.readiness() {
                         OriginalPresentationReadiness::Ready => {
                             let _status = ui.label("Ready");
@@ -101,15 +104,30 @@ impl<'a> PatcherView<'a> {
                                 ui.colored_label(ui.visuals().error_fg_color, "Unavailable");
                         }
                     }
-                    if ui
-                        .add_enabled(original.patch_enabled(), egui::Button::new("Patch..."))
-                        .clicked()
-                    {
-                        action = Some(PatcherAction::Patch(original.game_id().clone()));
+                    match original.selection() {
+                        OriginalSelectionPresentation::Available { selected, enabled } => {
+                            if ui
+                                .add_enabled(enabled, egui::RadioButton::new(selected, "Use"))
+                                .labelled_by(game_label.id)
+                                .clicked()
+                            {
+                                action =
+                                    Some(PatcherAction::SelectOriginal(original.game_id().clone()));
+                            }
+                        }
+                        OriginalSelectionPresentation::Unavailable => {
+                            let _empty = ui.label("");
+                        }
                     }
                     ui.end_row();
                 }
             });
+        if ui
+            .add_enabled(ready.patch_action_enabled(), egui::Button::new("Patch..."))
+            .clicked()
+        {
+            action = Some(PatcherAction::CreatePatch);
+        }
         let _separator = ui.separator();
         action
     }
