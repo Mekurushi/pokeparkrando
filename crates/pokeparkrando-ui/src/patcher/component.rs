@@ -9,6 +9,7 @@ use rfd::FileDialog;
 use super::import::{ImportEvent, ImportFailure, ImportOutcome, ImportProgressView, ImportState};
 use super::patch::{PatchEvent, PatchFailure, PatchOutcome, PatchProgressView, PatchState};
 use super::patch_file::PatchFileState;
+use super::presentation::PatcherScreen;
 use super::state::{PatcherState, ReadinessFailure};
 use super::view::{PatcherAction, PatcherView};
 
@@ -68,8 +69,8 @@ impl PatcherComponent {
             .map(PatcherEvent::Error)
             .or_else(|| self.poll_import())
             .or_else(|| self.poll_patch());
-        let action =
-            PatcherView::new(&self.state, self.patch_file.as_ref()).show(ui, !self.is_busy());
+        let screen = PatcherScreen::project(&self.state, self.patch_file.as_ref(), !self.is_busy());
+        let action = PatcherView::new(&screen).show(ui);
         if self.state.is_ready() {
             ImportProgressView::new(&self.import).show(ui);
             PatchProgressView::new(&self.patch).show(ui);
