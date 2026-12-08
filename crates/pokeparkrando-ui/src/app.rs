@@ -1,4 +1,5 @@
 use crate::APP_TITLE;
+use crate::close_guard::CloseGuard;
 use crate::error::ErrorComponent;
 use crate::patcher::{PatcherComponent, PatcherEvent};
 use crate::updater::{UpdaterComponent, UpdaterEvent};
@@ -10,6 +11,7 @@ pub(crate) struct PokeparkRandoApp {
     patcher: PatcherComponent,
     updater: UpdaterComponent,
     errors: ErrorComponent,
+    close_guard: CloseGuard,
 }
 
 impl PokeparkRandoApp {
@@ -21,6 +23,7 @@ impl PokeparkRandoApp {
             patcher,
             updater: UpdaterComponent::default(),
             errors: ErrorComponent::default(),
+            close_guard: CloseGuard::default(),
         }
     }
 
@@ -95,6 +98,7 @@ impl eframe::App for PokeparkRandoApp {
             self.handle_updater_event(event, ui.ctx());
         }
         self.errors.show(ui.ctx());
+        self.close_guard.show(ui.ctx(), self.patcher.activity());
     }
 
     fn save(&mut self, storage: &mut dyn Storage) {

@@ -6,4 +6,4 @@ mod presentation;
 mod state;
 mod view;
 
-pub(crate) use component::{PatcherComponent, PatcherError, PatcherEvent};
+pub(crate) use component::{PatcherActivity, PatcherComponent, PatcherError, PatcherEvent};

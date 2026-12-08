@@ -25,6 +25,12 @@ pub(crate) enum PatcherEvent {
     Error(PatcherError),
 }
 
+#[derive(Clone, Copy)]
+pub(crate) enum PatcherActivity {
+    ImportingOriginal,
+    CreatingPatchedIso,
+}
+
 pub(crate) enum PatcherError {
     Load(pokeparkrando_core::BundledProjectError),
     Readiness {
@@ -59,7 +65,17 @@ impl PatcherComponent {
     }
 
     pub(crate) fn is_busy(&self) -> bool {
-        self.import.is_importing() || self.patch.is_patching()
+        self.activity().is_some()
+    }
+
+    pub(crate) fn activity(&self) -> Option<PatcherActivity> {
+        if self.patch.is_patching() {
+            Some(PatcherActivity::CreatingPatchedIso)
+        } else if self.import.is_importing() {
+            Some(PatcherActivity::ImportingOriginal)
+        } else {
+            None
+        }
     }
 
     pub(crate) fn show(&mut self, ui: &mut egui::Ui) -> Option<PatcherEvent> {

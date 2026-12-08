@@ -1,6 +1,7 @@
 use eframe::egui;
 
 mod app;
+mod close_guard;
 mod error;
 mod patcher;
 mod ui;
