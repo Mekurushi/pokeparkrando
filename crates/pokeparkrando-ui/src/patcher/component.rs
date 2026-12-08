@@ -90,7 +90,7 @@ impl PatcherComponent {
                 self.state.select_original(&game_id);
                 None
             }
-            PatcherAction::CreatePatch => self.choose_patch_destination(context),
+            PatcherAction::CreatePatchedIso => self.choose_patch_destination(context),
         }
     }
 
