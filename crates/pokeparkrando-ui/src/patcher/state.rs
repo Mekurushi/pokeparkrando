@@ -91,10 +91,6 @@ impl PatcherState {
         }
     }
 
-    pub(super) fn is_ready(&self) -> bool {
-        matches!(self, Self::Ready { .. })
-    }
-
     pub(super) fn selected_original(&self) -> Option<&GameId> {
         match self {
             Self::Ready {

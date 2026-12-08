@@ -1,9 +1,11 @@
 use eframe::egui;
 
 use super::presentation::{
-    OriginalPresentationReadiness, OriginalSelectionPresentation, PatchActionBlockReason,
-    PatcherReady, PatcherScreen, PatcherStep,
+    ImportPresentation, OperationProgress, OriginalPresentationReadiness,
+    OriginalSelectionPresentation, OutputPresentation, PatchActionBlockReason, PatcherReady,
+    PatcherScreen, PatcherStep, ProgressUnit,
 };
+use crate::ui::progress_fraction;
 
 pub(super) enum PatcherAction {
     ImportOriginal,
@@ -94,14 +96,18 @@ impl<'a> PatcherView<'a> {
                 "Imported originals are stored in the workspace and can be reused for future patches",
             );
             ui.add_space(4.0);
-            if ui
-                .add_enabled(
-                    ready.import_original_enabled(),
-                    egui::Button::new("Import original ISO..."),
-                )
-                .clicked()
-            {
-                action = Some(PatcherAction::ImportOriginal);
+            match ready.import() {
+                ImportPresentation::Idle { action_enabled } => {
+                    if ui
+                        .add_enabled(*action_enabled, egui::Button::new("Import original ISO..."))
+                        .clicked()
+                    {
+                        action = Some(PatcherAction::ImportOriginal);
+                    }
+                }
+                ImportPresentation::Running(progress) => {
+                    Self::show_operation_progress(ui, progress);
+                }
             }
             ui.add_space(4.0);
             let _statuses = egui::Grid::new("original-readiness")
@@ -156,30 +162,65 @@ impl<'a> PatcherView<'a> {
                 3,
                 "Create patched ISO",
                 ready.active_step() == PatcherStep::Output,
-                None,
+                match ready.output() {
+                    OutputPresentation::Running(_) => Some("In progress"),
+                    OutputPresentation::Completed { .. } => Some("Complete"),
+                    OutputPresentation::Blocked(_) | OutputPresentation::Ready => None,
+                },
             );
-            match ready.patch_action_block_reason() {
-                Some(reason) => {
-                    let _guidance = ui.weak(Self::blocked_reason_text(reason));
+            match ready.output() {
+                OutputPresentation::Blocked(reason) => {
+                    let _guidance = ui.weak(Self::blocked_reason_text(*reason));
+                    ui.add_space(4.0);
+                    let _button = ui.add_enabled(false, egui::Button::new("Create patched ISO..."));
                 }
-                None => {
+                OutputPresentation::Ready => {
                     let _guidance = ui.label(
                         "Create a patched ISO using the selected patch file and original game",
                     );
+                    ui.add_space(4.0);
+                    if ui.button("Create patched ISO...").clicked() {
+                        action = Some(PatcherAction::CreatePatchedIso);
+                    }
                 }
-            }
-            ui.add_space(4.0);
-            if ui
-                .add_enabled(
-                    ready.patch_action_enabled(),
-                    egui::Button::new("Create patched ISO..."),
-                )
-                .clicked()
-            {
-                action = Some(PatcherAction::CreatePatchedIso);
+                OutputPresentation::Running(progress) => {
+                    Self::show_operation_progress(ui, progress);
+                    let _guidance = ui.weak("Keep this application open until patching finishes");
+                }
+                OutputPresentation::Completed { destination } => {
+                    let _message = ui.strong("Patched ISO created successfully");
+                    let _destination = ui.monospace(destination.display().to_string());
+                }
             }
         });
         action
+    }
+
+    fn show_operation_progress(ui: &mut egui::Ui, progress: &OperationProgress) {
+        match progress {
+            OperationProgress::Indeterminate { label } => {
+                let _status = ui.horizontal(|ui| {
+                    let _spinner = ui.spinner();
+                    let _label = ui.label(*label);
+                });
+            }
+            OperationProgress::Determinate {
+                label,
+                completed,
+                total,
+                unit,
+            } => {
+                let value = progress_fraction(*completed, *total);
+                let text = match unit {
+                    ProgressUnit::Bytes => {
+                        format!("{label}: {completed} / {total} bytes")
+                    }
+                    ProgressUnit::Items => format!("{label}: {completed} / {total}"),
+                    ProgressUnit::Percent => format!("{label}: {completed}% / {total}%"),
+                };
+                let _progress = ui.add(egui::ProgressBar::new(value).text(text));
+            }
+        }
     }
 
     fn show_step_heading(

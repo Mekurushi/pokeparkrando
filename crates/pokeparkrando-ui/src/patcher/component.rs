@@ -6,8 +6,8 @@ use std::thread;
 use eframe::egui;
 use rfd::FileDialog;
 
-use super::import::{ImportEvent, ImportFailure, ImportOutcome, ImportProgressView, ImportState};
-use super::patch::{PatchEvent, PatchFailure, PatchOutcome, PatchProgressView, PatchState};
+use super::import::{ImportEvent, ImportFailure, ImportOutcome, ImportState};
+use super::patch::{PatchEvent, PatchFailure, PatchOutcome, PatchState};
 use super::patch_file::PatchFileState;
 use super::presentation::PatcherScreen;
 use super::state::{PatcherState, ReadinessFailure};
@@ -69,12 +69,13 @@ impl PatcherComponent {
             .map(PatcherEvent::Error)
             .or_else(|| self.poll_import())
             .or_else(|| self.poll_patch());
-        let screen = PatcherScreen::project(&self.state, self.patch_file.as_ref(), !self.is_busy());
+        let screen = PatcherScreen::project(
+            &self.state,
+            self.patch_file.as_ref(),
+            &self.import,
+            &self.patch,
+        );
         let action = PatcherView::new(&screen).show(ui);
-        if self.state.is_ready() {
-            ImportProgressView::new(&self.import).show(ui);
-            PatchProgressView::new(&self.patch).show(ui);
-        }
         event.or_else(|| action.and_then(|action| self.handle_action(action, ui.ctx())))
     }
 
@@ -88,6 +89,7 @@ impl PatcherComponent {
             PatcherAction::SelectPatchFile => self.choose_patch_file(),
             PatcherAction::SelectOriginal(game_id) => {
                 self.state.select_original(&game_id);
+                self.patch.reset();
                 None
             }
             PatcherAction::CreatePatchedIso => self.choose_patch_destination(context),
@@ -159,6 +161,7 @@ impl PatcherComponent {
         match PatchFileState::read(path) {
             Ok(patch_file) => {
                 self.patch_file = Some(patch_file);
+                self.patch.reset();
                 None
             }
             Err(error) => Some(PatcherEvent::Error(PatcherError::ReadPatchFile(error))),
@@ -188,6 +191,7 @@ impl PatcherComponent {
 
         match worker {
             Ok(worker) => {
+                self.patch.reset();
                 self.import.begin(receiver);
                 drop(worker);
                 None

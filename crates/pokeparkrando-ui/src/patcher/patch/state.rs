@@ -32,6 +32,12 @@ pub(in crate::patcher) enum PatchFailure {
 }
 
 impl PatchState {
+    pub(in crate::patcher) fn reset(&mut self) {
+        if !self.is_patching() {
+            *self = Self::Idle;
+        }
+    }
+
     pub(in crate::patcher) fn begin(&mut self, receiver: Receiver<PatchEvent>) {
         *self = Self::Patching {
             receiver,

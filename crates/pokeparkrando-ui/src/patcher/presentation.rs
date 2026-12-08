@@ -1,7 +1,12 @@
 use std::path::Path;
 
-use pokeparkrando_core::{GameId, OriginalReadiness};
+use pokeparkrando_core::{
+    BuildProgress, GameId, ImportOriginalProgress, OriginalReadiness, PatchProgress,
+    RebuildProgress,
+};
 
+use super::import::ImportState;
+use super::patch::PatchState;
 use super::patch_file::PatchFileState;
 use super::state::{OriginalStatusReadiness, PatcherState};
 
@@ -17,8 +22,8 @@ pub(super) struct PatcherReady<'a> {
     active_step: PatcherStep,
     original_selected: bool,
     select_patch_file_enabled: bool,
-    import_original_enabled: bool,
-    patch_action_block_reason: Option<PatchActionBlockReason>,
+    import: ImportPresentation,
+    output: OutputPresentation<'a>,
 }
 
 pub(super) struct PatchFilePresentation<'a> {
@@ -63,11 +68,43 @@ pub(super) enum PatchActionBlockReason {
     Busy,
 }
 
+pub(super) enum ImportPresentation {
+    Idle { action_enabled: bool },
+    Running(OperationProgress),
+}
+
+pub(super) enum OutputPresentation<'a> {
+    Blocked(PatchActionBlockReason),
+    Ready,
+    Running(OperationProgress),
+    Completed { destination: &'a Path },
+}
+
+pub(super) enum OperationProgress {
+    Indeterminate {
+        label: &'static str,
+    },
+    Determinate {
+        label: &'static str,
+        completed: u64,
+        total: u64,
+        unit: ProgressUnit,
+    },
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum ProgressUnit {
+    Bytes,
+    Items,
+    Percent,
+}
+
 impl<'a> PatcherScreen<'a> {
     pub(super) fn project(
         state: &'a PatcherState,
         patch_file: Option<&'a PatchFileState>,
-        actions_enabled: bool,
+        import: &'a ImportState,
+        patch: &'a PatchState,
     ) -> Self {
         match state {
             PatcherState::Unavailable => Self::Unavailable,
@@ -75,6 +112,7 @@ impl<'a> PatcherScreen<'a> {
             PatcherState::Ready { .. } => {
                 let patch_file_selected = patch_file.is_some();
                 let original_selected = state.selected_original().is_some();
+                let actions_enabled = !import.is_importing() && !patch.is_patching();
                 Self::Ready(PatcherReady {
                     patch_file: patch_file.map(PatchFilePresentation::from),
                     originals: state
@@ -98,11 +136,17 @@ impl<'a> PatcherScreen<'a> {
                             }
                         })
                         .collect(),
-                    active_step: active_step(patch_file_selected, original_selected),
+                    active_step: active_step(
+                        patch_file_selected,
+                        original_selected,
+                        import.is_importing(),
+                        patch.is_patching() || patch.completed_destination().is_some(),
+                    ),
                     original_selected,
                     select_patch_file_enabled: actions_enabled,
-                    import_original_enabled: actions_enabled,
-                    patch_action_block_reason: patch_action_block_reason(
+                    import: project_import(import, actions_enabled),
+                    output: project_output(
+                        patch,
                         original_selected,
                         patch_file_selected,
                         actions_enabled,
@@ -134,16 +178,12 @@ impl<'a> PatcherReady<'a> {
         self.select_patch_file_enabled
     }
 
-    pub(super) fn import_original_enabled(&self) -> bool {
-        self.import_original_enabled
+    pub(super) fn import(&self) -> &ImportPresentation {
+        &self.import
     }
 
-    pub(super) fn patch_action_enabled(&self) -> bool {
-        self.patch_action_block_reason.is_none()
-    }
-
-    pub(super) fn patch_action_block_reason(&self) -> Option<PatchActionBlockReason> {
-        self.patch_action_block_reason
+    pub(super) fn output(&self) -> &OutputPresentation<'a> {
+        &self.output
     }
 }
 
@@ -216,13 +256,112 @@ fn patch_action_block_reason(
     }
 }
 
-fn active_step(patch_file_selected: bool, original_selected: bool) -> PatcherStep {
-    if !patch_file_selected {
+fn active_step(
+    patch_file_selected: bool,
+    original_selected: bool,
+    importing: bool,
+    output_active: bool,
+) -> PatcherStep {
+    if output_active {
+        PatcherStep::Output
+    } else if importing {
+        PatcherStep::Original
+    } else if !patch_file_selected {
         PatcherStep::PatchFile
     } else if !original_selected {
         PatcherStep::Original
     } else {
         PatcherStep::Output
+    }
+}
+
+fn project_import(import: &ImportState, action_enabled: bool) -> ImportPresentation {
+    if !import.is_importing() {
+        return ImportPresentation::Idle { action_enabled };
+    }
+    let progress = match import.progress() {
+        Some(ImportOriginalProgress::Disc { completed, total }) => OperationProgress::Determinate {
+            label: "Extracting disc",
+            completed,
+            total,
+            unit: ProgressUnit::Bytes,
+        },
+        Some(ImportOriginalProgress::Archives {
+            completed,
+            discovered,
+        }) => OperationProgress::Determinate {
+            label: "Extracting archives",
+            completed: u64::try_from(completed).unwrap_or(u64::MAX),
+            total: u64::try_from(discovered).unwrap_or(u64::MAX),
+            unit: ProgressUnit::Items,
+        },
+        None => OperationProgress::Indeterminate {
+            label: "Preparing import...",
+        },
+    };
+    ImportPresentation::Running(progress)
+}
+
+fn project_output(
+    patch: &PatchState,
+    original_selected: bool,
+    patch_file_selected: bool,
+    actions_enabled: bool,
+) -> OutputPresentation<'_> {
+    if let Some(destination) = patch.completed_destination() {
+        return OutputPresentation::Completed { destination };
+    }
+    if patch.is_patching() {
+        return OutputPresentation::Running(project_patch_progress(patch.progress()));
+    }
+    match patch_action_block_reason(original_selected, patch_file_selected, actions_enabled) {
+        Some(reason) => OutputPresentation::Blocked(reason),
+        None => OutputPresentation::Ready,
+    }
+}
+
+fn project_patch_progress(progress: Option<&PatchProgress>) -> OperationProgress {
+    match progress {
+        None => OperationProgress::Indeterminate {
+            label: "Starting patch...",
+        },
+        Some(PatchProgress::Preparing) => OperationProgress::Indeterminate {
+            label: "Preparing patch...",
+        },
+        Some(PatchProgress::Building(BuildProgress::CopyingOriginal)) => {
+            OperationProgress::Indeterminate {
+                label: "Copying original game files...",
+            }
+        }
+        Some(PatchProgress::Building(BuildProgress::Operations { completed, total })) => {
+            OperationProgress::Determinate {
+                label: "Applying patch",
+                completed: u64::try_from(*completed).unwrap_or(u64::MAX),
+                total: u64::try_from(*total).unwrap_or(u64::MAX),
+                unit: ProgressUnit::Items,
+            }
+        }
+        Some(PatchProgress::Building(BuildProgress::Committing)) => {
+            OperationProgress::Indeterminate {
+                label: "Finalizing patched game files...",
+            }
+        }
+        Some(PatchProgress::Rebuild(RebuildProgress::Archives { completed, total })) => {
+            OperationProgress::Determinate {
+                label: "Rebuilding archives",
+                completed: u64::try_from(*completed).unwrap_or(u64::MAX),
+                total: u64::try_from(*total).unwrap_or(u64::MAX),
+                unit: ProgressUnit::Items,
+            }
+        }
+        Some(PatchProgress::Rebuild(RebuildProgress::Disc(progress))) => {
+            OperationProgress::Determinate {
+                label: "Writing ISO",
+                completed: progress.completed(),
+                total: progress.total(),
+                unit: ProgressUnit::Percent,
+            }
+        }
     }
 }
 
