@@ -200,11 +200,13 @@ impl<'a> PatcherView<'a> {
             } => {
                 let value = progress_fraction(*completed, *total);
                 let text = match unit {
-                    ProgressUnit::Bytes => {
-                        format!("{label}: {completed} / {total} bytes")
-                    }
+                    ProgressUnit::Bytes => format!(
+                        "{label}: {} / {}",
+                        Self::format_bytes(*completed),
+                        Self::format_bytes(*total)
+                    ),
                     ProgressUnit::Items => format!("{label}: {completed} / {total}"),
-                    ProgressUnit::Percent => format!("{label}: {completed}% / {total}%"),
+                    ProgressUnit::Percent => format!("{label}: {:.0}%", value * 100.0),
                 };
                 let _progress = ui.add(
                     egui::ProgressBar::new(value)
@@ -212,6 +214,22 @@ impl<'a> PatcherView<'a> {
                         .text(text),
                 );
             }
+        }
+    }
+
+    fn format_bytes(bytes: u64) -> String {
+        const KIB: u64 = 1_024;
+        const MIB: u64 = KIB * 1_024;
+        const GIB: u64 = MIB * 1_024;
+
+        if bytes < KIB {
+            format!("{bytes} B")
+        } else if bytes < MIB {
+            format!("{:.1} KiB", bytes as f64 / KIB as f64)
+        } else if bytes < GIB {
+            format!("{:.1} MiB", bytes as f64 / MIB as f64)
+        } else {
+            format!("{:.1} GiB", bytes as f64 / GIB as f64)
         }
     }
 
