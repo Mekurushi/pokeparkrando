@@ -44,6 +44,7 @@ impl<'a> PatcherView<'a> {
     fn show_patch_file_step(ui: &mut egui::Ui, ready: &PatcherReady<'_>) -> Option<PatcherAction> {
         let mut action = None;
         let _step = ui.group(|ui| {
+            ui.set_min_width(ui.available_width());
             Self::show_step_heading(
                 ui,
                 1,
@@ -71,7 +72,7 @@ impl<'a> PatcherView<'a> {
             }
             if let Some(patch_file) = ready.patch_file() {
                 ui.add_space(4.0);
-                let _path = ui.label(patch_file.path().display().to_string());
+                Self::show_path(ui, patch_file.path());
                 let _summary = ui.label(format!(
                     "Player: {}  -  Seed: {}",
                     patch_file.player_name(),
@@ -85,6 +86,7 @@ impl<'a> PatcherView<'a> {
     fn show_original_step(ui: &mut egui::Ui, ready: &PatcherReady<'_>) -> Option<PatcherAction> {
         let mut action = None;
         let _step = ui.group(|ui| {
+            ui.set_min_width(ui.available_width());
             Self::show_step_heading(
                 ui,
                 2,
@@ -110,46 +112,21 @@ impl<'a> PatcherView<'a> {
                 }
             }
             ui.add_space(4.0);
-            let _statuses = egui::Grid::new("original-readiness")
-                .num_columns(3)
-                .show(ui, |ui| {
-                    for original in ready.originals() {
-                        let game_label = ui.label(original.name());
-                        match original.readiness() {
-                            OriginalPresentationReadiness::Ready => {
-                                let _status = ui.label("Ready");
-                            }
-                            OriginalPresentationReadiness::Missing => {
-                                let _status = ui.weak("Not imported");
-                            }
-                            OriginalPresentationReadiness::Invalid => {
-                                let _status =
-                                    ui.colored_label(ui.visuals().error_fg_color, "Invalid");
-                            }
-                            OriginalPresentationReadiness::Unavailable => {
-                                let _status =
-                                    ui.colored_label(ui.visuals().error_fg_color, "Unavailable");
-                            }
-                        }
-                        match original.selection() {
-                            OriginalSelectionPresentation::Available { selected, enabled } => {
-                                if ui
-                                    .add_enabled(enabled, egui::RadioButton::new(selected, "Use"))
-                                    .labelled_by(game_label.id)
-                                    .clicked()
-                                {
-                                    action = Some(PatcherAction::SelectOriginal(
-                                        original.game_id().clone(),
-                                    ));
-                                }
-                            }
-                            OriginalSelectionPresentation::Unavailable => {
-                                let _empty = ui.label("");
-                            }
-                        }
-                        ui.end_row();
+            for original in ready.originals() {
+                let _row = ui.horizontal_wrapped(|ui| {
+                    let game_label = ui.label(original.name());
+                    Self::show_original_readiness(ui, original.readiness());
+                    if let OriginalSelectionPresentation::Available { selected, enabled } =
+                        original.selection()
+                        && ui
+                            .add_enabled(enabled, egui::RadioButton::new(selected, "Use"))
+                            .labelled_by(game_label.id)
+                            .clicked()
+                    {
+                        action = Some(PatcherAction::SelectOriginal(original.game_id().clone()));
                     }
                 });
+            }
         });
         action
     }
@@ -157,6 +134,7 @@ impl<'a> PatcherView<'a> {
     fn show_output_step(ui: &mut egui::Ui, ready: &PatcherReady<'_>) -> Option<PatcherAction> {
         let mut action = None;
         let _step = ui.group(|ui| {
+            ui.set_min_width(ui.available_width());
             Self::show_step_heading(
                 ui,
                 3,
@@ -189,7 +167,7 @@ impl<'a> PatcherView<'a> {
                 }
                 OutputPresentation::Completed { destination } => {
                     let _message = ui.strong("Patched ISO created successfully");
-                    let _destination = ui.monospace(destination.display().to_string());
+                    Self::show_path(ui, destination);
                 }
             }
         });
@@ -218,7 +196,11 @@ impl<'a> PatcherView<'a> {
                     ProgressUnit::Items => format!("{label}: {completed} / {total}"),
                     ProgressUnit::Percent => format!("{label}: {completed}% / {total}%"),
                 };
-                let _progress = ui.add(egui::ProgressBar::new(value).text(text));
+                let _progress = ui.add(
+                    egui::ProgressBar::new(value)
+                        .desired_width(ui.available_width())
+                        .text(text),
+                );
             }
         }
     }
@@ -231,14 +213,40 @@ impl<'a> PatcherView<'a> {
         status: Option<&str>,
     ) {
         let _heading = ui.horizontal(|ui| {
-            let text = egui::RichText::new(format!("{number}. {title}"))
-                .strong()
-                .size(if active { 18.0 } else { 15.0 });
-            let _title = ui.label(text);
+            let _title = ui.heading(format!("{number}. {title}"));
+            if active {
+                let _current = ui.strong("Current");
+            }
             if let Some(status) = status {
                 let _status = ui.weak(status);
             }
         });
+    }
+
+    fn show_original_readiness(ui: &mut egui::Ui, readiness: OriginalPresentationReadiness) {
+        match readiness {
+            OriginalPresentationReadiness::Ready => {
+                let _status = ui.label("Ready");
+            }
+            OriginalPresentationReadiness::Missing => {
+                let _status = ui.weak("Not imported");
+            }
+            OriginalPresentationReadiness::Invalid => {
+                let _status = ui.colored_label(ui.visuals().error_fg_color, "Invalid");
+            }
+            OriginalPresentationReadiness::Unavailable => {
+                let _status = ui.colored_label(ui.visuals().error_fg_color, "Unavailable");
+            }
+        }
+    }
+
+    fn show_path(ui: &mut egui::Ui, path: &std::path::Path) {
+        let text = path.display().to_string();
+        let _path = ui.add(
+            egui::Label::new(egui::RichText::new(&text).monospace())
+                .truncate()
+                .selectable(true),
+        );
     }
 
     fn blocked_reason_text(reason: PatchActionBlockReason) -> &'static str {
@@ -254,10 +262,9 @@ impl<'a> PatcherView<'a> {
 
     fn show_failed(ui: &mut egui::Ui) {
         let _failure = ui.group(|ui| {
+            ui.set_min_width(ui.available_width());
             let _heading = ui.heading(
-                egui::RichText::new("Patcher unavailable")
-                    .color(ui.visuals().error_fg_color)
-                    .size(16.0),
+                egui::RichText::new("Patcher unavailable").color(ui.visuals().error_fg_color),
             );
             let _description = ui.label(
                 "Patch data could not be loaded. Patching is disabled. \

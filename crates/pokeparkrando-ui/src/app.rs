@@ -56,7 +56,7 @@ impl eframe::App for PokeparkRandoApp {
         let workspace = egui::Panel::top("workspace").show(ui, |ui| {
             let _title = ui.vertical_centered(|ui| {
                 let _header = ui.horizontal(|ui| {
-                    let _heading = ui.heading(egui::RichText::new(APP_TITLE).strong().size(19.0));
+                    let _heading = ui.heading(egui::RichText::new(APP_TITLE).strong());
                     if ui
                         .add_enabled(actions_enabled, egui::Button::new("Versions..."))
                         .clicked()
@@ -75,11 +75,17 @@ impl eframe::App for PokeparkRandoApp {
 
         if self.workspace.requires_selection() {
             let _panel = egui::CentralPanel::default().show(ui, |ui| {
-                self.workspace.show_required_content(ui);
+                let _content = egui::ScrollArea::vertical()
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| self.workspace.show_required_content(ui));
             });
         } else {
             let _panel = egui::CentralPanel::default().show(ui, |ui| {
-                if let Some(event) = self.patcher.show(ui) {
+                let event = egui::ScrollArea::vertical()
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| self.patcher.show(ui))
+                    .inner;
+                if let Some(event) = event {
                     self.handle_patcher_event(event);
                 }
             });
