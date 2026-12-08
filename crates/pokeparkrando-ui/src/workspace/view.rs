@@ -4,6 +4,7 @@ use eframe::egui;
 
 use super::model::Workspace;
 use super::state::WorkspaceState;
+use crate::ui::path_label;
 
 #[derive(Clone, Copy)]
 pub(super) enum WorkspaceAction {
@@ -34,7 +35,7 @@ impl<'a> WorkspaceView<'a> {
     }
 
     pub(super) fn show_required_content(ui: &mut egui::Ui) {
-        let _message = ui.label(egui::RichText::new("Choose a Workspace to continue").size(16.0));
+        let _message = ui.heading("Choose a workspace to continue");
     }
 
     fn show_required(
@@ -42,27 +43,19 @@ impl<'a> WorkspaceView<'a> {
         ui: &mut egui::Ui,
         suggested: Option<&Path>,
     ) -> Option<WorkspaceAction> {
-        let _heading = ui.heading(
-            egui::RichText::new("Workspace required")
-                .strong()
-                .size(18.0),
-        );
+        let _heading = ui.heading("Workspace required");
         let _description = ui.label(
-            egui::RichText::new(
-                "Game files will be stored here. Reuse this workspace if you want \
-     to patch again",
-            )
-            .size(14.0),
+            "Game files will be stored here. Reuse this workspace if you want to patch again",
         );
 
         if let Some(suggested) = suggested {
-            let _suggested = ui.horizontal(|ui| {
+            let _suggested = ui.vertical(|ui| {
                 let _label = ui.label("Suggested:");
-                let _path = ui.strong(suggested.display().to_string());
+                let _path = path_label(ui, suggested);
             });
         }
         let mut action = None;
-        let _actions = ui.horizontal(|ui| {
+        let _actions = ui.horizontal_wrapped(|ui| {
             let use_suggested = ui.add_enabled(
                 suggested.is_some() && self.actions_enabled,
                 egui::Button::new("Use suggested"),
@@ -83,15 +76,17 @@ impl<'a> WorkspaceView<'a> {
 
     fn show_ready(&self, ui: &mut egui::Ui, workspace: &Workspace) -> Option<WorkspaceAction> {
         let mut action = None;
-        let _workspace = ui.horizontal(|ui| {
-            let _label = ui.strong("Workspace");
-            let _path = ui.monospace(workspace.root().display().to_string());
-            if ui
-                .add_enabled(self.actions_enabled, egui::Button::new("Change..."))
-                .clicked()
-            {
-                action = Some(WorkspaceAction::ChooseDirectory);
-            }
+        let _workspace = ui.vertical(|ui| {
+            let _header = ui.horizontal_wrapped(|ui| {
+                let _label = ui.strong("Workspace");
+                if ui
+                    .add_enabled(self.actions_enabled, egui::Button::new("Change..."))
+                    .clicked()
+                {
+                    action = Some(WorkspaceAction::ChooseDirectory);
+                }
+            });
+            let _path = path_label(ui, workspace.root());
         });
         action
     }

@@ -1,10 +1,15 @@
 use eframe::egui;
 
-use crate::patcher::PatcherActivity;
+#[derive(Clone, Copy)]
+pub(crate) enum BlockingActivity {
+    ImportingOriginal,
+    CreatingPatchedIso,
+    InstallingUpdate,
+}
 
 #[derive(Default)]
 pub(crate) struct CloseGuard {
-    pending: Option<PatcherActivity>,
+    pending: Option<BlockingActivity>,
     allow_close: bool,
 }
 
@@ -14,7 +19,7 @@ enum CloseDecision {
 }
 
 impl CloseGuard {
-    pub(crate) fn show(&mut self, context: &egui::Context, activity: Option<PatcherActivity>) {
+    pub(crate) fn show(&mut self, context: &egui::Context, activity: Option<BlockingActivity>) {
         let close_requested = context.input(|input| input.viewport().close_requested());
         if close_requested && !self.allow_close {
             let Some(activity) = activity else {
@@ -71,9 +76,10 @@ impl CloseGuard {
     }
 }
 
-fn activity_description(activity: PatcherActivity) -> &'static str {
+fn activity_description(activity: BlockingActivity) -> &'static str {
     match activity {
-        PatcherActivity::ImportingOriginal => "An original game is currently being imported",
-        PatcherActivity::CreatingPatchedIso => "A patched ISO is currently being created",
+        BlockingActivity::ImportingOriginal => "An original game is currently being imported",
+        BlockingActivity::CreatingPatchedIso => "A patched ISO is currently being created",
+        BlockingActivity::InstallingUpdate => "An application update is currently being installed",
     }
 }

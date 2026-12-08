@@ -49,6 +49,10 @@ pub(crate) enum UpdaterError {
 }
 
 impl UpdaterComponent {
+    pub(crate) fn is_installing(&self) -> bool {
+        self.state.is_installing()
+    }
+
     pub(crate) fn open(&mut self, context: &egui::Context) -> Option<UpdaterEvent> {
         self.open = true;
         self.start_fetch(context)

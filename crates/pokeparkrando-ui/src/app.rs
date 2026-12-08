@@ -1,7 +1,7 @@
 use crate::APP_TITLE;
-use crate::close_guard::CloseGuard;
+use crate::close_guard::{BlockingActivity, CloseGuard};
 use crate::error::ErrorComponent;
-use crate::patcher::{PatcherComponent, PatcherEvent};
+use crate::patcher::{PatcherActivity, PatcherComponent, PatcherEvent};
 use crate::updater::{UpdaterComponent, UpdaterEvent};
 use crate::workspace::{WorkspaceComponent, WorkspaceEvent};
 use eframe::{CreationContext, Storage, egui};
@@ -51,6 +51,20 @@ impl PokeparkRandoApp {
             }
         }
     }
+
+    fn blocking_activity(&self) -> Option<BlockingActivity> {
+        self.patcher
+            .activity()
+            .map(|activity| match activity {
+                PatcherActivity::ImportingOriginal => BlockingActivity::ImportingOriginal,
+                PatcherActivity::CreatingPatchedIso => BlockingActivity::CreatingPatchedIso,
+            })
+            .or_else(|| {
+                self.updater
+                    .is_installing()
+                    .then_some(BlockingActivity::InstallingUpdate)
+            })
+    }
 }
 
 impl eframe::App for PokeparkRandoApp {
@@ -58,7 +72,7 @@ impl eframe::App for PokeparkRandoApp {
         let actions_enabled = !self.patcher.is_busy();
         let workspace = egui::Panel::top("workspace").show(ui, |ui| {
             let _title = ui.vertical_centered(|ui| {
-                let _header = ui.horizontal(|ui| {
+                let _header = ui.horizontal_wrapped(|ui| {
                     let _heading = ui.heading(egui::RichText::new(APP_TITLE).strong());
                     if ui
                         .add_enabled(actions_enabled, egui::Button::new("Versions..."))
@@ -98,7 +112,7 @@ impl eframe::App for PokeparkRandoApp {
             self.handle_updater_event(event, ui.ctx());
         }
         self.errors.show(ui.ctx());
-        self.close_guard.show(ui.ctx(), self.patcher.activity());
+        self.close_guard.show(ui.ctx(), self.blocking_activity());
     }
 
     fn save(&mut self, storage: &mut dyn Storage) {

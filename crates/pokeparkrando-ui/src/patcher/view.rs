@@ -5,7 +5,7 @@ use super::presentation::{
     OriginalSelectionPresentation, OutputPresentation, PatchActionBlockReason, PatcherReady,
     PatcherScreen, PatcherStep, ProgressUnit,
 };
-use crate::ui::{StatusTone, progress_fraction, status_label};
+use crate::ui::{StatusTone, copy_button, path_label, progress_fraction, status_label};
 
 #[derive(Clone, Copy)]
 enum StepStatus {
@@ -79,7 +79,7 @@ impl<'a> PatcherView<'a> {
             }
             if let Some(patch_file) = ready.patch_file() {
                 ui.add_space(4.0);
-                Self::show_path(ui, patch_file.path());
+                let _path = path_label(ui, patch_file.path());
                 let _summary = ui.label(format!(
                     "Player: {}  -  Seed: {}",
                     patch_file.player_name(),
@@ -175,7 +175,7 @@ impl<'a> PatcherView<'a> {
                 OutputPresentation::Completed { destination } => {
                     let _message =
                         status_label(ui, "Patched ISO created successfully", StatusTone::Success);
-                    Self::show_path(ui, destination);
+                    let _path = path_label(ui, destination);
                     ui.add_space(4.0);
                     Self::show_copy_path_button(ui, destination);
                 }
@@ -273,37 +273,9 @@ impl<'a> PatcherView<'a> {
         }
     }
 
-    fn show_path(ui: &mut egui::Ui, path: &std::path::Path) {
-        let text = path.display().to_string();
-        let _path = ui.add(
-            egui::Label::new(egui::RichText::new(&text).monospace())
-                .truncate()
-                .selectable(true),
-        );
-    }
-
     fn show_copy_path_button(ui: &mut egui::Ui, path: &std::path::Path) {
-        let feedback_id = ui.make_persistent_id(("output-path-copied", path));
-        let now = ui.input(|input| input.time);
-        let copied_until = ui
-            .data(|data| data.get_temp::<f64>(feedback_id))
-            .unwrap_or_default();
-        let copied = now < copied_until;
-
-        if ui
-            .add_enabled(
-                !copied,
-                egui::Button::new(if copied { "Copied" } else { "Copy output path" }),
-            )
-            .clicked()
-        {
-            ui.ctx().copy_text(path.display().to_string());
-            ui.data_mut(|data| {
-                let _key = data.insert_temp(feedback_id, now + 2.0);
-            });
-            ui.ctx()
-                .request_repaint_after(std::time::Duration::from_secs(2));
-        }
+        let text = path.display().to_string();
+        let _copy = copy_button(ui, ("output-path-copied", path), &text, "Copy output path");
     }
 
     fn blocked_reason_text(reason: PatchActionBlockReason) -> &'static str {
