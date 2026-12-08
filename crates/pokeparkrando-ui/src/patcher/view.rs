@@ -5,7 +5,14 @@ use super::presentation::{
     OriginalSelectionPresentation, OutputPresentation, PatchActionBlockReason, PatcherReady,
     PatcherScreen, PatcherStep, ProgressUnit,
 };
-use crate::ui::progress_fraction;
+use crate::ui::{StatusTone, progress_fraction, status_label};
+
+#[derive(Clone, Copy)]
+enum StepStatus {
+    Ready,
+    InProgress,
+    Complete,
+}
 
 pub(super) enum PatcherAction {
     ImportOriginal,
@@ -50,7 +57,7 @@ impl<'a> PatcherView<'a> {
                 1,
                 "Patch file",
                 ready.active_step() == PatcherStep::PatchFile,
-                ready.patch_file().is_some().then_some("Ready"),
+                ready.patch_file().is_some().then_some(StepStatus::Ready),
             );
             if ready.patch_file().is_none() {
                 let _description =
@@ -92,7 +99,7 @@ impl<'a> PatcherView<'a> {
                 2,
                 "Original game",
                 ready.active_step() == PatcherStep::Original,
-                ready.original_selected().then_some("Ready"),
+                ready.original_selected().then_some(StepStatus::Ready),
             );
             let _description = ui.label(
                 "Imported originals are stored in the workspace and can be reused for future patches",
@@ -141,8 +148,8 @@ impl<'a> PatcherView<'a> {
                 "Create patched ISO",
                 ready.active_step() == PatcherStep::Output,
                 match ready.output() {
-                    OutputPresentation::Running(_) => Some("In progress"),
-                    OutputPresentation::Completed { .. } => Some("Complete"),
+                    OutputPresentation::Running(_) => Some(StepStatus::InProgress),
+                    OutputPresentation::Completed { .. } => Some(StepStatus::Complete),
                     OutputPresentation::Blocked(_) | OutputPresentation::Ready => None,
                 },
             );
@@ -166,7 +173,8 @@ impl<'a> PatcherView<'a> {
                     let _guidance = ui.weak("Keep this application open until patching finishes");
                 }
                 OutputPresentation::Completed { destination } => {
-                    let _message = ui.strong("Patched ISO created successfully");
+                    let _message =
+                        status_label(ui, "Patched ISO created successfully", StatusTone::Success);
                     Self::show_path(ui, destination);
                 }
             }
@@ -210,15 +218,20 @@ impl<'a> PatcherView<'a> {
         number: usize,
         title: &str,
         active: bool,
-        status: Option<&str>,
+        status: Option<StepStatus>,
     ) {
         let _heading = ui.horizontal(|ui| {
             let _title = ui.heading(format!("{number}. {title}"));
             if active {
-                let _current = ui.strong("Current");
+                let _current = status_label(ui, "Current", StatusTone::Accent);
             }
             if let Some(status) = status {
-                let _status = ui.weak(status);
+                let (text, tone) = match status {
+                    StepStatus::Ready => ("Ready", StatusTone::Success),
+                    StepStatus::InProgress => ("In progress", StatusTone::Accent),
+                    StepStatus::Complete => ("Complete", StatusTone::Success),
+                };
+                let _status = status_label(ui, text, tone);
             }
         });
     }
@@ -226,16 +239,16 @@ impl<'a> PatcherView<'a> {
     fn show_original_readiness(ui: &mut egui::Ui, readiness: OriginalPresentationReadiness) {
         match readiness {
             OriginalPresentationReadiness::Ready => {
-                let _status = ui.label("Ready");
+                let _status = status_label(ui, "Ready", StatusTone::Success);
             }
             OriginalPresentationReadiness::Missing => {
-                let _status = ui.weak("Not imported");
+                let _status = status_label(ui, "Not imported", StatusTone::Neutral);
             }
             OriginalPresentationReadiness::Invalid => {
-                let _status = ui.colored_label(ui.visuals().error_fg_color, "Invalid");
+                let _status = status_label(ui, "Invalid - import again", StatusTone::Error);
             }
             OriginalPresentationReadiness::Unavailable => {
-                let _status = ui.colored_label(ui.visuals().error_fg_color, "Unavailable");
+                let _status = status_label(ui, "Unavailable - check workspace", StatusTone::Error);
             }
         }
     }
