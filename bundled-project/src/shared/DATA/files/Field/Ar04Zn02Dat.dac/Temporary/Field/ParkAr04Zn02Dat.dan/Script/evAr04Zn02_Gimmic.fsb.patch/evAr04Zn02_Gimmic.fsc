@@ -331,125 +331,29 @@ export void YOKORO(int param_1){
 
 // DRILL SWITCH
 export void SWITCHC_ON(int param_1){
-    const int SCENE_OBJECT_ID = 0x11a;
-    const int UNLOCK_OBJECT_ID = 0x109;
-
     int global_manager = get_module("GlobalManager");
     int object_manager = get_module("ObjectManager");
-    int switch_object = @syscall(0,0x15,4,object_manager,0x4e30);
-    int drill_object = @syscall(0,0x15,4,object_manager,0x4e34);
+    int drill_object = @syscall(0,0x15,4,object_manager,0x4e30);
+    int switch_object = @syscall(0,0x15,4,object_manager,0x4e34);
     int switch_accessor = @syscall(0,0x15,1,object_manager,switch_object);
     int drill_accessor = @syscall(0,0x15,1,object_manager,drill_object);
-    int event_script = get_module("EventScript");
 
     int drill_switch = @syscall(0,0x15,1,global_manager,"f0402Drill_Switch");
-    if(drill_switch == 1){
-        end_event_script(param_1);
-        return;
-    }
-
-    int drill_count = @syscall(0,0x15,1,global_manager,"f0402Drill_Count");
-    bool can_activate = drill_switch == 0 && drill_count != 2;
-    if(can_activate){
-        @syscall(0,0x15,0,drill_accessor,2);
-    }
-
-    wait_frames(30);
-    lock_player_and_get_accessor();
-
-    drill_switch = @syscall(0,0x15,1,global_manager,"f0402Drill_Switch");
-    drill_count = @syscall(0,0x15,1,global_manager,"f0402Drill_Count");
-    can_activate = drill_switch == 0 && drill_count != 2;
-    if(can_activate){
-        wait_frames(240);
+    if(drill_switch == 0){
         @syscall(0,0x15,0,global_manager,"f0402Drill_Switch",1);
-        fade_out(0,0,0,30);
-        despawn_field();
-        spawn_object_if_missing(SCENE_OBJECT_ID);
-        set_object_position(SCENE_OBJECT_ID,-52,0,-8);
-        fade_out_bgm(30);
-        @syscall(0,0x15,0,drill_accessor,1);
-        @syscall(0,0x15,0,switch_accessor,1);
-
-        vec3 camera_position = vec3{
-            .x = 43.02,
-            .y = 41.54,
-            .z = 66.72
-        };
-        vec3 camera_target = vec3{
-            .x = -401.8,
-            .y = -358.7,
-            .z = -677.4
-        };
-        @syscall(0,0x15,0xcb,event_script);
-        @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
-        @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
-        set_player_at(26,0,18);
-        set_player_rotation(0,294,0);
-        fade_in(0,0,0,30);
-        wait_frames(420);
-
-        play_sound_effect(0x666,0);
-        if(@syscall(0,0x15,1,global_manager,"f0402Drill") == 1){
-            show_message_box(1,"42_00520");
-        }
-        else{
-            show_message_box(1,"42_00530");
-        }
-
-        fade_out(0,0,0,30);
-        fade_in_bgm(30);
-        @syscall(0,0x15,0xca,event_script,0);
-
-        respawn_field();
-        special_spawn_condition(param_1);
-        fade_in(0,0,0,30);
-        restore_player_control();
+    }else{
         end_event_script(param_1);
         return;
     }
 
-    fade_out(0,0,0,30);
-    despawn_player_object();
-    despawn_field();
-    spawn_player_object();
-    lock_player_and_get_accessor();
-    spawn_object_if_missing(SCENE_OBJECT_ID);
-    int scene_object_accessor = lock_npc_and_get_accessor(SCENE_OBJECT_ID);
-
-    vec3 camera_position = vec3{
-        .x = -97.43,
-        .y = 7.74,
-        .z = -4.96
-    };
-    vec3 camera_target = vec3{
-        .x = -57.93,
-        .y = 9.04,
-        .z = 2.76
-    };
-    @syscall(0,0x15,0xcb,event_script);
-    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
-    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
-    set_object_position(SCENE_OBJECT_ID,-52,0,-8);
-    set_player_at(-61,0,14);
-    set_player_rotation(0,156,0);
-    face_object_towards_player_synchronously(SCENE_OBJECT_ID,0);
-    face_player_towards_object_synchronously(SCENE_OBJECT_ID,0);
+    @syscall(0,0x15,0,switch_accessor,2);
+    @syscall(0,0x15,0,drill_accessor,1);
     wait_frames(30);
-    fade_in(0,0,0,30);
-    @syscall(0,0x15,0x28,scene_object_accessor,0x1375,0,1.0,1.0);
+    wait_frames(240);
+    @syscall(0,0x15,0,switch_accessor,1);
+    
+    wait_frames(420);
+    play_sound_effect(0x666,0);
 
-    if(drill_count == 2){
-        do_dialog_with_scene(param_1,SCENE_OBJECT_ID,"42_70101",0);
-    }
-
-    force_fade_out(0,0,0,30);
-    respawn_field();
-    special_spawn_condition(param_1);
-    @syscall(0,0x15,0xca,event_script,-1);
-    wait_frames(1);
-    reset_object_after_event(SCENE_OBJECT_ID);
-    fade_in(0,0,0,30);
-    restore_player_control();
     end_event_script(param_1);
 }

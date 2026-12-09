@@ -1,0 +1,102 @@
+extern int get_module(string name);
+extern void spawn_drill_result(int param_1, int first_ore_index, int end_ore_index);
+
+export void STEP02(int param_1){
+    int drill = @syscall(0,0x15,4,param_1);
+    int sound_accessor = @syscall(0,0x15,6,param_1);
+    @syscall(0,0x15,0,drill,param_1,1);
+
+    int frame_count = 0;
+    while(@syscall(0,0x15,4,drill,param_1) == 0){
+        if(frame_count == 10){
+            @syscall(0,0x15,2,sound_accessor,param_1,0x667,0,1.0,1.0);
+        }
+        if(frame_count == 180){
+            int random_value = @syscall(0,0x24,10);
+            if(random_value < 5){
+                spawn_drill_result(param_1,9,10);
+            }
+            else{
+                spawn_drill_result(param_1,0,3);
+            }
+        }
+        frame_count = frame_count + 1;
+        @pause(1);
+    }
+
+    // TODO: figure correct name out
+    int state_accessor = @syscall(0,0x15,5,param_1);
+    @syscall(0,0x15,0,state_accessor,param_1,2);
+}
+
+export void STEP03(int param_1){
+    int global_manager = get_module("GlobalManager");
+    int drill = @syscall(0,0x15,4,param_1);
+    @syscall(0,0x15,0,drill,param_1,2);
+    @syscall(0,0x15,0,global_manager,"f0402Drill_Switch",0);
+
+    // TODO: figure correct name out
+    int state_accessor = @syscall(0,0x15,5,param_1);
+    @syscall(0,0x15,0,state_accessor,param_1,0);
+
+    int object_manager = get_module("ObjectManager");
+    int switch_object = @syscall(0,0x15,4,object_manager,0x4e34);
+    int switch_accessor = @syscall(0,0x15,1,object_manager,switch_object);
+    @syscall(0,0x15,0,switch_accessor,0);
+}
+
+export void STEP04(int param_1){
+    int drill = @syscall(0,0x15,4,param_1);
+    int sound_accessor = @syscall(0,0x15,6,param_1);
+    @syscall(0,0x15,0,drill,param_1,3);
+
+    int frame_count = 0;
+    while(@syscall(0,0x15,4,drill,param_1) == 0){
+        if(frame_count == 10){
+            @syscall(0,0x15,2,sound_accessor,param_1,0x667,0,1.0,1.0);
+        }
+        if(frame_count == 180){
+            int random_value = @syscall(0,0x24,10);
+            if(random_value < 5){
+                spawn_drill_result(param_1,9,10);
+            }
+            else{
+                spawn_drill_result(param_1,0,3);
+            }
+        }
+        frame_count = frame_count + 1;
+        @pause(1);
+    }
+
+    // TODO: figure correct name out
+    int state_accessor = @syscall(0,0x15,5,param_1);
+    @syscall(0,0x15,0,state_accessor,param_1,4);
+}
+
+export void STEP06(int param_1){
+    int drill = @syscall(0,0x15,4,param_1);
+    int sound_accessor = @syscall(0,0x15,6,param_1);
+    @syscall(0,0x15,0,drill,param_1,5);
+
+    int frame_count = 0;
+    while(@syscall(0,0x15,4,drill,param_1) == 0){
+        if(frame_count == 10){
+            @syscall(0,0x15,2,sound_accessor,param_1,0x663,0,1.0,1.0);
+        }
+        if(frame_count == 180){
+            int random_value = @syscall(0,0x24,10);
+            if(random_value < 5){
+                spawn_drill_result(param_1,9,10);
+            }
+            else{
+                spawn_drill_result(param_1,0,3);
+            }
+        }
+        frame_count = frame_count + 1;
+        @pause(1);
+    }
+
+    // TODO: figure correct name out
+    int state_accessor = @syscall(0,0x15,5,param_1);
+    @syscall(0,0x15,0,state_accessor,param_1,6);
+}
