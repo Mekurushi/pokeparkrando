@@ -828,7 +828,7 @@ void drifblim_dialog(int param_1){
     if(berry_count < berry_cost){
         show_npc_dialog_mode_0(param_1,"02_80120");
         set_berry_counter_visible(false);
-        rotate_object(object_id,0,0x83,0);
+        rotate_object(object_id,0,0x130,0);
     }
     else{
         choose_fast_travel_destination(param_1,object_id,0x1f);
@@ -839,7 +839,7 @@ void drifblim_dialog(int param_1){
         if(destination == 99){
             show_npc_dialog_mode_0(param_1,"02_80140");
             set_berry_counter_visible(false);
-            rotate_object(object_id,0,0x83,0);
+            rotate_object(object_id,0,0x130,0);
         }
         else{
             @syscall(0,0x15,0x14,global_manager,-berry_cost);
