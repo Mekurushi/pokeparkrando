@@ -11,7 +11,7 @@ row = 0
 
 [edits.set]
 field_position_candidates = { value = 0x10 }
-walking_ai_enabled = { value = 0x0 }
+walking_ai_disabled = { value = 0x0 }
 
 [[edits]]
 table = "itemKindTotalNumData"

@@ -3066,7 +3066,7 @@ checksum = "13c45bb4a6ae1280ec0803b1ef9d3455eb50f01efbbe1447ab020f1d54fba9d8"
 [[package]]
 name = "parkforge"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/parkforge.git?rev=3310373c132ef416d2001e7f14360af0af23456e#3310373c132ef416d2001e7f14360af0af23456e"
+source = "git+https://github.com/Mekurushi/parkforge.git?rev=59791c7581b6a1a04f8b7523752d14fc7d2abe5f#59791c7581b6a1a04f8b7523752d14fc7d2abe5f"
 dependencies = [
  "parkforge-build",
  "parkforge-game-tree",
@@ -3080,7 +3080,7 @@ dependencies = [
 [[package]]
 name = "parkforge-build"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/parkforge.git?rev=3310373c132ef416d2001e7f14360af0af23456e#3310373c132ef416d2001e7f14360af0af23456e"
+source = "git+https://github.com/Mekurushi/parkforge.git?rev=59791c7581b6a1a04f8b7523752d14fc7d2abe5f#59791c7581b6a1a04f8b7523752d14fc7d2abe5f"
 dependencies = [
  "fsb-patcher",
  "fsc-compiler",
@@ -3098,7 +3098,7 @@ dependencies = [
 [[package]]
 name = "parkforge-game-tree"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/parkforge.git?rev=3310373c132ef416d2001e7f14360af0af23456e#3310373c132ef416d2001e7f14360af0af23456e"
+source = "git+https://github.com/Mekurushi/parkforge.git?rev=59791c7581b6a1a04f8b7523752d14fc7d2abe5f#59791c7581b6a1a04f8b7523752d14fc7d2abe5f"
 dependencies = [
  "nlzss11",
  "parkforge-staging",
@@ -3112,7 +3112,7 @@ dependencies = [
 [[package]]
 name = "parkforge-project"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/parkforge.git?rev=3310373c132ef416d2001e7f14360af0af23456e#3310373c132ef416d2001e7f14360af0af23456e"
+source = "git+https://github.com/Mekurushi/parkforge.git?rev=59791c7581b6a1a04f8b7523752d14fc7d2abe5f#59791c7581b6a1a04f8b7523752d14fc7d2abe5f"
 dependencies = [
  "parkforge-types",
  "serde",
@@ -3124,7 +3124,7 @@ dependencies = [
 [[package]]
 name = "parkforge-staging"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/parkforge.git?rev=3310373c132ef416d2001e7f14360af0af23456e#3310373c132ef416d2001e7f14360af0af23456e"
+source = "git+https://github.com/Mekurushi/parkforge.git?rev=59791c7581b6a1a04f8b7523752d14fc7d2abe5f#59791c7581b6a1a04f8b7523752d14fc7d2abe5f"
 dependencies = [
  "tempfile",
  "thiserror 2.0.21",
@@ -3133,7 +3133,7 @@ dependencies = [
 [[package]]
 name = "parkforge-types"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/parkforge.git?rev=3310373c132ef416d2001e7f14360af0af23456e#3310373c132ef416d2001e7f14360af0af23456e"
+source = "git+https://github.com/Mekurushi/parkforge.git?rev=59791c7581b6a1a04f8b7523752d14fc7d2abe5f#59791c7581b6a1a04f8b7523752d14fc7d2abe5f"
 dependencies = [
  "relative-path",
  "serde",
@@ -3143,7 +3143,7 @@ dependencies = [
 [[package]]
 name = "parkforge-wii-disc"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/parkforge.git?rev=3310373c132ef416d2001e7f14360af0af23456e#3310373c132ef416d2001e7f14360af0af23456e"
+source = "git+https://github.com/Mekurushi/parkforge.git?rev=59791c7581b6a1a04f8b7523752d14fc7d2abe5f#59791c7581b6a1a04f8b7523752d14fc7d2abe5f"
 dependencies = [
  "binrw 0.14.2",
  "disc_riider",
@@ -3761,7 +3761,7 @@ dependencies = [
 [[package]]
 name = "rlb-domain"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=affccfdd5afe4a4e7f490da71f568e6d656581b1#affccfdd5afe4a4e7f490da71f568e6d656581b1"
+source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b#3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b"
 dependencies = [
  "encoding_rs",
  "rlb-error",
@@ -3772,7 +3772,7 @@ dependencies = [
 [[package]]
 name = "rlb-error"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=affccfdd5afe4a4e7f490da71f568e6d656581b1#affccfdd5afe4a4e7f490da71f568e6d656581b1"
+source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b#3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -3780,7 +3780,7 @@ dependencies = [
 [[package]]
 name = "rlb-format"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=affccfdd5afe4a4e7f490da71f568e6d656581b1#affccfdd5afe4a4e7f490da71f568e6d656581b1"
+source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b#3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b"
 dependencies = [
  "binrw 0.15.2",
  "rlb-error",

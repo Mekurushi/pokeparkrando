@@ -13,14 +13,14 @@ table = "EnterZoneScriptList"
 row = 2
 
 [edits.set]
-medium_chapter = { value = 0x0 }
+minimum_chapter = { value = 0x0 }
 
 [[edits]]
 table = "ReplaceScriptList"
 row = 0
 
 [edits.set]
-medium_chapter = { value = 0xffff }
+minimum_chapter = { value = 0xffff }
 
 [[removes]]
 table = "ReplaceScriptList"

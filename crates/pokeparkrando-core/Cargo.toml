@@ -7,7 +7,7 @@ rust-version.workspace = true
 [dependencies]
 base64 = "0.22.1"
 include_dir = "0.7.4"
-parkforge = { git = "https://github.com/Mekurushi/parkforge.git", rev = "3310373c132ef416d2001e7f14360af0af23456e" }
+parkforge = { git = "https://github.com/Mekurushi/parkforge.git", rev = "59791c7581b6a1a04f8b7523752d14fc7d2abe5f" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_yaml_ng = "0.10.0"
 thiserror.workspace = true
