@@ -84,13 +84,6 @@ impl PatcherState {
         failures
     }
 
-    pub(super) fn originals(&self) -> Option<&[OriginalStatus]> {
-        match self {
-            Self::Ready { originals, .. } => Some(originals),
-            Self::Unavailable | Self::Failed => None,
-        }
-    }
-
     pub(super) fn selected_original(&self) -> Option<&GameId> {
         match self {
             Self::Ready {

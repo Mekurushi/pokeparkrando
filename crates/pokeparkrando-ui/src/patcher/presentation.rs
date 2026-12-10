@@ -109,15 +109,17 @@ impl<'a> PatcherScreen<'a> {
         match state {
             PatcherState::Unavailable => Self::Unavailable,
             PatcherState::Failed => Self::Failed,
-            PatcherState::Ready { .. } => {
+            PatcherState::Ready {
+                originals,
+                selected_original,
+                ..
+            } => {
                 let patch_file_selected = patch_file.is_some();
-                let original_selected = state.selected_original().is_some();
+                let original_selected = selected_original.is_some();
                 let actions_enabled = !import.is_importing() && !patch.is_patching();
                 Self::Ready(PatcherReady {
                     patch_file: patch_file.map(PatchFilePresentation::from),
-                    originals: state
-                        .originals()
-                        .expect("ready patcher state must expose its originals")
+                    originals: originals
                         .iter()
                         .map(|original| {
                             let readiness = original.readiness().into();
@@ -130,7 +132,7 @@ impl<'a> PatcherScreen<'a> {
                                 readiness,
                                 selection: selection_presentation(
                                     readiness,
-                                    state.selected_original() == Some(original.game_id()),
+                                    selected_original.as_ref() == Some(original.game_id()),
                                     actions_enabled,
                                 ),
                             }
@@ -139,8 +141,13 @@ impl<'a> PatcherScreen<'a> {
                     active_step: active_step(
                         patch_file_selected,
                         original_selected,
-                        import.is_importing(),
-                        patch.is_patching() || patch.completed_destination().is_some(),
+                        if patch.is_patching() || patch.completed_destination().is_some() {
+                            PatcherActivity::Output
+                        } else if import.is_importing() {
+                            PatcherActivity::Importing
+                        } else {
+                            PatcherActivity::Idle
+                        },
                     ),
                     original_selected,
                     select_patch_file_enabled: actions_enabled,
@@ -256,22 +263,23 @@ fn patch_action_block_reason(
     }
 }
 
+#[derive(Clone, Copy)]
+enum PatcherActivity {
+    Idle,
+    Importing,
+    Output,
+}
+
 fn active_step(
     patch_file_selected: bool,
     original_selected: bool,
-    importing: bool,
-    output_active: bool,
+    activity: PatcherActivity,
 ) -> PatcherStep {
-    if output_active {
-        PatcherStep::Output
-    } else if importing {
-        PatcherStep::Original
-    } else if !patch_file_selected {
-        PatcherStep::PatchFile
-    } else if !original_selected {
-        PatcherStep::Original
-    } else {
-        PatcherStep::Output
+    match activity {
+        PatcherActivity::Importing => PatcherStep::Original,
+        PatcherActivity::Idle if !patch_file_selected => PatcherStep::PatchFile,
+        PatcherActivity::Idle if !original_selected => PatcherStep::Original,
+        PatcherActivity::Output | PatcherActivity::Idle => PatcherStep::Output,
     }
 }
 

@@ -5,8 +5,8 @@ pub use parkforge::{
     BuildConfig, BuildConfigValue, BuildDiagnostic, BuildProgress, GameId, RebuildProgress,
 };
 pub(crate) use parkforge::{
-    BuildError, BuildPaths, CheckError, ExtractError, ExtractionProgress, IdentifyError,
-    DiscMetadata, ProjectConfig, ProjectError, RebuildError, SourceMount,
+    BuildError, BuildPaths, CheckError, DiscMetadata, ExtractError, ExtractionProgress,
+    IdentifyError, ProjectConfig, ProjectError, RebuildError, SourceMount,
 };
 
 #[allow(clippy::too_many_arguments)]

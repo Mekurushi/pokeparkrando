@@ -148,51 +148,6 @@ targets = [
 ]
 
 [[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar01Zn02Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar01Zn02Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar01Zn02Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar01Zn02Dat_It.dac/Field",
-    "DATA/files/Field/Ar01Zn02Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar01Zn02Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar01Zn02Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar01Zn02Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar01Zn02Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar01Zn02Dat_Sp.dac/Gimmick/GkDatArc.dan",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar02Zn01Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar02Zn01Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar02Zn01Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar02Zn01Dat_It.dac/Field",
-    "DATA/files/Field/Ar02Zn01Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar03Zn03Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar03Zn03Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar03Zn03Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar03Zn03Dat_It.dac/Field",
-    "DATA/files/Field/Ar03Zn03Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar03Zn03Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar03Zn03Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar03Zn03Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar03Zn03Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar03Zn03Dat_Sp.dac/Gimmick/GkDatArc.dan",
-]
-
-[[games.R8AP01.source-mounts]]
 source = "DATA/files/Field/Ar03Zn03Dat.dac/Temporary/Field/ParkAr03Zn03Dat.dan"
 targets = [
     "DATA/files/Field/Ar03Zn03Dat_Fr.dac/Temporary/Field/ParkAr03Zn03Dat_Fr.dan",
@@ -208,15 +163,6 @@ targets = [
     "DATA/files/Field/Ar04Zn01Dat_Ge.dac/Field",
     "DATA/files/Field/Ar04Zn01Dat_It.dac/Field",
     "DATA/files/Field/Ar04Zn01Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar04Zn01Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar04Zn01Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar04Zn01Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar04Zn01Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar04Zn01Dat_Sp.dac/Gimmick/GkDatArc.dan",
 ]
 
 [[games.R8AP01.source-mounts]]
@@ -256,24 +202,6 @@ targets = [
 ]
 
 [[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar04Zn03Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar04Zn03Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar04Zn03Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar04Zn03Dat_It.dac/Field",
-    "DATA/files/Field/Ar04Zn03Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar04Zn03Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar04Zn03Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar04Zn03Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar04Zn03Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar04Zn03Dat_Sp.dac/Gimmick/GkDatArc.dan",
-]
-
-[[games.R8AP01.source-mounts]]
 source = "DATA/files/Field/Ar04Zn03Dat.dac/Temporary/Field/ParkAr04Zn03Dat.dan"
 targets = [
     "DATA/files/Field/Ar04Zn03Dat_Fr.dac/Temporary/Field/ParkAr04Zn03Dat_Fr.dan",
@@ -310,15 +238,6 @@ targets = [
 ]
 
 [[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar05Zn02Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar05Zn02Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar05Zn02Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar05Zn02Dat_It.dac/Field",
-    "DATA/files/Field/Ar05Zn02Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
 source = "DATA/files/Field/Ar05Zn02Dat.dac/Gimmick/GkDatArc.dan"
 targets = [
     "DATA/files/Field/Ar05Zn02Dat_Fr.dac/Gimmick/GkDatArc.dan",
@@ -334,24 +253,6 @@ targets = [
     "DATA/files/Field/Ar05Zn02Dat_Ge.dac/Temporary/Field/ParkAr05Zn02Dat_Ge.dan",
     "DATA/files/Field/Ar05Zn02Dat_It.dac/Temporary/Field/ParkAr05Zn02Dat_It.dan",
     "DATA/files/Field/Ar05Zn02Dat_Sp.dac/Temporary/Field/ParkAr05Zn02Dat_Sp.dan",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar05Zn03Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar05Zn03Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar05Zn03Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar05Zn03Dat_It.dac/Field",
-    "DATA/files/Field/Ar05Zn03Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar05Zn03Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar05Zn03Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar05Zn03Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar05Zn03Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar05Zn03Dat_Sp.dac/Gimmick/GkDatArc.dan",
 ]
 
 [[games.R8AP01.source-mounts]]
@@ -400,15 +301,6 @@ targets = [
 ]
 
 [[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar06Zn02Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar06Zn02Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar06Zn02Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar06Zn02Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar06Zn02Dat_Sp.dac/Gimmick/GkDatArc.dan",
-]
-
-[[games.R8AP01.source-mounts]]
 source = "DATA/files/Field/Ar06Zn02Dat.dac/Temporary/Field/ParkAr06Zn02Dat.dan"
 targets = [
     "DATA/files/Field/Ar06Zn02Dat_Fr.dac/Temporary/Field/ParkAr06Zn02Dat_Fr.dan",
@@ -418,48 +310,12 @@ targets = [
 ]
 
 [[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar07Zn01Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar07Zn01Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar07Zn01Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar07Zn01Dat_It.dac/Field",
-    "DATA/files/Field/Ar07Zn01Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar07Zn01Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar07Zn01Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar07Zn01Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar07Zn01Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar07Zn01Dat_Sp.dac/Gimmick/GkDatArc.dan",
-]
-
-[[games.R8AP01.source-mounts]]
 source = "DATA/files/Field/Ar07Zn01Dat.dac/Temporary/Field/ParkAr07Zn01Dat.dan"
 targets = [
     "DATA/files/Field/Ar07Zn01Dat_Fr.dac/Temporary/Field/ParkAr07Zn01Dat_Fr.dan",
     "DATA/files/Field/Ar07Zn01Dat_Ge.dac/Temporary/Field/ParkAr07Zn01Dat_Ge.dan",
     "DATA/files/Field/Ar07Zn01Dat_It.dac/Temporary/Field/ParkAr07Zn01Dat_It.dan",
     "DATA/files/Field/Ar07Zn01Dat_Sp.dac/Temporary/Field/ParkAr07Zn01Dat_Sp.dan",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar99Zn01Dat.dac/Field"
-targets = [
-    "DATA/files/Field/Ar99Zn01Dat_Fr.dac/Field",
-    "DATA/files/Field/Ar99Zn01Dat_Ge.dac/Field",
-    "DATA/files/Field/Ar99Zn01Dat_It.dac/Field",
-    "DATA/files/Field/Ar99Zn01Dat_Sp.dac/Field",
-]
-
-[[games.R8AP01.source-mounts]]
-source = "DATA/files/Field/Ar99Zn01Dat.dac/Gimmick/GkDatArc.dan"
-targets = [
-    "DATA/files/Field/Ar99Zn01Dat_Fr.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar99Zn01Dat_Ge.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar99Zn01Dat_It.dac/Gimmick/GkDatArc.dan",
-    "DATA/files/Field/Ar99Zn01Dat_Sp.dac/Gimmick/GkDatArc.dan",
 ]
 
 [[games.R8AP01.source-mounts]]

@@ -217,6 +217,7 @@ impl<'a> PatcherView<'a> {
         }
     }
 
+    #[allow(clippy::cast_precision_loss)]
     fn format_bytes(bytes: u64) -> String {
         const KIB: u64 = 1_024;
         const MIB: u64 = KIB * 1_024;
