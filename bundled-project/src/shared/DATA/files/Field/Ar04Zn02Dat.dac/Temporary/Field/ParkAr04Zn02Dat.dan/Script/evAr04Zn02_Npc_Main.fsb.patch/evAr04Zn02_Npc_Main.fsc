@@ -25,6 +25,9 @@ extern int get_held_item_kind();
 extern void remove_held_item();
 extern int get_npc_state(int object_id);
 extern void fade_out(int red, int green, int blue, int frames);
+extern void fade_out_bgm(int frames);
+extern void despawn_field();
+extern void EA04_Z02_D03(int param_1);
 extern void set_berry_counter_visible(bool visible);
 extern int attraction_show_yes_no_question(int param_1, string dialog_id);
 extern void enter_attraction(int param_1, int attraction_id);
@@ -512,6 +515,34 @@ void rhyperior_dialog(int param_1){
     end_event_script(param_1);
 }
 
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+void ETAXIDEMO(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        int event_script = get_module("EventScript");
+        int sound_manager = get_module("SoundManager");
+
+        fade_out_bgm(30);
+        @syscall(0,0x15,0x16,sound_manager,6,0.0);
+        @syscall(0,0x15,0x16,sound_manager,8,0.0);
+        @syscall(0,0x15,0x16,sound_manager,7,0.0);
+        fade_out(0,0,0,30);
+        despawn_field();
+        spawn_object_if_missing(0x11d);
+        @syscall(0,0x15,0xca,event_script,-1);
+        EA04_Z02_D03(param_1);
+        @syscall(0,0x15,0,global_manager,"fFuwarideDemo",1);
+        @syscall(0,0x15,0x16,sound_manager,6,1.0);
+        @syscall(0,0x15,0x16,sound_manager,8,1.0);
+        @syscall(0,0x15,0x16,sound_manager,7,1.0);
+    }
+    end_event_script(param_1);
+}
+
 void drifblim_dialog(int param_1){
     const int object_id = 0x11d;
     int player_accessor = lock_player_and_get_accessor();
@@ -594,7 +625,7 @@ void drifblim_dialog(int param_1){
             @syscall(0,0x15,0,global_manager,"fFuwarideService",service_count + 1);
             drop_held_item_animation();
             fade_out_audio(30,false,false,false);
-            @syscall(0,0x15,4,event_script,4,1);
+            @syscall(0,0x15,4,event_script,2,1);
         }
     }
 

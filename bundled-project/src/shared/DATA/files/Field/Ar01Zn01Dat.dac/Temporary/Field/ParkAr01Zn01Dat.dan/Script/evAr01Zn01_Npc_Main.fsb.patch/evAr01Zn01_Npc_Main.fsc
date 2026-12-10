@@ -24,10 +24,12 @@ extern void fade_out(int red, int green, int blue, int frames);
 extern void force_fade_in(int red, int green, int blue, int duration_frames);
 extern void force_fade_out(int red, int green, int blue, int duration_frames);
 extern void EA01_Z01_D04(int param_1);
+extern void EA01_Z01_D02(int param_1);
 extern void EA01_Z01_D05(int param_1);
 extern void EA01_Z01_D06(int param_1);
 extern void EA01_Z01_D07(int param_1);
 extern void configure_npc(int object_id);
+extern int spawn_object_if_missing(int object_id);
 extern void set_object_position(int object_id, int x, int y, int z);
 extern void set_object_rotation(int object_id, int x, int y, int z);
 extern void set_event_frame_visible_with_fade(int visible);
@@ -529,6 +531,33 @@ void bulbasaur_dialog(int param_1){
     rotate_object(object_id,0,0x14d,0);
     end_event_script(param_1);
     return;
+}
+
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+void ETAXIDEMO(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        int event_script = get_module("EventScript");
+        int sound_manager = get_module("SoundManager");
+
+        fade_out_bgm(30);
+        @syscall(0,0x15,0x16,sound_manager,6,0.0);
+        @syscall(0,0x15,0x16,sound_manager,8,0.0);
+        @syscall(0,0x15,0x16,sound_manager,7,0.0);
+        @syscall(0,0x15,0xca,event_script,-1);
+        despawn_field();
+        spawn_object_if_missing(0x22);
+        EA01_Z01_D02(param_1);
+        @syscall(0,0x15,0,global_manager,"fFuwarideDemo",1);
+        @syscall(0,0x15,0x16,sound_manager,6,1.0);
+        @syscall(0,0x15,0x16,sound_manager,8,1.0);
+        @syscall(0,0x15,0x16,sound_manager,7,1.0);
+    }
+    end_event_script(param_1);
 }
 
 void drifblim_dialog(int param_1){

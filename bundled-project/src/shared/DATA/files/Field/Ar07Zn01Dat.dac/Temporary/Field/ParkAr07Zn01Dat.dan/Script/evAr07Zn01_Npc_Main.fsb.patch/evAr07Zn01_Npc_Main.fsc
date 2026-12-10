@@ -39,6 +39,7 @@ extern void update_npc_state(int param_1);
 extern void setup_player_for_zone();
 extern void update_prisma_state();
 extern void clear_wand_check();
+extern void EA07_Z01_D03(int param_1);
 
 const int DIALOG_MEW_OBJECT_ID = 0x206;
 const int PIPLUP_OBJECT_ID = 0x207;
@@ -66,6 +67,21 @@ void EBALLOONAREA(int param_1){
         SKYGARDEN_PIPLUP_SKYBALLOON_AREA,
         SKYGARDEN_PIPLUP_SKYBALLOON_POSITION
     );
+}
+
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+void EBALLOONDEMO(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        int event_script = get_module("EventScript");
+        EA07_Z01_D03(param_1);
+        @syscall(0,0x15,0,global_manager,"fBalloonMove",1);
+    }
+    end_event_script(param_1);
 }
 
 void piplup_dialog(int param_1){

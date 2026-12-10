@@ -1,9 +1,22 @@
 extern int get_module(string name);
 extern void fade_out_sound(int duration);
+extern void end_event_script(int param_1);
+extern void EA04_Z02_D02(int param_1);
 
 config int MAGMA_ZONE_MAIN_AREA_CAVERN_ZONE_TRUCK_ZONE;
 config int MAGMA_ZONE_MAIN_AREA_CAVERN_ZONE_TRUCK_AREA;
 config int MAGMA_ZONE_MAIN_AREA_CAVERN_ZONE_TRUCK_POSITION;
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+export void EA04_Z02_D2W(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+        end_event_script(param_1);
+    }
+    else{
+        EA04_Z02_D02(param_1);
+    }
+}
 
 void ZONECHANGETR(int param_1){
     int event_script = get_module("EventScript");

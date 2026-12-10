@@ -73,6 +73,10 @@ impl Patcher {
                 BuildConfigValue::Boolean(appkprk.options().remove_errand_power_comp_locations()),
             ),
             (
+                "REMOVE_TRANSITION_CUTSCENES".to_owned(),
+                BuildConfigValue::Boolean(true),
+            ),
+            (
                 "PATCHER_VERSION_MAJOR".to_owned(),
                 BuildConfigValue::Integer(
                     env!("CARGO_PKG_VERSION_MAJOR").parse().unwrap_or_default(),

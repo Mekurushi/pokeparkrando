@@ -1,6 +1,8 @@
 base_address = 0x50000
 
 [functions]
+EBALLOONDEMO = 0x62ba4
+EA07_Z01_D03 = 0x58750
 A07_Z01_INIT = 0x63ca0
 mew_dialog = 0x61ed4
 piplup_dialog = 0x62bf0

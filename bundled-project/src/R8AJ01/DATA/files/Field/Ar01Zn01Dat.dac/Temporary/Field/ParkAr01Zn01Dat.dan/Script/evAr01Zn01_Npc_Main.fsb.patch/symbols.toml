@@ -80,6 +80,7 @@ fade_out = 0x51e9c
 force_fade_in = 0x500c8
 force_fade_out = 0x50124
 EA01_Z01_D04 = 0x58a40
+EA01_Z01_D02 = 0x57efc
 EA01_Z01_D05 = 0x58df8
 EA01_Z01_D06 = 0x5932c
 EA01_Z01_D07 = 0x599dc
@@ -87,6 +88,7 @@ clear_wand_check = 0x54b44
 
 # magikarp unlock
 configure_npc = 0x545b0
+spawn_object_if_missing = 0x545b0
 set_object_position = 0x536bc
 set_object_rotation = 0x5375c
 set_event_frame_visible_with_fade = 0x51ae0
@@ -143,6 +145,7 @@ fade_out_sound = 0x513f4
 travel_to = 0x572dc
 
 # Drifblim dialog
+ETAXIDEMO = 0x60f8c
 drifblim_dialog = 0x61094
 show_npc_dialog_mode_0 = 0x52008
 choose_fast_travel_destination = 0x5760c

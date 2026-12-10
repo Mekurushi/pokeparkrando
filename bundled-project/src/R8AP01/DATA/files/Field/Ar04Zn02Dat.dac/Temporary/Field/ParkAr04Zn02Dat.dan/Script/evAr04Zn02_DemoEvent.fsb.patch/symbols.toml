@@ -3,4 +3,6 @@ base_address = 0x50000
 [functions]
 get_module = 0x50044
 fade_out_sound = 0x513f4
+end_event_script = 0x50080
+EA04_Z02_D02 = 0x58ae0
 ZONECHANGETR = 0x583f0
