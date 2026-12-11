@@ -1,0 +1,16 @@
+[[edits]]
+table = "EnterZoneScriptList"
+row = 0
+
+[edits.set]
+chapter_range_condition_enabled = { value = 0 }
+minimum_chapter = { value = 0 }
+maximum_chapter = { value = 0 }
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 1
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 2

@@ -1,0 +1,154 @@
+base_address = 0x50000
+
+[functions]
+special_spawn_condition = 0x5bef4
+rescue_magikarp_cutscene = 0x5c808
+get_module = 0x50044
+lock_npc_and_get_accessor = 0x511b4
+despawn = 0x5461c
+turtwig_dialog = 0x6164c
+bulbasaur_dialog = 0x6059c
+buneary_dialog = 0x61b3c
+pachirisu_dialog = 0x620a8
+munchlax_dialog = 0x62394
+treecko_dialog = 0x6267c
+chimchar_dialog = 0x62990
+magikarp_dialog = 0x62c3c
+lotad_dialog = 0x62ee8
+caterpie_dialog = 0x631ec
+weedle_dialog = 0x634d4
+event_bidoof_dialog = 0x5f338
+unlock_bidoof_beach = 0x5f1d8
+oddish_dialog = 0x63780
+shroomish_dialog = 0x63a34
+bonsly_dialog = 0x63cd8
+shinx_dialog = 0x64010
+mankey_dialog = 0x642bc
+aipom_dialog = 0x645a0
+spearow_dialog = 0x64880
+torterra_dialog = 0x64b2c
+starly_dialog = 0x64e14
+butterfree_dialog = 0x650c0
+tropius_dialog = 0x6536c
+bibarel_dialog = 0x655a8
+ambipom_dialog = 0x65854
+sudowoodo_dialog = 0x65b00
+scyther_dialog = 0x65db4
+leafeon_dialog = 0x6616c
+croagunk_dialog = 0x5f9f8
+bidoof_dialog = 0x6648c
+bidoof2_dialog = 0x665dc
+bidoof3_dialog = 0x6672c
+starly2_dialog = 0x6687c
+starly3_dialog = 0x66b4c
+aipom2_dialog = 0x66df8
+starly4_dialog = 0x670d8
+athletic_spearow_dialog = 0x67374
+lotad2_dialog = 0x67764
+lotad3_dialog = 0x67a48
+starly5_dialog = 0x67d28
+buneary2_dialog = 0x67fb4
+shinx2_dialog = 0x684f0
+turtwig2_dialog = 0x6877c
+butterfree2_dialog = 0x68ea4
+munchlax2_dialog = 0x69130
+caterpie2_dialog = 0x69418
+pachirisu2_dialog = 0x696bc
+
+show_yes_no_question = 0x54d4c
+get_object_accessor = 0x50f20
+fade_in = 0x51f1c
+show_npc_dialog = 0x51f9c
+give_berries = 0x5733c
+friendship_banner = 0x54c90
+set_bestfriend = 0x54948
+complete_event = 0x54bc8
+end_event_script = 0x50080
+unlock_pokemon = 0x501fc
+lock_player_and_get_accessor = 0x50fb0
+face_player_and_npc = 0x521f8
+remove_held_item = 0x50510
+get_held_item_kind = 0x502a0
+is_friend = 0x5473c
+
+AR01ZN01_INI = 0x69e20
+AR01ZN01_DEF = 0x69db4
+setup_player_for_zone = 0x54494
+SETGIMMICK = 0x5a67c
+fade_out_bgm = 0x51500
+fade_out = 0x51e9c
+force_fade_in = 0x500c8
+force_fade_out = 0x50124
+EA01_Z01_D04 = 0x58a40
+EA01_Z01_D02 = 0x57efc
+EA01_Z01_D05 = 0x58df8
+EA01_Z01_D06 = 0x5932c
+EA01_Z01_D07 = 0x599dc
+clear_wand_check = 0x54b44
+
+# magikarp unlock
+configure_npc = 0x545b0
+spawn_object_if_missing = 0x545b0
+set_object_position = 0x536bc
+set_object_rotation = 0x5375c
+set_event_frame_visible_with_fade = 0x51ae0
+object_id_to_friend_id = 0x549dc
+play_sound_effect = 0x5139c
+reset_object_after_event = 0x51268
+despawn_field = 0x512e8
+hide_event_frame = 0x51b08
+fade_in_bgm = 0x514d8
+restore_player_control = 0x5113c
+update_npc_story_state = 0x5c550
+
+# original power competition functions
+store_pre_competition_state = 0x51e3c
+get_player_accessor = 0x50ec0
+drop_held_item_animation = 0x540a4
+wait_frames = 0x500bc
+run_power_competition = 0x50840
+despawn_player_object = 0x54440
+spawn_player_object = 0x543ec
+respawn_field = 0x5130c
+face_object_accessors_instantly = 0x50724
+restore_pre_competition_state = 0x51e68
+set_npc_state = 0x51cb0
+
+# Unlock scenes
+do_unlock_scenes = 0x5b6d8
+has_wand_check = 0x54b70
+is_unlock_scene_played = 0x550d8
+show_unlock_cutscene_at_position = 0x55eac
+show_unlock_cutscene_at_current_position = 0x55838
+
+# RETURN_AT
+RETURN_AT = 0x69ec0
+set_player_at = 0x52fc0
+cleared_prisma_goal_dialog = 0x5cf24
+reset_camera = 0x51ab8
+point_camera_between = 0x51978
+has_beaten_attraction_record = 0x54f68
+do_dialog_with_scene = 0x52188
+spawn_for_short_duration = 0x5ac38
+SETMUFFINBOX = 0x5a498
+
+# Bulbasaur dialog
+face_object_towards_player_synchronously = 0x53c18
+attraction_show_yes_no_question = 0x52074
+set_berry_counter_visible = 0x5751c
+enter_attraction = 0x56b3c
+rotate_object = 0x537c8
+
+# Drifblim fast travel
+STAXIAREA = 0x57adc
+fade_out_sound = 0x513f4
+travel_to = 0x572dc
+
+# Drifblim dialog
+ETAXIDEMO = 0x60f8c
+drifblim_dialog = 0x61094
+show_npc_dialog_mode_0 = 0x52008
+choose_fast_travel_destination = 0x5760c
+fade_out_audio = 0x516b0
+
+set_chapter = 0x54a10

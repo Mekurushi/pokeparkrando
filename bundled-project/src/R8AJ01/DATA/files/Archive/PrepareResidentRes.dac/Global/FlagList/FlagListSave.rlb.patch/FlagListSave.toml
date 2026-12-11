@@ -1,0 +1,242 @@
+[[edits]]
+table = "FlagTable"
+row = 89
+
+[edits.set]
+flag_name = { value = "f0101ShroomishBox" }
+
+[[edits]]
+table = "FlagTable"
+row = 63
+
+[edits.set]
+flag_name = { value = "f0401MagnemiteBox1" }
+
+[[edits]]
+table = "FlagTable"
+row = 87
+
+[edits.set]
+flag_name = { value = "f0401MagnemiteBox2" }
+
+[[edits]]
+table = "FlagTable"
+row = 91
+
+[edits.set]
+flag_name = { value = "f0401MagnemiteBox3" }
+
+[[edits]]
+table = "FlagTable"
+row = 95
+
+[edits.set]
+flag_name = { value = "f0401DiglettBox" }
+
+[[edits]]
+table = "FlagTable"
+row = 172
+
+[edits.set]
+flag_name = { value = "f0101MagikarpRescued" }
+
+[[edits]]
+table = "FlagTable"
+row = 144
+
+[edits.set]
+flag_name = { value = "f0101WeedleTree" }
+
+[[edits]]
+table = "FlagTable"
+row = 147
+
+[edits.set]
+flag_name = { value = "f0101CaterpieTree" }
+
+[[edits]]
+table = "FlagTable"
+row = 192
+
+[edits.set]
+flag_name = { value = "f0101BattleCounter" }
+
+[[edits]]
+table = "FlagTable"
+row = 182
+
+[edits.set]
+flag_name = { value = "f0302MamoswineRevived" }
+
+[[edits]]
+table = "FlagTable"
+row = 96
+
+[edits.set]
+flag_name = { value = "f0402BaltoyBox" }
+
+[[edits]]
+table = "FlagTable"
+row = 124
+
+[edits.set]
+flag_name = { value = "f0402UnlockGolem" }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0101BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[edits]]
+table = "FlagTable"
+row = 104
+
+[edits.set]
+flag_name = { value = "f0302PresentHimeguma" }
+
+[[edits]]
+table = "FlagTable"
+row = 105
+
+[edits.set]
+flag_name = { value = "f0302PresentZenigame" }
+
+[[edits]]
+table = "FlagTable"
+row = 106
+
+[edits.set]
+flag_name = { value = "f0302PresentMuchul" }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0301BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0301BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0302BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0302BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0401BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0401BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0402BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0402BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0501BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0501BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[edits]]
+table = "FlagTable"
+row = 53
+
+[edits.set]
+flag_name = { value = "f0501KakunaTree" }
+
+[[edits]]
+table = "FlagTable"
+row = 55
+
+[edits.set]
+flag_name = { value = "f0502VoltorbJar" }
+
+[[edits]]
+table = "FlagTable"
+row = 76
+
+[edits.set]
+flag_name = { value = "f0501MetapodTree" }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0502BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0502BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0601BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0601BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[edits]]
+table = "FlagTable"
+row = 178
+
+[edits.set]
+flag_name = { value = "f0601SkorupiLever" }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0602BattleCounter" }
+bit_width = { value = 1 }
+
+[[appends]]
+table = "FlagTable"
+[appends.row]
+flag_name = { value = "f0602BattleCounterNum" }
+bit_width = { value = 4 }
+
+[[edits]]
+table = "FlagTable"
+row = 139
+
+[edits.set]
+flag_name = { value = "f9901CelebiPowerComp" }
+

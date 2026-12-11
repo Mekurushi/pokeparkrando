@@ -1,0 +1,2251 @@
+extern int get_module(string name);
+extern int lock_npc_and_get_accessor(int object_id);
+extern int show_yes_no_question(int param_1, string dialog_id);
+extern int get_object_accessor(int param_1, int object_id, bool use_provided_object_id);
+extern void fade_in(int red, int green, int blue, int frames);
+extern void show_npc_dialog(int param_1, string dialog_id);
+extern void give_berries(int value);
+extern void complete_event();
+extern int lock_player_and_get_accessor();
+extern void face_player_and_npc(int object_id, int param_2);
+extern void end_event_script(int param_1);
+extern void friendship_banner(string banner_id);
+extern void set_bestfriend(int object_id);
+extern int get_held_item_kind();
+extern void remove_held_item();
+extern void store_pre_competition_state();
+extern int get_player_accessor();
+extern void drop_held_item_animation();
+extern void wait_frames(int frames);
+extern int run_power_competition(int player_object_id, int enemy_object_id);
+extern void despawn_player_object();
+extern void spawn_player_object();
+extern void respawn_field();
+extern void face_object_accessors_instantly(int player_accessor, int object_accessor, int immediate);
+extern void restore_pre_competition_state(int object_id);
+extern int spawn_object_if_missing(int object_id);
+extern void set_object_position(int object_id, int x, int y, int z);
+extern void set_object_rotation_instantly(int object_id, int x, int y, int z);
+extern void setup_player_for_zone();
+extern void cleanup_debug_object(int object_id);
+extern void update_npc_story_state(int param_1);
+extern void clear_wand_check();
+extern int has_wand_check();
+extern void fade_out(int red, int green, int blue, int frames);
+extern void fade_out_bgm(int frames);
+extern void show_unlock_cutscene_at_position(int param_1, int object_id, string dialog_id, int camera_preset, int param_5, float x, float y, float z);
+extern void fade_in_bgm(int frames);
+extern void fade_out_audio(int frames, bool fade_channel_6, bool fade_channel_8, bool fade_channel_7);
+extern void play_sound_effect(int sound_id, int fade_in_frames);
+extern void set_berry_counter_visible(bool visible);
+extern void choose_fast_travel_destination(int param_1, int object_id, int current_destination);
+extern void show_npc_dialog_mode_0(int param_1, string dialog_id);
+extern void rotate_object(int object_id, int x_rotation, int y_rotation, int z_rotation);
+extern int ask_quiz_question(int param_1, string question_id, string answer_1_id, string answer_2_id, string answer_3_id, string correct_answer_id);
+extern void start_carvanha_scene(int param_1);
+extern int attraction_show_yes_no_question(int param_1, string dialog_id);
+extern void enter_attraction(int param_1, int attraction_id);
+extern void fade_out_sound(int duration);
+extern void travel_to(int zone, int area, int position);
+extern void set_player_at(int x, int y, int z);
+extern void set_player_rotation(int x, int y, int z);
+extern void set_npc_state(int object_id, int state);
+extern void do_dialog_with_scene(int param_1, int object_id, string dialog_id, int scene);
+extern void reset_object_after_event(int object_id);
+extern void reset_camera();
+extern void restore_player_control();
+extern void despawn_field();
+extern void EA03_Z01_D02(int param_1);
+extern void EA03_Z01_D03(int param_1);
+extern void face_object_towards_player_synchronously(int object_id, int param_2);
+extern void face_player_towards_object_synchronously(int object_id, int param_2);
+extern void spawn_for_short_duration(int object_id);
+
+config int BATTLE_COUNT;
+config bool EACH_ZONE;
+config int BEACH_ZONE_RECYCLE_AREA_GYARADOS_ATTRACTION_ID;
+config int BEACH_ZONE_MAIN_AREA_PELIPPER_ATTRACTION_ID;
+config int BEACH_ZONE_LAPRAS_AREA_BEACH_ZONE_LAPRAS_ZONE;
+config int BEACH_ZONE_LAPRAS_AREA_BEACH_ZONE_LAPRAS_AREA;
+config int BEACH_ZONE_LAPRAS_AREA_BEACH_ZONE_LAPRAS_POSITION;
+config int BEACH_ZONE_MAIN_AREA_MEADOW_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_MEADOW_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_MEADOW_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int BEACH_ZONE_MAIN_AREA_TREEHOUSE_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_TREEHOUSE_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_TREEHOUSE_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int BEACH_ZONE_MAIN_AREA_ICE_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_ICE_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_ICE_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int BEACH_ZONE_MAIN_AREA_CAVERN_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_CAVERN_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_CAVERN_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int BEACH_ZONE_MAIN_AREA_MAGMA_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_MAGMA_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_MAGMA_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int BEACH_ZONE_MAIN_AREA_HAUNTED_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_HAUNTED_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_HAUNTED_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int BEACH_ZONE_MAIN_AREA_GRANITE_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_GRANITE_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_GRANITE_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int BEACH_ZONE_MAIN_AREA_FLOWER_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int BEACH_ZONE_MAIN_AREA_FLOWER_DRIFBLIM_FAST_TRAVEL_AREA;
+config int BEACH_ZONE_MAIN_AREA_FLOWER_DRIFBLIM_FAST_TRAVEL_POSITION;
+
+void A03_Z01_INIT(int param_1){
+
+    int event_script = get_module("EventScript");
+    @syscall(0,0x15,0x65,event_script,0,0,0,1);
+    setup_field(param_1);
+    fade_in(0,0,0,0x1e);
+    clear_wand_check();
+    end_event_script(param_1);
+    return;
+}
+
+void AR03ZN01_DEF(int param_1){
+
+    setup_field(param_1);
+    fade_in(0,0,0,0x1e);
+    clear_wand_check();
+    end_event_script(param_1);
+    return;
+}
+
+config bool SKIP_UNLOCK_SCENES;
+
+void do_unlock_scenes(int param_1){
+    if(SKIP_UNLOCK_SCENES){
+        return;
+    }
+
+    int global_manager = get_module("GlobalManager");
+    if(has_wand_check() == 1){
+        fade_out(0,0,0,0x3c);
+    }
+
+    // Krabby
+    if(@syscall(0,0x15,0x29,global_manager,0x31) == 1){
+        show_unlock_cutscene_at_position(param_1,0x75,"31_00220",0,0,628.6,-39.0,467.6);
+    }
+
+    // Totodile
+    if(@syscall(0,0x15,0x29,global_manager,0x32) == 1){
+        show_unlock_cutscene_at_position(param_1,0x76,"31_00230",10,0,628.6,-39.0,467.6);
+    }
+
+    // Mudkip
+    if(@syscall(0,0x15,0x29,global_manager,0x33) == 1){
+        show_unlock_cutscene_at_position(param_1,0x77,"31_00240",0,0,628.6,-39.0,467.6);
+    }
+
+    // Corphish
+    if(@syscall(0,0x15,0x29,global_manager,0x34) == 1){
+        show_unlock_cutscene_at_position(param_1,0x78,"31_00250",10,0,171.6,-44.0,1485.3);
+    }
+
+    // Golduck
+    if(@syscall(0,0x15,0x29,global_manager,0x39) == 1){
+        show_unlock_cutscene_at_position(param_1,0x7f,"31_00310",20,0,-450.0,-42.0,937.0);
+    }
+
+    // Floatzel
+    if(@syscall(0,0x15,0x29,global_manager,0x3a) == 1){
+        show_unlock_cutscene_at_position(param_1,0x80,"31_00320",10,0,-450.0,-42.0,937.0);
+    }
+
+    // TODO: texts
+
+    // Blastoise
+    if(@syscall(0,0x15,0x29,global_manager,0x3d) == 1){
+        show_unlock_cutscene_at_position(param_1,0x83,"31_00350",10,0,-450.0,-42.0,937.0);
+    }
+
+    // Beach Bidoof
+    if(@syscall(0,0x15,0x29,global_manager,0x3e) == 1){
+        show_unlock_cutscene_at_position(param_1,0x84,"31_00350",10,0,-450.0,-42.0,937.0);
+    }
+
+    int event_script = get_module("EventScript");
+    @syscall(0,0x15,400,event_script,0,1);
+    int audio_state = @syscall(0,0x15,0x1f7,event_script,0x17e3);
+    if(audio_state == 0){
+        fade_in_bgm(0x1e);
+    }
+    return;
+}
+
+void reset_field_audio(){
+    int event_script = get_module("EventScript");
+    int sound_manager = get_module("SoundManager");
+    @syscall(0,0x15,0x1f5,event_script,0x1832,10);
+    wait_frames(10);
+    @syscall(0,0x15,0x191,event_script,30);
+    @syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+}
+
+void setup_field(int param_1){
+    reset_field_audio();
+    cleanup_debug_object(0x4e22);
+    cleanup_debug_object(0x4e23);
+    lock_player_and_get_accessor();
+    setup_player_for_zone();
+    SETITEMS(param_1);
+    do_unlock_scenes(param_1);
+    special_spawn_condition(param_1);
+    update_npc_story_state(param_1);
+    return;
+}
+
+void piplup_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x6b,
+        0x98c,
+        "31_00380",
+        "31_10040",
+        "31_10050",
+        "31_10070",
+        "31_10090",
+        "31_10080"
+    );
+}
+
+void buizel_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x6c,
+        0x9f5,
+        "31_00390",
+        "31_10140",
+        "31_10150",
+        "31_10170",
+        "31_10190",
+        "31_10180"
+    );
+}
+
+void psyduck_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x6d,
+        0x1346,
+        "31_00400",
+        "31_10240",
+        "31_10250",
+        "31_10270",
+        "31_10290",
+        "31_10280"
+    );
+}
+
+void slowpoke_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x6e,
+        0x12a1,
+        "31_00410",
+        "31_10340",
+        "31_10350",
+        "31_10370",
+        "31_10390",
+        "31_10380"
+    );
+}
+
+void azurill_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x6f,
+        0xd10,
+        "31_00420",
+        "31_10440",
+        "31_10450",
+        "31_10470",
+        "31_10490",
+        "31_10480"
+    );
+}
+
+void corsola_dialog(int param_1){
+    quiz_dialog(
+        param_1,
+        0x70,
+        0x13fa,
+        0,
+        "31_00430",
+        "31_10540",
+        "31_10550",
+        "31_10570",
+        "31_10590",
+        "31_10580"
+    );
+}
+
+void taillow_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x71,
+        0x1355,
+        "31_00440",
+        "31_10640",
+        "31_10650",
+        "31_10670",
+        "31_10690",
+        "31_10680"
+    );
+}
+
+void starly_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x72,
+        0xbe4,
+        "31_00450",
+        "31_10740",
+        "31_10750",
+        "31_10770",
+        "31_10790",
+        "31_10780"
+    );
+}
+
+void spearow_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x73,
+        0x1193,
+        "11_00560",
+        "31_10840",
+        "31_10850",
+        "31_10870",
+        "31_10880",
+        "31_10880"
+    );
+}
+
+void wingull_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x74,
+        0xe69,
+        "31_00470",
+        "31_10940",
+        "31_10950",
+        "31_10970",
+        "31_10990",
+        "31_10980"
+    );
+}
+
+void krabby_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x75,
+        0xe87,
+        "31_00480",
+        "31_11040",
+        "31_11050",
+        "31_11070",
+        "31_11090",
+        "31_11080"
+    );
+}
+
+void totodile_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x76,
+        0x13be,
+        "31_00490",
+        "31_11140",
+        "31_11150",
+        "31_11170",
+        "31_11190",
+        "31_11180"
+    );
+}
+
+void mudkip_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x77,
+        0x13af,
+        "31_00500",
+        "31_11240",
+        "31_11250",
+        "31_11270",
+        "31_11290",
+        "31_11280"
+    );
+}
+
+void corphish_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x78,
+        0xb3f,
+        "31_00510",
+        "31_11340",
+        "31_11350",
+        "31_11370",
+        "31_11390",
+        "31_11380"
+    );
+}
+
+void corphish2_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x79,
+        0xbb7,
+        "31_00520",
+        "31_11440",
+        "31_11450",
+        "31_11470",
+        "31_11490",
+        "31_11480"
+    );
+}
+
+void wynaut_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(0x7a);
+    face_player_and_npc(0x7a,0);
+    @syscall(0,0x15,0x28,object_accessor,0xae5,0,1.0,1.0);
+    show_npc_dialog(param_1,"31_11500");
+    end_event_script(param_1);
+}
+
+void carvanha_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(0x7b);
+    face_player_and_npc(0x7b,0);
+    @syscall(0,0x15,0x28,object_accessor,0x10a3,0,1.0,1.0);
+    show_npc_dialog(param_1,"31_11600");
+    end_event_script(param_1);
+}
+
+void sharpedo_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(0x7c);
+    face_player_and_npc(0x7c,0);
+    @syscall(0,0x15,0x28,object_accessor,0x10b3,0,1.0,1.0);
+    show_npc_dialog(param_1,"31_11700");
+    end_event_script(param_1);
+}
+
+void wailord_dialog(int param_1){
+    int player_accessor = lock_player_and_get_accessor();
+    int global_manager = get_module("GlobalManager");
+    int object_accessor = lock_npc_and_get_accessor(0x7d);
+    face_player_and_npc(0x7d,0);
+
+    int recycle_box = @syscall(0,0x15,1,global_manager,"fRecycleBox");
+    int talked_to_wailord = @syscall(0,0x15,1,global_manager,"f0301TalkWhaloh");
+    if(recycle_box >= 6 && talked_to_wailord == 0){
+        drop_held_item_animation();
+    }
+    @syscall(0,0x15,0x28,object_accessor,0x103a,0,1.0,1.0);
+    if(recycle_box != 6){
+        show_npc_dialog(param_1,"31_11801");
+    }
+    else if(talked_to_wailord == 1){
+        show_npc_dialog(param_1,"31_11804");
+    }
+    else{
+        show_npc_dialog(param_1,"31_11802");
+        check_location(0x7d);
+        @syscall(0,0x15,1,player_accessor,0x4c);
+        friendship_banner("31_00613");
+        @syscall(0,0x15,0,global_manager,"f0301TalkWhaloh",1);
+    }
+    end_event_script(param_1);
+}
+
+void vaporeon_dialog(int param_1){
+    power_competition_dialog_with_friendship_count_check(
+        param_1,
+        0x7e,
+        0xd97,
+        "31_00540",
+        30,
+        "31_11940",
+        "31_11950",
+        "31_11970",
+        "31_11990",
+        "31_11980",
+        "31_11901",
+        "31_11900"
+    );
+}
+
+void golduck_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x7f,
+        0xc2f,
+        "31_00550",
+        "31_12040",
+        "31_12050",
+        "31_12070",
+        "31_12090",
+        "31_12080"
+    );
+}
+
+void floatzel_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x80,
+        0x1094,
+        "31_00560",
+        "31_12140",
+        "31_12150",
+        "31_12170",
+        "31_12190",
+        "31_12180"
+    );
+}
+
+void staravia_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x81,
+        0x9e6,
+        "31_00570",
+        "31_12240",
+        "31_12250",
+        "31_12270",
+        "31_12290",
+        "31_12280"
+    );
+}
+
+void pidgeotto_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x82,
+        0x11a2,
+        "31_00580",
+        "31_12340",
+        "31_12350",
+        "31_12370",
+        "31_12390",
+        "31_12380"
+    );
+}
+
+void blastoise_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x83,
+        0xba8,
+        "31_00590",
+        "31_12440",
+        "31_12450",
+        "31_12470",
+        "31_12490",
+        "31_12480"
+    );
+}
+
+void bidoof_dialog(int param_1){
+    const int BIDOOF_OBJECT_ID = 0x84;
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    lock_player_and_get_accessor();
+
+    int wood_level = @syscall(0,0x15,1,global_manager,"fBippasWoodLevel");
+    int held_item_kind = get_held_item_kind();
+
+    int bidoof_accessor = lock_npc_and_get_accessor(BIDOOF_OBJECT_ID);
+    face_player_and_npc(BIDOOF_OBJECT_ID,0);
+
+    int has_pelipper_prisma = @syscall(0,0x15,0x51,global_manager,0x6);
+    if(wood_level == 1 && has_pelipper_prisma == 0){
+        @syscall(0,0x15,0x28,bidoof_accessor,0xa40,0,1.0,1.0);
+        show_npc_dialog(param_1,"31_60002");
+        end_event_script(param_1);
+        return;
+    }
+
+    if(wood_level == 3){
+        @syscall(0,0x15,0x28,bidoof_accessor,0xa40,0,1.0,1.0);
+        @syscall(0,0x15,2,bidoof_accessor,0x13,10);
+        show_npc_dialog(param_1,"31_12500");
+        end_event_script(param_1);
+        return;
+    }
+
+    if(held_item_kind == -1){
+        @syscall(0,0x15,0x28,bidoof_accessor,0xa40,0,1.0,1.0);
+        wood_level = @syscall(0,0x15,1,global_manager,"fBippasWoodLevel");
+        if(wood_level == 0){
+            show_npc_dialog(param_1,"31_60001");
+        }
+        else if(wood_level == 1){
+            show_npc_dialog(param_1,"31_60090");
+        }
+        else if(wood_level == 2){
+            show_npc_dialog(param_1,"31_60111");
+        }
+        end_event_script(param_1);
+        return;
+    }
+    else if(held_item_kind == 1){
+        @syscall(0,0x15,0x28,bidoof_accessor,0xa40,0,1.0,1.0);
+        @syscall(0,0x15,2,bidoof_accessor,0xb,10);
+        wood_level = @syscall(0,0x15,1,global_manager,"fBippasWoodLevel");
+        if(wood_level == 0){
+            show_npc_dialog(param_1,"31_60003");
+            fade_out(0,0,0,0x2d);
+            remove_held_item();
+            @syscall(0,0x15,0,global_manager,"fBippasWoodLevel",1);
+            start_carvanha_scene(param_1);
+            end_event_script(param_1);
+        }
+        else if(wood_level == 1){
+            show_npc_dialog(param_1,"31_60100");
+            @syscall(0,0x15,0,global_manager,"fBippasWoodLevel",2);
+            fade_out(0,0,0,0x2d);
+            remove_held_item();
+        }
+        else if(wood_level == 2){
+            show_npc_dialog(param_1,"31_60110");
+            @syscall(0,0x15,0,global_manager,"fBippasWoodLevel",3);
+            fade_out(0,0,0,0x2d);
+            remove_held_item();
+        }
+    }
+    else{
+        @syscall(0,0x15,0x28,bidoof_accessor,0xa40,0,1.0,1.0);
+        show_npc_dialog(param_1,"31_60121");
+    }
+
+    fade_out(0,0,0,0x2d);
+    respawn_field();
+    special_spawn_condition(param_1);
+    update_npc_story_state(param_1);
+    @syscall(0,0x15,0xca,event_script,-1);
+    wait_frames(1);
+    fade_in(0,0,0,0x2d);
+    end_event_script(param_1);
+}
+
+void ELAPLACEAREA(int param_1){
+    int event_script = get_module("EventScript");
+    fade_out_sound(15);
+    @syscall(0,0x15,400,event_script,3,0);
+    travel_to(
+        BEACH_ZONE_LAPRAS_AREA_BEACH_ZONE_LAPRAS_ZONE,
+        BEACH_ZONE_LAPRAS_AREA_BEACH_ZONE_LAPRAS_AREA,
+        BEACH_ZONE_LAPRAS_AREA_BEACH_ZONE_LAPRAS_POSITION
+    );
+}
+
+void lapras_dialog(int param_1){
+    const int LAPRAS_OBJECT_ID = 0x86;
+    int player_accessor = lock_player_and_get_accessor();
+
+    int lapras_accessor = lock_npc_and_get_accessor(LAPRAS_OBJECT_ID);
+    face_player_and_npc(LAPRAS_OBJECT_ID,0);
+
+    @syscall(0,0x15,0x28,lapras_accessor,0x1274,0,1.0,1.0);
+    @syscall(0,0x15,2,lapras_accessor,0x1b,10);
+    show_npc_dialog(param_1,"31_60261");
+
+    int wants_to_travel = attraction_show_yes_no_question(param_1,"31_60270");
+    if(wants_to_travel == 1){
+        @syscall(0,0x15,2,lapras_accessor,0x1b,10);
+        drop_held_item_animation();
+        if(!is_location_checked(LAPRAS_OBJECT_ID)){
+            show_npc_dialog(param_1,"31_60262");
+            @syscall(0,0x15,2,player_accessor,0x39,5);
+            friendship_banner("31_00616");
+            check_location(LAPRAS_OBJECT_ID);
+            show_npc_dialog(param_1,"31_60290");
+        }
+        else{
+            show_npc_dialog(param_1,"31_60290");
+        }
+        fade_out(0,0,0,0x3c);
+        int event_script = get_module("EventScript");
+        @syscall(0,0x15,4,event_script,0,1);
+        end_event_script(param_1);
+    }
+    else{
+        @syscall(0,0x15,2,lapras_accessor,0x1b,10);
+        show_npc_dialog(param_1,"31_60280");
+    }
+
+    update_npc_story_state(param_1);
+    end_event_script(param_1);
+}
+
+void pelipper_dialog(int param_1){
+    const int PELIPPER_OBJECT_ID = 0x87;
+    const int ATTRACTION_FEE = 10;
+
+    int player_accessor = lock_player_and_get_accessor();
+    int pelipper_accessor = lock_npc_and_get_accessor(PELIPPER_OBJECT_ID);
+    face_player_and_npc(PELIPPER_OBJECT_ID,0);
+
+    set_berry_counter_visible(true);
+    int wants_to_enter = attraction_show_yes_no_question(param_1,"31_60210");
+    if(wants_to_enter == 1){
+        int global_manager = get_module("GlobalManager");
+        int berry_count = @syscall(0,0x15,0x15,global_manager);
+        if(berry_count < ATTRACTION_FEE){
+            @syscall(0,0x15,2,pelipper_accessor,0x1b,10);
+            @syscall(0,0x15,0x28,pelipper_accessor,0xe78,0,1.0,1.0);
+            show_npc_dialog(param_1,"31_60240");
+        }
+        else{
+            @syscall(0,0x15,2,pelipper_accessor,0x1c,10);
+            @syscall(0,0x15,0x28,pelipper_accessor,0xe78,0,1.0,1.0);
+            @syscall(0,0x15,0x14,global_manager,-ATTRACTION_FEE);
+            show_npc_dialog(param_1,"31_60230");
+            set_berry_counter_visible(false);
+            @syscall(0,0x15,0,global_manager,"fRetAttraction",7);
+            fade_out(0,0,0,0x1e);
+            @syscall(0,0x15,0,player_accessor,0);
+            enter_attraction(param_1,BEACH_ZONE_MAIN_AREA_PELIPPER_ATTRACTION_ID);
+        }
+    }
+    else{
+        @syscall(0,0x15,2,pelipper_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,pelipper_accessor,0xe78,0,1.0,1.0);
+        show_npc_dialog(param_1,"31_60220");
+    }
+
+    set_berry_counter_visible(false);
+    rotate_object(PELIPPER_OBJECT_ID,0,0xb4,0);
+    update_npc_story_state(param_1);
+    end_event_script(param_1);
+}
+
+void gyarados_dialog(int param_1){
+    const int GYARADOS_OBJECT_ID = 0x88;
+    const int ATTRACTION_FEE = 10;
+
+    int player_accessor = lock_player_and_get_accessor();
+    int gyarados_accessor = lock_npc_and_get_accessor(GYARADOS_OBJECT_ID);
+    face_player_and_npc(GYARADOS_OBJECT_ID,0);
+
+    @syscall(0,0x15,2,gyarados_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+    set_berry_counter_visible(true);
+    int wants_to_enter = attraction_show_yes_no_question(param_1,"31_60150");
+    if(wants_to_enter == 1){
+        int global_manager = get_module("GlobalManager");
+        int berry_count = @syscall(0,0x15,0x15,global_manager);
+        if(berry_count < ATTRACTION_FEE){
+            @syscall(0,0x15,2,gyarados_accessor,0x1b,10);
+            @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+            show_npc_dialog(param_1,"31_60180");
+        }
+        else{
+            @syscall(0,0x15,2,gyarados_accessor,0x1c,10);
+            @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+            @syscall(0,0x15,0x14,global_manager,-ATTRACTION_FEE);
+            show_npc_dialog(param_1,"31_60170");
+            set_berry_counter_visible(false);
+            @syscall(0,0x15,0,global_manager,"fRetAttraction",6);
+            fade_out(0,0,0,0x1e);
+            @syscall(0,0x15,0,player_accessor,0);
+            enter_attraction(param_1,BEACH_ZONE_RECYCLE_AREA_GYARADOS_ATTRACTION_ID);
+        }
+    }
+    else{
+        @syscall(0,0x15,2,gyarados_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+        show_npc_dialog(param_1,"31_60160");
+    }
+
+    set_berry_counter_visible(false);
+    rotate_object(GYARADOS_OBJECT_ID,0,0xa9,0);
+    end_event_script(param_1);
+}
+
+void feraligatr_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x85,
+        0xc02,
+        "31_00610",
+        "31_12640",
+        "31_12650",
+        "31_12670",
+        "31_12690",
+        "31_12680"
+    );
+}
+
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+void ETAXIDEMO(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        int event_script = get_module("EventScript");
+        int sound_manager = get_module("SoundManager");
+
+        fade_out_bgm(30);
+        @syscall(0,0x15,0x16,sound_manager,6,0.0);
+        @syscall(0,0x15,0x16,sound_manager,8,0.0);
+        @syscall(0,0x15,0x16,sound_manager,7,0.0);
+        fade_out(0,0,0,30);
+        despawn_field();
+        spawn_object_if_missing(0x89);
+        @syscall(0,0x15,0xca,event_script,-1);
+        EA03_Z01_D03(param_1);
+        @syscall(0,0x15,0,global_manager,"fFuwarideDemo",1);
+        @syscall(0,0x15,0x16,sound_manager,6,1.0);
+        @syscall(0,0x15,0x16,sound_manager,8,1.0);
+        @syscall(0,0x15,0x16,sound_manager,7,1.0);
+    }
+    end_event_script(param_1);
+}
+
+void ELAPLACEDEMO(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        EA03_Z01_D02(param_1);
+        @syscall(0,0x15,0,global_manager,"fLaplaceMove",1);
+        @syscall(0,0x15,0,global_manager,"zfLaplaceDemoEvent",1);
+    }
+    end_event_script(param_1);
+}
+
+void drifblim_dialog(int param_1){
+    int object_id = 0x89;
+    int player_accessor = lock_player_and_get_accessor();
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    int field_info = get_module("mnFieldInfo");
+
+    drop_held_item_animation();
+    @syscall(0,0x15,0,global_manager,"rfFuwarideTaxi",0);
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+
+    int service_count = @syscall(0,0x15,1,global_manager,"fFuwarideService");
+    int service_dialog_state = @syscall(0,0x15,1,global_manager,"fTalkFuwarideService");
+    if(service_count == 3 && service_dialog_state == 0){
+        @syscall(0,0x15,2,object_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+        show_npc_dialog_mode_0(param_1,"02_80151");
+        @syscall(0,0x15,0,global_manager,"fTalkFuwarideService",1);
+        @syscall(0,0x15,2,player_accessor,0x4c,5);
+        play_sound_effect(0x7fa,0);
+        @syscall(0,0x15,0x11,field_info,0,"02_80153");
+        wait_frames(180);
+        @syscall(0,0x15,0x12,field_info);
+        check_location(object_id);
+    }
+
+    service_dialog_state = @syscall(0,0x15,1,global_manager,"fTalkFuwarideService");
+    if(service_count == 10 && service_dialog_state == 1){
+        @syscall(0,0x15,2,object_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+        show_npc_dialog_mode_0(param_1,"02_80152");
+        @syscall(0,0x15,0,global_manager,"fTalkFuwarideService",2);
+    }
+
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+
+    int berry_cost = 0;
+    if(service_count >= 0){
+        if(service_count < 3){
+            set_berry_counter_visible(true);
+            show_npc_dialog_mode_0(param_1,"02_80110");
+            berry_cost = 20;
+        }
+        else if(service_count < 10){
+            set_berry_counter_visible(true);
+            show_npc_dialog_mode_0(param_1,"02_80111");
+            berry_cost = 10;
+        }
+        else{
+            show_npc_dialog_mode_0(param_1,"02_80112");
+        }
+    }
+    else{
+        show_npc_dialog_mode_0(param_1,"02_80112");
+    }
+
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+    int berry_count = @syscall(0,0x15,0x15,global_manager);
+    if(berry_count < berry_cost){
+        show_npc_dialog_mode_0(param_1,"02_80120");
+        set_berry_counter_visible(false);
+        rotate_object(object_id,0,0x130,0);
+    }
+    else{
+        choose_fast_travel_destination(param_1,object_id,0x1f);
+        int destination = @syscall(0,0x15,1,global_manager,"rfFuwarideTaxi");
+
+        @syscall(0,0x15,2,object_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+        if(destination == 99){
+            show_npc_dialog_mode_0(param_1,"02_80140");
+            set_berry_counter_visible(false);
+            rotate_object(object_id,0,0x130,0);
+        }
+        else{
+            @syscall(0,0x15,0x14,global_manager,-berry_cost);
+            show_npc_dialog_mode_0(param_1,"02_80150");
+            set_berry_counter_visible(false);
+            @syscall(0,0x15,0,global_manager,"fFuwarideService",service_count + 1);
+            drop_held_item_animation();
+            fade_out_audio(30,false,false,false);
+            @syscall(0,0x15,4,event_script,2,1);
+        }
+    }
+
+    end_event_script(param_1);
+}
+
+void krabby2_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x8a,
+        0xe87,
+        "31_00480",
+        "31_12740",
+        "31_12750",
+        "31_12770",
+        "31_12790",
+        "31_12780"
+    );
+}
+
+void corsola2_dialog(int param_1){
+    quiz_dialog(
+        param_1,
+        0x8b,
+        0x13fa,
+        1,
+        "31_00430",
+        "31_12840",
+        "31_12850",
+        "31_12870",
+        "31_12890",
+        "31_12880"
+    );
+}
+
+void corsola3_dialog(int param_1){
+    quiz_dialog(
+        param_1,
+        0x8c,
+        0x13fa,
+        2,
+        "31_00430",
+        "31_12940",
+        "31_12950",
+        "31_12970",
+        "31_12990",
+        "31_12980"
+    );
+}
+
+void wingull2_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x8d,
+        0xe69,
+        "31_00470",
+        "31_13040",
+        "31_13050",
+        "31_13070",
+        "31_13090",
+        "31_13080"
+    );
+}
+
+void wingull3_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x8e,
+        0xe69,
+        "31_00470",
+        "31_13140",
+        "31_13150",
+        "31_13170",
+        "31_13190",
+        "31_13180"
+    );
+}
+
+void starly2_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x8f,
+        0xbe4,
+        "31_00450",
+        "31_13240",
+        "31_13250",
+        "31_13270",
+        "31_13290",
+        "31_13280"
+    );
+}
+
+void starly3_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x90,
+        0xbe4,
+        "31_00450",
+        "31_13340",
+        "31_13350",
+        "31_13370",
+        "31_13390",
+        "31_13380"
+    );
+}
+
+void carvanha2_dialog(int param_1){
+    // TODO: check if unused
+    end_event_script(param_1);
+}
+
+void carvanha3_dialog(int param_1){
+    // TODO: check if unused
+    end_event_script(param_1);
+}
+
+void taillow2_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x93,
+        0x1355,
+        "31_00440",
+        "31_13640",
+        "31_13650",
+        "31_13670",
+        "31_13690",
+        "31_13680"
+    );
+}
+
+void spearow2_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x94,
+        0x1193,
+        "11_00560",
+        "31_13740",
+        "31_13750",
+        "31_13770",
+        "31_13780",
+        "31_13780"
+    );
+}
+
+void wingull4_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x95,
+        0xe69,
+        "31_00470",
+        "31_13840",
+        "31_13850",
+        "31_13870",
+        "31_13890",
+        "31_13880"
+    );
+}
+
+void krabby3_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x96,
+        0xe87,
+        "31_00480",
+        "31_13940",
+        "31_13950",
+        "31_13970",
+        "31_13990",
+        "31_13980"
+    );
+}
+
+void krabby4_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x97,
+        0xe87,
+        "31_00480",
+        "31_14040",
+        "31_14050",
+        "31_14070",
+        "31_14090",
+        "31_14080"
+    );
+}
+
+void corphish3_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x98,
+        0xb3f,
+        "31_00510",
+        "31_14140",
+        "31_14150",
+        "31_14170",
+        "31_14190",
+        "31_14180"
+    );
+}
+
+void corphish4_dialog(int param_1){
+    power_competition_dialog(
+        param_1,
+        0x99,
+        0xb3f,
+        "31_00510",
+        "31_14240",
+        "31_14250",
+        "31_14270",
+        "31_14290",
+        "31_14280"
+    );
+}
+
+void chatot_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(0x9a);
+    face_player_and_npc(0x9a,0);
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0x96e,0,1.0,1.0);
+    show_npc_dialog_mode_0(param_1,"02_70170");
+    // TODO: hint system or similiar
+    end_event_script(param_1);
+}
+
+void totodile2_dialog(int param_1){
+    // TODO: check if unused
+    end_event_script(param_1);
+}
+
+void gyarados_friendship_scene(int param_1){
+    const int GYARADOS_OBJECT_ID = 0x88;
+
+    int event_script = get_module("EventScript");
+    int player_accessor = lock_player_and_get_accessor();
+    set_npc_state(GYARADOS_OBJECT_ID,4);
+    despawn_player_object();
+    despawn_field();
+    spawn_player_object();
+    lock_player_and_get_accessor();
+    spawn_object_if_missing(GYARADOS_OBJECT_ID);
+    int gyarados_accessor = lock_npc_and_get_accessor(GYARADOS_OBJECT_ID);
+
+    set_player_at(0x3e,-0x2e,0x5ee);
+    set_player_rotation(0,-0x11,0);
+    set_object_position(GYARADOS_OBJECT_ID,0x32,-0x38,0x614);
+    set_object_rotation_instantly(GYARADOS_OBJECT_ID,0,0x9d,0);
+    face_object_towards_player_synchronously(GYARADOS_OBJECT_ID,0);
+    face_player_towards_object_synchronously(GYARADOS_OBJECT_ID,0);
+
+    vec3 camera_position = vec3{
+        .x = 57.64,
+        .y = -43.73,
+        .z = 1500.0
+    };
+    vec3 camera_target = vec3{
+        .x = 58.1,
+        .y = -41.1,
+        .z = 1512.56
+    };
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+
+    wait_frames(0x1e);
+    fade_in(0,0,0,0x1e);
+    wait_frames(0x3c);
+    @syscall(0,0x15,2,gyarados_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+    do_dialog_with_scene(param_1,GYARADOS_OBJECT_ID,"31_60030",0);
+
+    spawn_for_short_duration(0x4e22);
+    wait_frames(0x6e);
+    play_sound_effect(0x7ea,0);
+    int field_info = get_module("mnFieldInfo");
+    @syscall(0,0x15,0x11,field_info,1,"31_60031");
+    wait_frames(0xb4);
+    @syscall(0,0x15,0x12,field_info);
+    wait_frames(0x1e);
+
+    @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+    do_dialog_with_scene(param_1,GYARADOS_OBJECT_ID,"31_60032",0);
+    check_location(GYARADOS_OBJECT_ID);
+    @syscall(0,0x15,1,player_accessor,0x4c);
+    friendship_banner("31_00615");
+
+    fade_out(0,0,0,0x1e);
+    @syscall(0,0x15,0xca,event_script,-1);
+    respawn_field();
+    reset_object_after_event(GYARADOS_OBJECT_ID);
+    wait_frames(0x1e);
+    fade_in(0,0,0,0x1e);
+    @syscall(0,0x15,5,event_script);
+    wait_frames(1);
+}
+
+void pelipper_friendship_scene(int param_1){
+    const int PELIPPER_OBJECT_ID = 0x87;
+
+    int event_script = get_module("EventScript");
+    int player_accessor = lock_player_and_get_accessor();
+    int sound_manager = get_module("SoundManager");
+    despawn_player_object();
+    despawn_field();
+    spawn_player_object();
+    lock_player_and_get_accessor();
+    @syscall(0,0x15,0x16,sound_manager,0xc,0);
+    spawn_object_if_missing(PELIPPER_OBJECT_ID);
+    int pelipper_accessor = lock_npc_and_get_accessor(PELIPPER_OBJECT_ID);
+
+    set_player_at(0x308,0,0x5a6);
+    set_player_rotation(0,0xc0,0);
+    set_object_position(PELIPPER_OBJECT_ID,0x30f,0,0x5b7);
+    set_object_rotation_instantly(PELIPPER_OBJECT_ID,0,0xb4,0);
+    face_object_towards_player_synchronously(PELIPPER_OBJECT_ID,0);
+    face_player_towards_object_synchronously(PELIPPER_OBJECT_ID,0);
+
+    vec3 camera_position = vec3{
+        .x = 753.76,
+        .y = 3.42,
+        .z = 1436.03
+    };
+    vec3 camera_target = vec3{
+        .x = 772.42,
+        .y = 7.38,
+        .z = 1447.52
+    };
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+
+    wait_frames(0x1e);
+    fade_in(0,0,0,0x1e);
+    wait_frames(0x3c);
+    @syscall(0,0x15,2,pelipper_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,pelipper_accessor,0xe78,0,1.0,1.0);
+    do_dialog_with_scene(param_1,PELIPPER_OBJECT_ID,"31_60310",0);
+
+    spawn_for_short_duration(0x4e23);
+    wait_frames(0x6e);
+    play_sound_effect(0x7ea,0);
+    int field_info = get_module("mnFieldInfo");
+    @syscall(0,0x15,0x11,field_info,1,"31_60320");
+    wait_frames(0xb4);
+    @syscall(0,0x15,0x12,field_info);
+    wait_frames(0x1e);
+
+    @syscall(0,0x15,2,pelipper_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,pelipper_accessor,0xe78,0,1.0,1.0);
+    do_dialog_with_scene(param_1,PELIPPER_OBJECT_ID,"31_60330",0);
+    check_location(PELIPPER_OBJECT_ID);
+    @syscall(0,0x15,1,player_accessor,0x4c);
+    friendship_banner("31_00614");
+
+    fade_out(0,0,0,0x1e);
+    respawn_field();
+    @syscall(0,0x15,0xca,event_script,-1);
+    reset_object_after_event(PELIPPER_OBJECT_ID);
+    wait_frames(0x1e);
+    @syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+    fade_in(0,0,0,0x1e);
+    @syscall(0,0x15,5,event_script);
+    wait_frames(1);
+}
+
+void RETURN_AT06(int param_1){
+    const int GYARADOS_OBJECT_ID = 0x88;
+
+    int global_manager = get_module("GlobalManager");
+    int event_script = get_module("EventScript");
+    @syscall(0,0x15,0x65,event_script,0,0,0,1);
+
+    setup_field(param_1);
+    lock_player_and_get_accessor();
+    set_player_at(0x34,-0x31,0x5f9);
+    set_player_rotation(0,0x164,0);
+    @syscall(0,0x15,0xca,event_script,0);
+
+    set_npc_state(GYARADOS_OBJECT_ID,4);
+    int has_gyarados_prisma = @syscall(
+        0,0x15,0x51,global_manager,0x5
+    );
+    if(has_gyarados_prisma == 1){
+        if(!is_location_checked(GYARADOS_OBJECT_ID)){
+            gyarados_friendship_scene(param_1);
+        }
+        else{
+            int gyarados_accessor = lock_npc_and_get_accessor(GYARADOS_OBJECT_ID);
+            face_player_and_npc(GYARADOS_OBJECT_ID,0);
+            fade_in(0,0,0,0x1e);
+            wait_frames(0x3c);
+            @syscall(0,0x15,2,gyarados_accessor,0x1b,10);
+            @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+            do_dialog_with_scene(param_1,GYARADOS_OBJECT_ID,"31_60184",0);
+            reset_object_after_event(GYARADOS_OBJECT_ID);
+            reset_camera();
+            @syscall(0,0x15,0xca,event_script,0x1e);
+        }
+    }
+    else{
+        int gyarados_accessor = lock_npc_and_get_accessor(GYARADOS_OBJECT_ID);
+        face_player_and_npc(GYARADOS_OBJECT_ID,0);
+        fade_in(0,0,0,0x1e);
+        wait_frames(0x3c);
+        @syscall(0,0x15,2,gyarados_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,gyarados_accessor,0xc4d,0,1.0,1.0);
+        do_dialog_with_scene(param_1,GYARADOS_OBJECT_ID,"31_60182",0);
+        reset_object_after_event(GYARADOS_OBJECT_ID);
+        reset_camera();
+        @syscall(0,0x15,0xca,event_script,0x1e);
+    }
+
+    clear_wand_check();
+    restore_player_control();
+    reset_camera();
+    end_event_script(param_1);
+}
+
+void RETURN_AT07(int param_1){
+    const int PELIPPER_OBJECT_ID = 0x87;
+
+    int global_manager = get_module("GlobalManager");
+    int event_script = get_module("EventScript");
+    @syscall(0,0x15,0x65,event_script,0,0,0,1);
+
+    setup_field(param_1);
+    lock_player_and_get_accessor();
+    set_player_at(0x30c,0,0x59f);
+    set_player_rotation(0,0x166,0);
+    @syscall(0,0x15,0xca,event_script,0);
+
+    set_npc_state(PELIPPER_OBJECT_ID,4);
+    int has_pelipper_prisma = @syscall(
+        0,0x15,0x51,global_manager,0x6
+    );
+    if(has_pelipper_prisma == 1){
+        if(!is_bestfriend(PELIPPER_OBJECT_ID)){
+            pelipper_friendship_scene(param_1);
+        }
+        else{
+            int pelipper_accessor = lock_npc_and_get_accessor(PELIPPER_OBJECT_ID);
+            face_player_and_npc(PELIPPER_OBJECT_ID,0);
+            fade_in(0,0,0,0x1e);
+            wait_frames(0x3c);
+            @syscall(0,0x15,2,pelipper_accessor,0x1b,10);
+            @syscall(0,0x15,0x28,pelipper_accessor,0xe78,0,1.0,1.0);
+            do_dialog_with_scene(param_1,PELIPPER_OBJECT_ID,"31_60244",0);
+            reset_object_after_event(PELIPPER_OBJECT_ID);
+            reset_camera();
+            @syscall(0,0x15,0xca,event_script,0x1e);
+        }
+    }
+    else{
+        int pelipper_accessor = lock_npc_and_get_accessor(PELIPPER_OBJECT_ID);
+        face_player_and_npc(PELIPPER_OBJECT_ID,0);
+        fade_in(0,0,0,0x1e);
+        wait_frames(0x3c);
+        @syscall(0,0x15,2,pelipper_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,pelipper_accessor,0xe78,0,1.0,1.0);
+        do_dialog_with_scene(param_1,PELIPPER_OBJECT_ID,"31_60242",0);
+        reset_object_after_event(PELIPPER_OBJECT_ID);
+        reset_camera();
+        @syscall(0,0x15,0xca,event_script,0x1e);
+    }
+
+    clear_wand_check();
+    restore_player_control();
+    reset_camera();
+    end_event_script(param_1);
+}
+
+void STAXIAREA(int param_1){
+    int global_manager = get_module("GlobalManager");
+    int event_script = get_module("EventScript");
+    int sound_manager = get_module("SoundManager");
+
+    @syscall(0,0x15,100,event_script,0,0,0,0x3c);
+    int destination = @syscall(0,0x15,1,global_manager,"rfFuwarideTaxi");
+    @syscall(0,0x15,0x16,sound_manager,6,1.0);
+    @syscall(0,0x15,0x16,sound_manager,8,1.0);
+    @syscall(0,0x15,0x16,sound_manager,7,1.0);
+    fade_out_sound(15);
+    @syscall(0,0x15,400,event_script,3,0);
+
+    if(destination == 0xb){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_MEADOW_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_MEADOW_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_MEADOW_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+    else if(destination == 0x15){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_TREEHOUSE_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_TREEHOUSE_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_TREEHOUSE_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+    else if(destination == 0x1f){
+        travel_to(3,1,2);
+    }
+    else if(destination == 0x20){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_ICE_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_ICE_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_ICE_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+    else if(destination == 0x29){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_CAVERN_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_CAVERN_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_CAVERN_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+    else if(destination == 0x2a){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_MAGMA_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_MAGMA_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_MAGMA_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+    else if(destination == 0x33){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_HAUNTED_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_HAUNTED_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_HAUNTED_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+    else if(destination == 0x34){
+        travel_to(5,2,0);
+    }
+    else if(destination == 0x3d){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_GRANITE_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_GRANITE_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_GRANITE_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+    else if(destination == 0x3e){
+        travel_to(
+            BEACH_ZONE_MAIN_AREA_FLOWER_DRIFBLIM_FAST_TRAVEL_ZONE,
+            BEACH_ZONE_MAIN_AREA_FLOWER_DRIFBLIM_FAST_TRAVEL_AREA,
+            BEACH_ZONE_MAIN_AREA_FLOWER_DRIFBLIM_FAST_TRAVEL_POSITION
+        );
+    }
+}
+
+void special_spawn_condition(int param_1){
+    // setting piplup location
+    spawn_object_if_missing(0x6b);
+    set_object_position(0x6b,-71,-49,937);
+
+    // always spawning chatot
+    spawn_object_if_missing(0x9a);
+    set_object_position(0x9a,-39,-16,200);
+    set_object_rotation_instantly(0x9a,0,78,0);
+    return;
+}
+
+void spawn_bottle(int object_manager, int dispos_manager, int disposition_id, float x, float y, float z){
+    @syscall(0,0x15,5,dispos_manager,disposition_id);
+    int object_id = @syscall(0,0x15,4,object_manager,disposition_id);
+    int object_accessor = @syscall(0,0x15,1,object_manager,object_id);
+    @syscall(0,0x15,7,object_accessor,x,y,z);
+    @syscall(0,0x15,8,object_accessor,x,y,z);
+    @syscall(0,0x15,0x22,object_accessor,x,y,z,1);
+}
+
+void SETITEMS(int param_1){
+    int object_manager = get_module("ObjectManager");
+    int dispos_manager = get_module("DisposManager");
+
+    spawn_bottle(object_manager,dispos_manager,11007,318.19,-48.19,1388.53);
+    spawn_bottle(object_manager,dispos_manager,11004,223.5,-39.7,1414.5);
+    spawn_bottle(object_manager,dispos_manager,11008,-33.42,-46.98,1488.53);
+    spawn_bottle(object_manager,dispos_manager,11005,260.73,-48.76,1481.3);
+    spawn_bottle(object_manager,dispos_manager,11009,63.48,-36.0,1348.2);
+    spawn_bottle(object_manager,dispos_manager,11006,85.6,-36.0,1301.4);
+}
+
+// =====================================================================
+// randomizer helpers
+// =====================================================================
+
+// I wanted a data-driven approach for the quizzes, with arrays where it's only necessary to define the data,
+// but I found no simple clean way to compile string arrays without materializing, so this is postponed for now
+const int QUIZ_DIALOG_INTRO = 0;
+const int QUIZ_DIALOG_ROUND_INTRO = 1;
+const int QUIZ_DIALOG_CORRECT = 2;
+const int QUIZ_DIALOG_WRONG = 3;
+
+void quiz_dialog(
+    int param_1,
+    int object_id,
+    int sound_id,
+    int quiz_id,
+    string friendship_banner_id,
+    string question_dialog_id,
+    string decline_dialog_id,
+    string loss_dialog_id,
+    string first_win_dialog_id,
+    string repeat_win_dialog_id
+){
+    int player_accessor = lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    int response = show_yes_no_question(param_1,question_dialog_id);
+    if(response == 1){
+        int has_won = start_quiz(param_1,object_id,quiz_id,player_accessor);
+        @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
+        if(has_won == -1){
+            reset_win_counter();
+            play_sound_effect(0x803,0);
+            show_npc_dialog(param_1,loss_dialog_id);
+            fade_in_bgm(0x1e);
+        }
+        else{
+            increment_win_counter();
+            give_berries(20);
+            play_sound_effect(0x802,0);
+            @syscall(0,0x15,2,player_accessor,0x4e,5);
+            if(is_location_checked(object_id) == false){
+                show_npc_dialog(param_1,first_win_dialog_id);
+                fade_in_bgm(0x1e);
+                check_location(object_id);
+                @syscall(0,0x15,1,player_accessor,0x4c);
+                friendship_banner(friendship_banner_id);
+            }
+            else{
+                show_npc_dialog(param_1,repeat_win_dialog_id);
+                fade_in_bgm(0x1e);
+            }
+            @syscall(0,0x15,2,player_accessor,0,5);
+            int global_manager = get_module("GlobalManager");
+            @syscall(0,0x15,0x93,global_manager,5);
+        }
+        int sound_manager = get_module("SoundManager");
+        @syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+        wait_frames(10);
+        complete_event();
+    }
+    else{
+        show_npc_dialog(param_1,decline_dialog_id);
+    }
+    end_event_script(param_1);
+    return;
+}
+
+int start_quiz(int param_1, int object_id, int quiz_id, int player_accessor){
+    int global_manager = get_module("GlobalManager");
+    int event_script = get_module("EventScript");
+    int sound_manager = get_module("SoundManager");
+    @syscall(0,0x15,0x8e,global_manager,5);
+    drop_held_item_animation();
+    @syscall(0,0x15,0x192,event_script,10);
+    wait_frames(10);
+    @syscall(0,0x15,0x16,sound_manager,0xc,0);
+    play_sound_effect(0x1832,0x1e);
+    show_npc_dialog(param_1,get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_INTRO,0));
+    show_npc_dialog(param_1,get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_INTRO,1));
+
+    int object_accessor = get_object_accessor(param_1,object_id,true);
+    for(int round = 0; round < 3; round = round + 1){
+        int question = @syscall(0,0x24,4);
+        if(ask_and_handle_quiz_question(
+            param_1,
+            object_accessor,
+            player_accessor,
+            get_quiz_question_id(quiz_id,round,question,0),
+            get_quiz_question_id(quiz_id,round,question,1),
+            get_quiz_question_id(quiz_id,round,question,2),
+            get_quiz_question_id(quiz_id,round,question,3),
+            get_quiz_question_id(quiz_id,round,question,4),
+            get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_CORRECT,0),
+            get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_WRONG,0)
+        ) != 1){
+            @syscall(0,0x15,0x1f5,event_script,0x1832,10);
+            wait_frames(10);
+            return -1;
+        }
+        if(round < 2){
+            show_npc_dialog(param_1,get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_ROUND_INTRO,round));
+        }
+    }
+    @syscall(0,0x15,0x1f5,event_script,0x1832,10);
+    wait_frames(10);
+    return 1;
+}
+
+int ask_and_handle_quiz_question(
+    int param_1,
+    int object_accessor,
+    int player_accessor,
+    string question_id,
+    string answer_1_id,
+    string answer_2_id,
+    string answer_3_id,
+    string correct_answer_id,
+    string correct_dialog_id,
+    string wrong_dialog_id
+){
+    int result = ask_quiz_question(param_1,question_id,answer_1_id,answer_2_id,answer_3_id,correct_answer_id);
+    if(result == 1){
+        play_sound_effect(0x499,0);
+        @syscall(0,0x15,2,object_accessor,0x20,10);
+        show_npc_dialog(param_1,correct_dialog_id);
+        return 1;
+    }
+    play_sound_effect(0x62,0);
+    @syscall(0,0x15,2,object_accessor,0x21,10);
+    @syscall(0,0x15,2,player_accessor,0x51,5);
+    show_npc_dialog(param_1,wrong_dialog_id);
+    show_npc_dialog(param_1,correct_answer_id);
+    return -1;
+}
+
+void power_competition_dialog(
+    int param_1,
+    int object_id,
+    int sound_id,
+    string friendship_banner_id,
+    string question_dialog_id,
+    string decline_dialog_id,
+    string loss_dialog_id,
+    string first_win_dialog_id,
+    string repeat_win_dialog_id
+){
+    lock_player_and_get_accessor();
+    lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    int response = show_yes_no_question(param_1,question_dialog_id);
+    if (response == 1) {
+        int has_won = start_power_competition(param_1,0,object_id);
+        special_spawn_condition(param_1);
+        int object_accessor = get_object_accessor(param_1,object_id,true);
+        fade_in(0,0,0,0x3c);
+        @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
+        if (has_won == -1) {
+            show_npc_dialog(param_1,loss_dialog_id);
+        }
+        else{
+            give_berries(has_won);
+            if(is_location_checked(object_id) == false){
+                show_npc_dialog(param_1,first_win_dialog_id);
+                friendship_banner(friendship_banner_id);
+                check_location(object_id);
+            }
+            else{
+                show_npc_dialog(param_1,repeat_win_dialog_id);
+            }
+        }
+        complete_event();
+    }
+    else{
+        show_npc_dialog(param_1,decline_dialog_id);
+    }
+    end_event_script(param_1);
+    return;
+}
+
+void power_competition_dialog_with_win_count_check(
+    int param_1,
+    int object_id,
+    int sound_id,
+    string friendship_banner_id,
+    string question_dialog_id,
+    string decline_dialog_id,
+    string loss_dialog_id,
+    string first_win_dialog_id,
+    string repeat_win_dialog_id,
+    string win_count_met_dialog_id,
+    string win_count_not_met_dialog_id
+){
+    lock_player_and_get_accessor();
+    lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    int global_manager = get_module("GlobalManager");
+    int has_required_num = @syscall(0,0x15,1,global_manager,"f0301BattleCounter");
+    if(has_required_num == 1){
+        show_npc_dialog(param_1,win_count_met_dialog_id);
+        int response = show_yes_no_question(param_1,question_dialog_id);
+        if (response == 1) {
+            int has_won = start_power_competition(param_1,0,object_id);
+            special_spawn_condition(param_1);
+            int object_accessor = get_object_accessor(param_1,object_id,true);
+            fade_in(0,0,0,0x3c);
+            @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
+            if (has_won == -1) {
+                show_npc_dialog(param_1,loss_dialog_id);
+            }
+            else{
+                give_berries(has_won);
+                if(is_location_checked(object_id) == false){
+                    show_npc_dialog(param_1,first_win_dialog_id);
+                    friendship_banner(friendship_banner_id);
+                    check_location(object_id);
+                }
+                else{
+                    show_npc_dialog(param_1,repeat_win_dialog_id);
+                }
+            }
+            complete_event();
+        }
+        else{
+            show_npc_dialog(param_1,decline_dialog_id);
+        }
+    }
+    else{
+        show_npc_dialog(param_1,win_count_not_met_dialog_id);
+    }
+    end_event_script(param_1);
+    return;
+}
+
+void power_competition_dialog_with_friendship_count_check(
+    int param_1,
+    int object_id,
+    int sound_id,
+    string friendship_banner_id,
+    int friendship_count,
+    string question_dialog_id,
+    string decline_dialog_id,
+    string loss_dialog_id,
+    string first_win_dialog_id,
+    string repeat_win_dialog_id,
+    string friendship_count_met_dialog_id,
+    string friendship_count_not_met_dialog_id
+){
+    lock_player_and_get_accessor();
+    lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    int global_manager = get_module("GlobalManager");
+    int friendship_num = @syscall(0,0x15,0x42,global_manager);
+    if(friendship_num >= friendship_count){
+        show_npc_dialog(param_1,friendship_count_met_dialog_id);
+        int response = show_yes_no_question(param_1,question_dialog_id);
+        if (response == 1) {
+            int has_won = start_power_competition(param_1,0,object_id);
+            special_spawn_condition(param_1);
+            int object_accessor = get_object_accessor(param_1,object_id,true);
+            fade_in(0,0,0,0x3c);
+            @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
+            if (has_won == -1) {
+                show_npc_dialog(param_1,loss_dialog_id);
+            }
+            else{
+                give_berries(has_won);
+                if(is_location_checked(object_id) == false){
+                    show_npc_dialog(param_1,first_win_dialog_id);
+                    friendship_banner(friendship_banner_id);
+                    check_location(object_id);
+                }
+                else{
+                    show_npc_dialog(param_1,repeat_win_dialog_id);
+                }
+            }
+            complete_event();
+        }
+        else{
+            show_npc_dialog(param_1,decline_dialog_id);
+        }
+    }
+    else{
+        show_npc_dialog(param_1,friendship_count_not_met_dialog_id);
+    }
+    end_event_script(param_1);
+    return;
+}
+
+void errand_dialog(
+    int param_1,
+    int object_id,
+    int sound_id,
+    string no_hold_item_dialog_id,
+    string befriend_dialog_id,
+    string friendship_banner_id,
+    string already_befriended_id,
+    string wrong_item_id
+){
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
+    int item_kind = get_held_item_kind();
+    if(item_kind == -1){
+        show_npc_dialog(param_1,no_hold_item_dialog_id);
+    }
+    else if(item_kind == 0x15){
+        if(is_location_checked(object_id) == false){
+            remove_held_item();
+            show_npc_dialog(param_1,befriend_dialog_id);
+            friendship_banner(friendship_banner_id);
+            check_location(object_id);
+        }
+        else{
+            show_npc_dialog(param_1,already_befriended_id);
+            remove_held_item();
+        }
+        give_berries(0x32);
+        complete_event();
+    }
+    else{
+        show_npc_dialog(param_1,wrong_item_id);
+    }
+    end_event_script(param_1);
+    return;
+}
+
+// player_object_id can be any object id, but is only used as the player id.
+int start_power_competition(int param_1, int player_object_id, int enemy_object_id){
+    store_pre_competition_state();
+
+    int global_manager = get_module("GlobalManager");
+    int event_script = get_module("EventScript");
+    int dispos_manager = get_module("DisposManager");
+    int object_accessor = get_object_accessor(param_1,enemy_object_id,true);
+    int player_event_accessor = get_player_accessor();
+
+    vec3 object_position = vec3{
+        .x = 0.0,
+        .y = 0.0,
+        .z = 0.0
+    };
+
+    vec3 player_position = vec3{
+        .x = 0.0,
+        .y = 0.0,
+        .z = 0.0
+    };
+
+    drop_held_item_animation();
+    @syscall(0,0x15,0x13,object_accessor,&object_position);
+    @syscall(0,0x15,0x13,player_event_accessor,&player_position);
+    @syscall(0,0x15,0xca,event_script,0x1e);
+    wait_frames(0x1e);
+
+    int dispos_id = @syscall(0,0x15,0xc,dispos_manager,enemy_object_id);
+    int result = run_power_competition(player_object_id,enemy_object_id);
+    if(result == -1){
+        reset_win_counter();
+    }
+    else{
+        @syscall(0,0x15,0x93,global_manager,dispos_id);
+        increment_win_counter();
+    }
+
+    despawn_player_object();
+    spawn_player_object();
+
+    int player_accessor = lock_player_and_get_accessor();
+    @syscall(0,0x15,7,player_accessor,player_position.x,player_position.y,player_position.z);
+    @syscall(0,0x15,8,player_accessor,player_position.x,player_position.y,player_position.z);
+    @syscall(0,0x15,0x22,player_accessor,player_position.x,player_position.y,player_position.z,1);
+    int player_state = @syscall(0,0x15,0x30,player_accessor);
+    if(player_state == 0){
+        @syscall(0,0x15,2,player_accessor,0,0);
+    }
+    @syscall(0,0x15,0,player_accessor,0);
+    @syscall(0,0x15,0x8e,global_manager,dispos_id);
+
+    respawn_field();
+    lock_npc_and_get_accessor(enemy_object_id);
+    object_accessor = get_object_accessor(param_1,enemy_object_id,true);
+    @syscall(0,0x15,7,object_accessor,object_position.x,object_position.y,object_position.z);
+    @syscall(0,0x15,8,object_accessor,object_position.x,object_position.y,object_position.z);
+    @syscall(0,0x15,0x22,object_accessor,object_position.x,object_position.y,object_position.z,1);
+
+    int object_state = @syscall(0,0x15,0x10,dispos_manager,enemy_object_id);
+    if(object_state == 0){
+        @syscall(0,0x15,0x2a,object_accessor,5);
+    }
+    else{
+        @syscall(0,0x15,0x2a,object_accessor,10);
+        @syscall(0,0x15,0x2b,object_accessor,4);
+    }
+
+    face_object_accessors_instantly(player_accessor,object_accessor,1);
+    @syscall(0,0x15,0xca,event_script,-1);
+    @syscall(0,0x15,0xd7,event_script,enemy_object_id);
+    restore_pre_competition_state(enemy_object_id);
+    return result;
+}
+
+void reset_win_counter(){
+    int global_manager = get_module("GlobalManager");
+    @syscall(0,0x15,0,global_manager,"zfPowerComp",0);
+    int counter_num = @syscall(0,0x15,0,global_manager,"f0301BattleCounterNum",0);
+    @syscall(0,6,0,"counter");
+
+    return;
+}
+
+void increment_win_counter(){
+    int global_manager = get_module("GlobalManager");
+    int counter_num = @syscall(0,0x15,1,global_manager,"f0301BattleCounterNum");
+    int increased_counter = counter_num + 1;
+    @syscall(0,6,increased_counter,"counter");
+    @syscall(0,0x15,0,global_manager,"f0301BattleCounterNum",increased_counter);
+    if(increased_counter >= BATTLE_COUNT){
+        @syscall(0,0x15,0,global_manager,"f0301BattleCounter",1);
+    }
+    return;
+}
+
+bool is_location_checked(int object_id){
+    int global_manager = get_module("GlobalManager");
+    if(EACH_ZONE){
+        // starly
+        if(object_id == 0x72 || object_id == 0x8f || object_id == 0x90){
+            return @syscall(0,0x15,0x6e,global_manager,7,0) != 0;
+        }
+        // spearow
+        if(object_id == 0x73 || object_id == 0x94){
+            return @syscall(0,0x15,0x6e,global_manager,13,8) != 0;
+        }
+    }
+    return is_bestfriend(object_id);
+}
+
+void check_location(int object_id){
+    if(EACH_ZONE){
+        int global_manager = get_module("GlobalManager");
+        // starly
+        if(object_id == 0x72 || object_id == 0x8f || object_id == 0x90){
+            @syscall(0,0x15,0x6d,global_manager,7,0,1);
+            return;
+        }
+        // spearow
+        if(object_id == 0x73 || object_id == 0x94){
+            @syscall(0,0x15,0x6d,global_manager,13,8,1);
+            return;
+        }
+    }
+    set_bestfriend(object_id);
+    return;
+}
+
+bool is_bestfriend(int object_id){
+    int global_manager = get_module("GlobalManager");
+    int dispos_manager = get_module("DisposManager");
+    int friend_id = @syscall(0,0x15,0xe,dispos_manager,object_id);
+    int is_best_friend = @syscall(0,0x15,0x4b,global_manager,friend_id);
+    return is_best_friend == 1;
+}
+
+string get_quiz_question_id(int quiz_id, int round, int question, int field){
+    if(quiz_id == 0){
+        if(round == 0){
+            if(question == 0){
+                if(field == 0){ return "31_50000"; }
+                if(field == 1){ return "31_50010"; }
+                if(field == 2){ return "31_50020"; }
+                if(field == 3){ return "31_50030"; }
+                return "31_50040";
+            }
+            if(question == 1){
+                if(field == 0){ return "31_50050"; }
+                if(field == 1){ return "31_50060"; }
+                if(field == 2){ return "31_50070"; }
+                if(field == 3){ return "31_50080"; }
+                return "31_50090";
+            }
+            if(question == 2){
+                if(field == 0){ return "31_50100"; }
+                if(field == 1){ return "31_50110"; }
+                if(field == 2){ return "31_50120"; }
+                if(field == 3){ return "31_50130"; }
+                return "31_50140";
+            }
+            if(field == 0){ return "31_50150"; }
+            if(field == 1){ return "31_50160"; }
+            if(field == 2){ return "31_50170"; }
+            if(field == 3){ return "31_50180"; }
+            return "31_50190";
+        }
+        if(round == 1){
+            if(question == 0){
+                if(field == 0){ return "31_50200"; }
+                if(field == 1){ return "31_50210"; }
+                if(field == 2){ return "31_50220"; }
+                if(field == 3){ return "31_50230"; }
+                return "31_50240";
+            }
+            if(question == 1){
+                if(field == 0){ return "31_50250"; }
+                if(field == 1){ return "31_50260"; }
+                if(field == 2){ return "31_50270"; }
+                if(field == 3){ return "31_50280"; }
+                return "31_50290";
+            }
+            if(question == 2){
+                if(field == 0){ return "31_50300"; }
+                if(field == 1){ return "31_50310"; }
+                if(field == 2){ return "31_50320"; }
+                if(field == 3){ return "31_50330"; }
+                return "31_50340";
+            }
+            if(field == 0){ return "31_50350"; }
+            if(field == 1){ return "31_50360"; }
+            if(field == 2){ return "31_50370"; }
+            if(field == 3){ return "31_50380"; }
+            return "31_50390";
+        }
+        if(question == 0){
+            if(field == 0){ return "31_50400"; }
+            if(field == 1){ return "31_50410"; }
+            if(field == 2){ return "31_50420"; }
+            if(field == 3){ return "31_50430"; }
+            return "31_50440";
+        }
+        if(question == 1){
+            if(field == 0){ return "31_50450"; }
+            if(field == 1){ return "31_50460"; }
+            if(field == 2){ return "31_50470"; }
+            if(field == 3){ return "31_50480"; }
+            return "31_50490";
+        }
+        if(question == 2){
+            if(field == 0){ return "31_50500"; }
+            if(field == 1){ return "31_50510"; }
+            if(field == 2){ return "31_50520"; }
+            if(field == 3){ return "31_50530"; }
+            return "31_50540";
+        }
+        if(field == 0){ return "31_50550"; }
+        if(field == 1){ return "31_50560"; }
+        if(field == 2){ return "31_50570"; }
+        if(field == 3){ return "31_50580"; }
+        return "31_50590";
+    }
+    if(quiz_id == 1){
+        if(round == 0){
+        if(question == 0){
+            if(field == 0){ return "31_50800"; }
+            if(field == 1){ return "31_50810"; }
+            if(field == 2){ return "31_50820"; }
+            if(field == 3){ return "31_50830"; }
+            return "31_50840";
+        }
+        if(question == 1){
+            if(field == 0){ return "31_50850"; }
+            if(field == 1){ return "31_50860"; }
+            if(field == 2){ return "31_50870"; }
+            if(field == 3){ return "31_50880"; }
+            return "31_50890";
+        }
+        if(question == 2){
+            if(field == 0){ return "31_50900"; }
+            if(field == 1){ return "31_50910"; }
+            if(field == 2){ return "31_50920"; }
+            if(field == 3){ return "31_50930"; }
+            return "31_50940";
+        }
+        if(field == 0){ return "31_50950"; }
+        if(field == 1){ return "31_50960"; }
+        if(field == 2){ return "31_50970"; }
+        if(field == 3){ return "31_50980"; }
+        return "31_50990";
+    }
+        if(round == 1){
+        if(question == 0){
+            if(field == 0){ return "31_51000"; }
+            if(field == 1){ return "31_51010"; }
+            if(field == 2){ return "31_51020"; }
+            if(field == 3){ return "31_51030"; }
+            return "31_51040";
+        }
+        if(question == 1){
+            if(field == 0){ return "31_51050"; }
+            if(field == 1){ return "31_51060"; }
+            if(field == 2){ return "31_51070"; }
+            if(field == 3){ return "31_51080"; }
+            return "31_51090";
+        }
+        if(question == 2){
+            if(field == 0){ return "31_51100"; }
+            if(field == 1){ return "31_51110"; }
+            if(field == 2){ return "31_51120"; }
+            if(field == 3){ return "31_51130"; }
+            return "31_51140";
+        }
+        if(field == 0){ return "31_51150"; }
+        if(field == 1){ return "31_51160"; }
+        if(field == 2){ return "31_51170"; }
+        if(field == 3){ return "31_51180"; }
+        return "31_51190";
+    }
+        if(question == 0){
+        if(field == 0){ return "31_51200"; }
+        if(field == 1){ return "31_51210"; }
+        if(field == 2){ return "31_51220"; }
+        if(field == 3){ return "31_51230"; }
+        return "31_51240";
+    }
+        if(question == 1){
+        if(field == 0){ return "31_51250"; }
+        if(field == 1){ return "31_51260"; }
+        if(field == 2){ return "31_51270"; }
+        if(field == 3){ return "31_51280"; }
+        return "31_51290";
+    }
+        if(question == 2){
+        if(field == 0){ return "31_51300"; }
+        if(field == 1){ return "31_51310"; }
+        if(field == 2){ return "31_51320"; }
+        if(field == 3){ return "31_51330"; }
+        return "31_51340";
+    }
+        if(field == 0){ return "31_51350"; }
+        if(field == 1){ return "31_51360"; }
+        if(field == 2){ return "31_51370"; }
+        if(field == 3){ return "31_51380"; }
+        return "31_51390";
+    }
+    if(round == 0){
+        if(question == 0){
+            if(field == 0){ return "31_51600"; }
+            if(field == 1){ return "31_51610"; }
+            if(field == 2){ return "31_51620"; }
+            if(field == 3){ return "31_51630"; }
+            return "31_51640";
+        }
+        if(question == 1){
+            if(field == 0){ return "31_51650"; }
+            if(field == 1){ return "31_51660"; }
+            if(field == 2){ return "31_51670"; }
+            if(field == 3){ return "31_51680"; }
+            return "31_51690";
+        }
+        if(question == 2){
+            if(field == 0){ return "31_51700"; }
+            if(field == 1){ return "31_51710"; }
+            if(field == 2){ return "31_51720"; }
+            if(field == 3){ return "31_51730"; }
+            return "31_51740";
+        }
+        if(field == 0){ return "31_51750"; }
+        if(field == 1){ return "31_51760"; }
+        if(field == 2){ return "31_51770"; }
+        if(field == 3){ return "31_51780"; }
+        return "31_51790";
+    }
+    if(round == 1){
+        if(question == 0){
+            if(field == 0){ return "31_51800"; }
+            if(field == 1){ return "31_51810"; }
+            if(field == 2){ return "31_51820"; }
+            if(field == 3){ return "31_51830"; }
+            return "31_51840";
+        }
+        if(question == 1){
+            if(field == 0){ return "31_51850"; }
+            if(field == 1){ return "31_51860"; }
+            if(field == 2){ return "31_51870"; }
+            if(field == 3){ return "31_51880"; }
+            return "31_51890";
+        }
+        if(question == 2){
+            if(field == 0){ return "31_51900"; }
+            if(field == 1){ return "31_51910"; }
+            if(field == 2){ return "31_51920"; }
+            if(field == 3){ return "31_51930"; }
+            return "31_51940";
+        }
+        if(field == 0){ return "31_51950"; }
+        if(field == 1){ return "31_51960"; }
+        if(field == 2){ return "31_51970"; }
+        if(field == 3){ return "31_51980"; }
+        return "31_51990";
+    }
+    if(question == 0){
+        if(field == 0){ return "31_52000"; }
+        if(field == 1){ return "31_52010"; }
+        if(field == 2){ return "31_52020"; }
+        if(field == 3){ return "31_52030"; }
+        return "31_52040";
+    }
+    if(question == 1){
+        if(field == 0){ return "31_52050"; }
+        if(field == 1){ return "31_52060"; }
+        if(field == 2){ return "31_52070"; }
+        if(field == 3){ return "31_52080"; }
+        return "31_52090";
+    }
+    if(question == 2){
+        if(field == 0){ return "31_52100"; }
+        if(field == 1){ return "31_52110"; }
+        if(field == 2){ return "31_52120"; }
+        if(field == 3){ return "31_52130"; }
+        return "31_52140";
+    }
+    if(field == 0){ return "31_52150"; }
+    if(field == 1){ return "31_52160"; }
+    if(field == 2){ return "31_52170"; }
+    if(field == 3){ return "31_52180"; }
+    return "31_52190";
+}
+
+string get_quiz_dialog_id(int quiz_id, int kind, int index){
+    if(quiz_id == 0){
+        if(kind == QUIZ_DIALOG_INTRO){
+            if(index == 0){ return "31_10560"; }
+            return "31_10591";
+        }
+        if(kind == QUIZ_DIALOG_ROUND_INTRO){
+            if(index == 0){ return "31_10592"; }
+            return "31_10593";
+        }
+        if(kind == QUIZ_DIALOG_CORRECT){ return "31_10595"; }
+        return "31_10596";
+    }
+    if(quiz_id == 1){
+        if(kind == QUIZ_DIALOG_INTRO){
+            if(index == 0){ return "31_12860"; }
+            return "31_12891";
+        }
+        if(kind == QUIZ_DIALOG_ROUND_INTRO){
+            if(index == 0){ return "31_12892"; }
+            return "31_12893";
+        }
+        if(kind == QUIZ_DIALOG_CORRECT){ return "31_12895"; }
+        return "31_12896";
+    }
+    if(kind == QUIZ_DIALOG_INTRO){
+        if(index == 0){ return "31_12960"; }
+        return "31_12991";
+    }
+    if(kind == QUIZ_DIALOG_ROUND_INTRO){
+        if(index == 0){ return "31_12992"; }
+        return "31_12993";
+    }
+    if(kind == QUIZ_DIALOG_CORRECT){ return "31_12995"; }
+    return "31_12996";
+}
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}

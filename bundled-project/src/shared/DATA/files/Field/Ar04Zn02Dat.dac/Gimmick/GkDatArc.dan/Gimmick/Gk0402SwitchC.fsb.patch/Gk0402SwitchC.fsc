@@ -1,0 +1,14 @@
+extern int get_module(string name);
+
+export void WAIT(int param_1){
+    int global_manager = get_module("GlobalManager");
+    int drill_switch = @syscall(0,0x15,1,global_manager,"f0402Drill_Switch");
+    int switch_c = @syscall(0,0x15,4,param_1);
+
+    if(drill_switch == 0){
+        @syscall(0,0x15,0,switch_c,param_1,1);
+    }
+    else{
+        @syscall(0,0x15,0,switch_c,param_1,3);
+    }
+}

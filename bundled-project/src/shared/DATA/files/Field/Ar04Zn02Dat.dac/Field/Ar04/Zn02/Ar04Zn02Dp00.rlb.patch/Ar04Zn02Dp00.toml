@@ -1,0 +1,38 @@
+# Drifblim
+[[edits]]
+table = "pokemonDispositionData"
+row = 24
+
+[edits.set]
+unlock_id = { value = 0xFFFFFFFF }
+
+# Vulpix
+[[edits]]
+table = "pokemonDispositionData"
+row = 12
+
+[edits.set]
+unlock_id = { value = 0xFFFFFFFF }
+# original spawn was in circle area, changed it so it doesn't break ap logic
+field_position_candidates = { value = 0x1 }
+skill_game_start_position_group = { value = 0x19 }
+
+# Ponyta
+[[edits]]
+table = "pokemonDispositionData"
+row = 26
+
+[edits.set]
+unlock_id = { value = 0x1a }
+# original spawn was in main area, changed it to circle too so it doesn't break ap logic
+field_position_candidates = { value = 0x4 }
+skill_game_start_position_group = { value = 0x1b }
+
+# Charmander
+[[edits]]
+table = "pokemonDispositionData"
+row = 1
+
+[edits.set]
+walking_ai_disabled = { value = 0x0 }
+field_position_candidates = { value = 0x19 }

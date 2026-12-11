@@ -1,0 +1,945 @@
+extern int get_module(string module_name);
+extern int lock_player_and_get_accessor();
+extern int lock_npc_and_get_accessor(int object_id);
+extern void set_npc_state(int object_id, int state);
+extern void face_player_and_npc(int object_id, int smooth);
+extern void show_npc_dialog(int param_1, string dialog_id);
+extern int show_yes_no_question(int param_1, string dialog_id);
+extern void fade_out(int red, int green, int blue, int frames);
+extern void fade_in(int red, int green, int blue, int frames);
+extern void wait_frames(int frames);
+extern void play_sound_effect(int sound_id, int unk);
+extern void fade_out_bgm(int frames);
+extern void fade_out_sound(int frames);
+extern void travel_to(int zone, int area, int position);
+extern void spawn_object_if_missing(int object_id);
+extern void set_object_position(int object_id, int x, int y, int z);
+extern void set_object_rotation_instantly(int object_id, int x, int y, int z);
+extern void set_player_at(int x, int y, int z);
+extern void set_player_rotation(int x, int y, int z);
+extern void face_player_towards_object_synchronously(int object_id, int smooth);
+extern void reset_object_after_event(int object_id);
+extern void restore_player_control();
+extern void reset_camera();
+extern void end_event_script(int param_1);
+extern void update_prisma_completion_state(int state);
+extern void update_prisma_part2_completion_state(int state);
+extern void face_object_towards_player_synchronously(int object_id, int smooth);
+extern int get_object_accessor(int param_1, int object_id, int value);
+extern void do_dialog_with_scene(int param_1, int object_id, string dialog_id, int value);
+extern void face_player_towards_object_instantly(int object_id);
+extern void update_athletic_platform_state(int state);
+extern void transform_into(int transformed_object_id, int original_object_id);
+extern void show_npc_dialog_mode_5(string dialog_id);
+extern void fade_in_bgm(int frames);
+extern void despawn(int object_id);
+extern int start_power_competition(int param_1, int player_object_id, int enemy_object_id);
+extern void set_bestfriend(int object_id);
+extern void update_npc_state(int param_1);
+extern void setup_player_for_zone();
+extern void update_prisma_state();
+extern void clear_wand_check();
+extern void EA07_Z01_D03(int param_1);
+
+const int DIALOG_MEW_OBJECT_ID = 0x206;
+const int PIPLUP_OBJECT_ID = 0x207;
+const int TYRANITAR_OBJECT_ID = 0x20a;
+const int MAGMORTAR_OBJECT_ID = 0x20b;
+const int CHARMANDER_OBJECT_ID = 0x20d;
+const int CHIKORITA_OBJECT_ID = 0x20e;
+const int ATHLETIC_MEW_OBJECT_ID = 0x210;
+const int GARCHOMP_OBJECT_ID = 0x211;
+
+config int GOAL;
+config int SKYGARDEN_PIPLUP_SKYBALLOON_ZONE;
+config int SKYGARDEN_PIPLUP_SKYBALLOON_AREA;
+config int SKYGARDEN_PIPLUP_SKYBALLOON_POSITION;
+
+void EBALLOONAREA(int param_1){
+    int sound_manager = get_module("SoundManager");
+    fade_out_sound(15);
+    @syscall(0,0x15,0x16,sound_manager,2,1.0);
+    @syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+    @syscall(0,0x15,0x16,sound_manager,6,1.0);
+    @syscall(0,0x15,0x16,sound_manager,7,1.0);
+    travel_to(
+        SKYGARDEN_PIPLUP_SKYBALLOON_ZONE,
+        SKYGARDEN_PIPLUP_SKYBALLOON_AREA,
+        SKYGARDEN_PIPLUP_SKYBALLOON_POSITION
+    );
+}
+
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+void EBALLOONDEMO(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        int event_script = get_module("EventScript");
+        EA07_Z01_D03(param_1);
+        @syscall(0,0x15,0,global_manager,"fBalloonMove",1);
+    }
+    end_event_script(param_1);
+}
+
+void piplup_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int event_script = get_module("EventScript");
+    int piplup_accessor = lock_npc_and_get_accessor(PIPLUP_OBJECT_ID);
+
+    face_player_and_npc(PIPLUP_OBJECT_ID,0);
+    @syscall(0,0x15,0x28,piplup_accessor,0x98c,0,1.0,1.0);
+    show_npc_dialog(param_1,"71_80020");
+
+    @syscall(0,0x15,0x28,piplup_accessor,0x98c,0,1.0,1.0);
+    int response = show_yes_no_question(param_1,"71_80030");
+    @syscall(0,0x15,0x28,piplup_accessor,0x98c,0,1.0,1.0);
+
+    if(response == 0){
+        show_npc_dialog(param_1,"71_80040");
+    }
+    else{
+        show_npc_dialog(param_1,"71_80050");
+        fade_out_bgm(30);
+        fade_out(0,0,0,30);
+        @syscall(0,0x15,4,event_script,0,1);
+        end_event_script(param_1);
+    }
+
+    update_npc_state(param_1);
+    end_event_script(param_1);
+}
+
+void charmander_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int charmander_accessor = lock_npc_and_get_accessor(
+        CHARMANDER_OBJECT_ID
+    );
+
+    face_player_and_npc(CHARMANDER_OBJECT_ID,0);
+    @syscall(
+        0,0x15,0x28,
+        charmander_accessor,0x13cd,0,1.0,1.0
+    );
+    show_npc_dialog(param_1,"71_10020");
+    end_event_script(param_1);
+}
+
+void chikorita_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int chikorita_accessor = lock_npc_and_get_accessor(
+        CHIKORITA_OBJECT_ID
+    );
+
+    face_player_and_npc(CHIKORITA_OBJECT_ID,0);
+    @syscall(
+        0,0x15,0x28,
+        chikorita_accessor,0x13dc,0,1.0,1.0
+    );
+    show_npc_dialog(param_1,"71_10050");
+    end_event_script(param_1);
+}
+
+void leave_mew_power_competition(int param_1){
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+
+    // deathlink
+    @syscall(0,0x15,0,global_manager,"zfPowerComp",0);
+
+    fade_out(0,0,0,30);
+    set_object_position(DIALOG_MEW_OBJECT_ID,0,20,-170);
+    set_player_at(0,20,-158);
+    face_player_towards_object_instantly(DIALOG_MEW_OBJECT_ID);
+    @syscall(0,0x15,0xca,event_script,-1);
+    wait_frames(30);
+    update_npc_state(param_1);
+    fade_in(0,0,0,30);
+    reset_camera();
+    reset_object_after_event(DIALOG_MEW_OBJECT_ID);
+    restore_player_control();
+    end_event_script(param_1);
+}
+
+void run_athletic_power_competition_stage(int param_1, int dialog_mew_object_id){
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    int mew_accessor = get_object_accessor(param_1,dialog_mew_object_id,1);
+
+    @syscall(0,0x15,2,mew_accessor,0x1c,10);
+    @syscall(0,0x15,0x28,mew_accessor,0x97d,0,1.0,1.0);
+    do_dialog_with_scene(param_1,dialog_mew_object_id,"71_60070",0);
+
+    fade_out(0,0,0,30);
+    @syscall(0,0x15,0xca,event_script,-1);
+    update_athletic_platform_state(2);
+
+    vec3 camera_position = vec3{.x = 286.48,.y = 192.59,.z = -303.31};
+    vec3 camera_target = vec3{.x = 123.0,.y = 95.23,.z = -372.05};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+
+    despawn(dialog_mew_object_id);
+    spawn_object_if_missing(ATHLETIC_MEW_OBJECT_ID);
+    set_object_position(ATHLETIC_MEW_OBJECT_ID,38,80,-436);
+    set_object_rotation_instantly(ATHLETIC_MEW_OBJECT_ID,0,143,0);
+
+    set_player_at(-9,35,-273);
+    set_player_rotation(0,116,0);
+    fade_in_bgm(30);
+    fade_in(0,0,0,30);
+    wait_frames(120);
+
+    fade_out(0,0,0,30);
+    @syscall(0,0x15,0xca,event_script,-1);
+    int competition_result = start_power_competition(
+        param_1,0,ATHLETIC_MEW_OBJECT_ID
+    );
+
+    lock_player_and_get_accessor();
+    lock_npc_and_get_accessor(ATHLETIC_MEW_OBJECT_ID);
+    set_player_at(148,65,-446);
+    despawn(ATHLETIC_MEW_OBJECT_ID);
+    spawn_object_if_missing(dialog_mew_object_id);
+    set_object_position(dialog_mew_object_id,0,80,-373);
+    set_object_rotation_instantly(dialog_mew_object_id,0,0,0);
+    set_player_at(0,80,-355);
+    set_player_rotation(0,180,0);
+    mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+
+    camera_position = vec3{.x = -13.08,.y = 83.0,.z = -342.69};
+    camera_target = vec3{.x = 5.06,.y = 87.51,.z = -368.35};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    update_athletic_platform_state(0);
+    fade_in(0,0,0,60);
+    wait_frames(10);
+
+    if(competition_result == 0){
+        @syscall(0,0x15,2,mew_accessor,0x1c,10);
+        @syscall(0,0x15,0x28,mew_accessor,0x97e,0,1.0,1.0);
+        do_dialog_with_scene(param_1,dialog_mew_object_id,"71_60180",0);
+        leave_mew_power_competition(param_1);
+        return;
+    }
+}
+
+void run_magmortar_power_competition_stage(
+    int param_1,
+    int dialog_mew_object_id
+){
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    int mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+
+    vec3 mew_position;
+    vec3 camera_position;
+    vec3 camera_target;
+
+    wait_frames(5);
+    @syscall(0,0x15,2,mew_accessor,0x1c,10);
+    @syscall(0,0x15,0x28,mew_accessor,0x97d,0,1.0,1.0);
+    play_sound_effect(0x7b7,0);
+    @syscall(0,0x15,2,mew_accessor,0x24,10);
+    wait_frames(180);
+
+    fade_out(0xff,0xff,0xff,60);
+    camera_position = vec3{.x = -18.59,.y = 85.22,.z = -335.93};
+    camera_target = vec3{.x = -0.45,.y = 89.73,.z = -368.35};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    @syscall(0,0x15,0x13,mew_accessor,&mew_position);
+
+    transform_into(MAGMORTAR_OBJECT_ID,dialog_mew_object_id);
+    int magmortar_accessor = lock_npc_and_get_accessor(MAGMORTAR_OBJECT_ID);
+    set_object_rotation_instantly(MAGMORTAR_OBJECT_ID,0,0,0);
+    wait_frames(30);
+    fade_in(0xff,0xff,0xff,30);
+    wait_frames(10);
+    @syscall(0,0x15,2,magmortar_accessor,0xb,10);
+    @pause(60);
+    show_npc_dialog_mode_5("71_70201");
+
+    int competition_result = start_power_competition(
+        param_1,0,MAGMORTAR_OBJECT_ID
+    );
+
+    lock_player_and_get_accessor();
+    magmortar_accessor = lock_npc_and_get_accessor(MAGMORTAR_OBJECT_ID);
+    @syscall(
+        0,0x15,7,magmortar_accessor,
+        mew_position.x,mew_position.y,mew_position.z
+    );
+    @syscall(
+        0,0x15,8,magmortar_accessor,
+        mew_position.x,mew_position.y,mew_position.z
+    );
+    @syscall(
+        0,0x15,0x22,magmortar_accessor,
+        mew_position.x,mew_position.y,mew_position.z,1
+    );
+    face_player_towards_object_instantly(MAGMORTAR_OBJECT_ID);
+    set_object_position(MAGMORTAR_OBJECT_ID,0,80,-373);
+    set_object_rotation_instantly(MAGMORTAR_OBJECT_ID,0,0,0);
+    set_player_at(0,80,-355);
+    set_player_rotation(0,180,0);
+
+    camera_position = vec3{.x = -18.59,.y = 85.22,.z = -335.93};
+    camera_target = vec3{.x = -0.45,.y = 89.73,.z = -368.35};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    fade_in(0,0,0,60);
+    wait_frames(30);
+    @syscall(0,0x15,2,magmortar_accessor,0xb,10);
+    @pause(120);
+    play_sound_effect(0x977,0);
+    wait_frames(20);
+
+    fade_out(0xff,0xff,0xff,30);
+    camera_position = vec3{.x = -13.08,.y = 83.0,.z = -342.69};
+    camera_target = vec3{.x = 5.06,.y = 87.51,.z = -368.35};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    @syscall(0,0x15,0xd1,event_script,45.0,0);
+    transform_into(dialog_mew_object_id,MAGMORTAR_OBJECT_ID);
+    face_player_towards_object_instantly(dialog_mew_object_id);
+    mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+    wait_frames(30);
+    fade_in(0xff,0xff,0xff,30);
+
+    if(competition_result == 0){
+        @syscall(0,0x15,2,mew_accessor,0x1c,10);
+        @syscall(0,0x15,0x28,mew_accessor,0x97e,0,1.0,1.0);
+        do_dialog_with_scene(param_1,dialog_mew_object_id,"71_60180",0);
+        leave_mew_power_competition(param_1);
+        return;
+    }
+}
+
+void run_garchomp_power_competition_stage(int param_1, int dialog_mew_object_id){
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    int mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+
+    vec3 mew_position;
+    vec3 camera_position;
+    vec3 camera_target;
+
+    play_sound_effect(0x7b7,0);
+    @syscall(0,0x15,2,mew_accessor,0x24,10);
+    wait_frames(180);
+    fade_out(0xff,0xff,0xff,90);
+    @syscall(0,0x15,0x13,mew_accessor,&mew_position);
+
+    camera_position = vec3{.x = -29.95,.y = 88.78,.z = -315.21};
+    camera_target = vec3{.x = -5.32,.y = 94.07,.z = -351.43};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+
+    transform_into(GARCHOMP_OBJECT_ID,dialog_mew_object_id);
+    int garchomp_accessor = lock_npc_and_get_accessor(GARCHOMP_OBJECT_ID);
+    set_object_rotation_instantly(GARCHOMP_OBJECT_ID,0,0,0);
+    wait_frames(30);
+    fade_in(0xff,0xff,0xff,30);
+    @syscall(0,0x15,2,garchomp_accessor,0xb,10);
+    @pause(60);
+    show_npc_dialog_mode_5("71_70211");
+
+    int competition_result = start_power_competition(
+        param_1,0,GARCHOMP_OBJECT_ID
+    );
+
+    spawn_object_if_missing(GARCHOMP_OBJECT_ID);
+    lock_player_and_get_accessor();
+    garchomp_accessor = lock_npc_and_get_accessor(GARCHOMP_OBJECT_ID);
+    @syscall(
+        0,0x15,7,garchomp_accessor,
+        mew_position.x,mew_position.y,mew_position.z
+    );
+    @syscall(
+        0,0x15,8,garchomp_accessor,
+        mew_position.x,mew_position.y,mew_position.z
+    );
+    @syscall(
+        0,0x15,0x22,garchomp_accessor,
+        mew_position.x,mew_position.y,mew_position.z,1
+    );
+    face_player_towards_object_instantly(GARCHOMP_OBJECT_ID);
+    set_object_position(GARCHOMP_OBJECT_ID,0,80,-373);
+    set_object_rotation_instantly(GARCHOMP_OBJECT_ID,0,0,0);
+    set_player_at(0,80,-355);
+    set_player_rotation(0,180,0);
+
+    camera_position = vec3{.x = -29.95,.y = 88.78,.z = -315.21};
+    camera_target = vec3{.x = -5.32,.y = 94.07,.z = -351.43};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    fade_in(0,0,0,60);
+    wait_frames(30);
+    @syscall(0,0x15,2,garchomp_accessor,0xb,10);
+    @pause(120);
+    play_sound_effect(0x977,0);
+    wait_frames(30);
+
+    fade_out(0xff,0xff,0xff,30);
+    camera_position = vec3{.x = -13.08,.y = 83.0,.z = -342.69};
+    camera_target = vec3{.x = 5.06,.y = 87.51,.z = -368.35};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    @syscall(0,0x15,0xd1,event_script,45.0,0);
+    transform_into(dialog_mew_object_id,GARCHOMP_OBJECT_ID);
+    face_player_towards_object_instantly(dialog_mew_object_id);
+    mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+    wait_frames(30);
+    fade_in(0xff,0xff,0xff,30);
+
+    if(competition_result == 0){
+        @syscall(0,0x15,2,mew_accessor,0x1c,10);
+        @syscall(0,0x15,0x28,mew_accessor,0x97e,0,1.0,1.0);
+        do_dialog_with_scene(param_1,dialog_mew_object_id,"71_60180",0);
+        leave_mew_power_competition(param_1);
+        return;
+    }
+}
+
+void run_tyranitar_power_competition_stage(int param_1, int dialog_mew_object_id){
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    int mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+
+    vec3 mew_position;
+    vec3 camera_position;
+    vec3 camera_target;
+
+    play_sound_effect(0x7b7,0);
+    @syscall(0,0x15,2,mew_accessor,0x24,10);
+    wait_frames(180);
+    fade_out(0xff,0xff,0xff,90);
+    @syscall(0,0x15,0x13,mew_accessor,&mew_position);
+
+    camera_position = vec3{.x = -18.68,.y = 85.42,.z = -310.68};
+    camera_target = vec3{.x = -2.56,.y = 93.71,.z = -356.67};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+
+    transform_into(TYRANITAR_OBJECT_ID,dialog_mew_object_id);
+    int tyranitar_accessor = lock_npc_and_get_accessor(TYRANITAR_OBJECT_ID);
+    set_object_rotation_instantly(TYRANITAR_OBJECT_ID,0,0,0);
+    wait_frames(30);
+    fade_in(0xff,0xff,0xff,30);
+    @syscall(0,0x15,2,tyranitar_accessor,0xb,10);
+    @pause(60);
+    show_npc_dialog_mode_5("71_70221");
+
+    int competition_result = start_power_competition(
+        param_1,0,TYRANITAR_OBJECT_ID
+    );
+
+    lock_player_and_get_accessor();
+    tyranitar_accessor = lock_npc_and_get_accessor(TYRANITAR_OBJECT_ID);
+    @syscall(
+        0,0x15,7,tyranitar_accessor,
+        mew_position.x,mew_position.y,mew_position.z
+    );
+    @syscall(
+        0,0x15,8,tyranitar_accessor,
+        mew_position.x,mew_position.y,mew_position.z
+    );
+    @syscall(
+        0,0x15,0x22,tyranitar_accessor,
+        mew_position.x,mew_position.y,mew_position.z,1
+    );
+    face_player_towards_object_instantly(TYRANITAR_OBJECT_ID);
+    set_object_position(TYRANITAR_OBJECT_ID,0,80,-373);
+    set_object_rotation_instantly(TYRANITAR_OBJECT_ID,0,0,0);
+    set_player_at(0,80,-355);
+    set_player_rotation(0,180,0);
+
+    camera_position = vec3{.x = -18.68,.y = 85.42,.z = -310.68};
+    camera_target = vec3{.x = -2.56,.y = 93.71,.z = -356.67};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    fade_in(0,0,0,30);
+    wait_frames(30);
+    @syscall(0,0x15,2,tyranitar_accessor,0xb,10);
+    @pause(120);
+    play_sound_effect(0x977,0);
+    wait_frames(30);
+
+    fade_out(0xff,0xff,0xff,30);
+    camera_position = vec3{.x = -13.08,.y = 83.0,.z = -342.69};
+    camera_target = vec3{.x = 5.06,.y = 87.51,.z = -368.35};
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    @syscall(0,0x15,0xd1,event_script,45.0,0);
+    transform_into(dialog_mew_object_id,TYRANITAR_OBJECT_ID);
+    face_player_towards_object_instantly(dialog_mew_object_id);
+    mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+    wait_frames(30);
+    fade_in(0xff,0xff,0xff,30);
+
+    if(competition_result == 0){
+        @syscall(0,0x15,2,mew_accessor,0x1c,10);
+        @syscall(0,0x15,0x28,mew_accessor,0x97e,0,1.0,1.0);
+        do_dialog_with_scene(param_1,dialog_mew_object_id,"71_60180",0);
+        leave_mew_power_competition(param_1);
+        return;
+    }
+
+}
+
+void run_mew_dash_power_competition_stage(int param_1, int dialog_mew_object_id){
+    int event_script = get_module("EventScript");
+
+    fade_out(0,0,0,30);
+    set_object_position(dialog_mew_object_id,-140,70,-560);
+    set_object_rotation_instantly(dialog_mew_object_id,0,-43,0);
+    set_player_at(-150,70,-552);
+    face_player_towards_object_instantly(dialog_mew_object_id);
+    @syscall(0,0x15,0xca,event_script,-1);
+    fade_in(0,0,0,30);
+    wait_frames(15);
+
+    int competition_result = start_power_competition(
+        param_1,0,dialog_mew_object_id
+    );
+
+    lock_player_and_get_accessor();
+    int mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+    set_player_at(-162,70,-540);
+    @syscall(0,0x15,7,mew_accessor,-148.0,70.0,-552.0);
+    @syscall(0,0x15,8,mew_accessor,-148.0,70.0,-552.0);
+    @syscall(0,0x15,0x22,mew_accessor,-148.0,70.0,-552.0,1);
+    face_player_towards_object_instantly(dialog_mew_object_id);
+    @syscall(0,0x15,0xca,event_script,-1);
+
+    vec3 camera_position = vec3{
+        .x = -182.07,.y = 75.71,.z = -573.61
+    };
+    vec3 camera_target = vec3{
+        .x = -164.81,.y = 79.86,.z = -555.23
+    };
+    @syscall(0,0x15,0xcb,event_script);
+    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+    fade_in(0,0,0,30);
+    wait_frames(10);
+
+    if(competition_result == 0){
+        @syscall(0,0x15,2,mew_accessor,0x1c,10);
+        @syscall(0,0x15,0x28,mew_accessor,0x97e,0,1.0,1.0);
+        do_dialog_with_scene(param_1,dialog_mew_object_id,"71_60180",0);
+        leave_mew_power_competition(param_1);
+        return;
+    }
+}
+
+void mew_power_competition(int param_1, int dialog_mew_object_id){
+    int global_manager = get_module("GlobalManager");
+    int previous_stage_ran = 0;
+    int athletic_stage_cleared = @syscall(
+        0,0x15,1,global_manager,"f0701BattleMew2"
+    );
+
+    if(athletic_stage_cleared == 0){
+        run_athletic_power_competition_stage(
+            param_1,dialog_mew_object_id
+        );
+
+        @syscall(0,0x15,0,global_manager,"f0701BattleMew2",1);
+        previous_stage_ran = 1;
+    }
+
+    int magmortar_stage_cleared = @syscall(
+        0,0x15,1,global_manager,"f0701BattleBooburn"
+    );
+
+    if(magmortar_stage_cleared == 0){
+        if(previous_stage_ran == 0){
+            int event_script = get_module("EventScript");
+            fade_out(0,0,0,30);
+            set_object_position(dialog_mew_object_id,0,80,-373);
+            set_object_rotation_instantly(dialog_mew_object_id,0,0,0);
+            set_player_at(0,80,-355);
+            set_player_rotation(0,180,0);
+
+            vec3 camera_position = vec3{
+                .x = -13.08,.y = 83.0,.z = -342.69
+            };
+            vec3 camera_target = vec3{
+                .x = 5.06,.y = 87.51,.z = -368.35
+            };
+            @syscall(0,0x15,0xcb,event_script);
+            @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+            @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+            @syscall(0,0x15,0xd1,event_script,45.0,0);
+            fade_in(0,0,0,30);
+        }
+
+        run_magmortar_power_competition_stage(
+            param_1,dialog_mew_object_id
+        );
+
+        @syscall(0,0x15,0,global_manager,"f0701BattleBooburn",1);
+        previous_stage_ran = 1;
+    }
+
+    int garchomp_stage_cleared = @syscall(
+        0,0x15,1,global_manager,"f0701BattleGaburias"
+    );
+
+    if(garchomp_stage_cleared == 0){
+        if(previous_stage_ran == 0){
+            int event_script = get_module("EventScript");
+            fade_out(0,0,0,30);
+            set_object_position(dialog_mew_object_id,0,80,-373);
+            set_object_rotation_instantly(dialog_mew_object_id,0,0,0);
+            set_player_at(0,80,-355);
+            set_player_rotation(0,180,0);
+
+            vec3 camera_position = vec3{
+                .x = -13.08,.y = 83.0,.z = -342.69
+            };
+            vec3 camera_target = vec3{
+                .x = 5.06,.y = 87.51,.z = -368.35
+            };
+            @syscall(0,0x15,0xcb,event_script);
+            @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+            @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+            fade_in(0,0,0,30);
+        }
+
+        run_garchomp_power_competition_stage(
+            param_1,dialog_mew_object_id
+        );
+
+        @syscall(0,0x15,0,global_manager,"f0701BattleGaburias",1);
+        previous_stage_ran = 1;
+    }
+
+    int tyranitar_stage_cleared = @syscall(
+        0,0x15,1,global_manager,"f0701BattleBangiras"
+    );
+
+    if(tyranitar_stage_cleared == 0){
+        if(previous_stage_ran == 0){
+            int event_script = get_module("EventScript");
+            fade_out(0,0,0,30);
+            set_object_position(dialog_mew_object_id,0,80,-373);
+            set_object_rotation_instantly(dialog_mew_object_id,0,0,0);
+            set_player_at(0,80,-355);
+            set_player_rotation(0,180,0);
+
+            vec3 camera_position = vec3{
+                .x = -13.08,.y = 83.0,.z = -342.69
+            };
+            vec3 camera_target = vec3{
+                .x = 5.06,.y = 87.51,.z = -368.35
+            };
+            @syscall(0,0x15,0xcb,event_script);
+            @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+            @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+            fade_in(0,0,0,30);
+        }
+
+        run_tyranitar_power_competition_stage(
+            param_1,dialog_mew_object_id
+        );
+
+        @syscall(0,0x15,0,global_manager,"f0701BattleBangiras",1);
+    }
+
+    run_mew_dash_power_competition_stage(
+        param_1,dialog_mew_object_id
+    );
+
+    int mew_accessor = lock_npc_and_get_accessor(dialog_mew_object_id);
+    @syscall(0,0x15,2,mew_accessor,0x1c,10);
+    @syscall(0,0x15,0x28,mew_accessor,0x97e,0,1.0,1.0);
+    do_dialog_with_scene(param_1,dialog_mew_object_id,"71_60170",0);
+    if(!is_location_checked(dialog_mew_object_id)){
+        check_location(dialog_mew_object_id);
+        wait_frames(10);
+        int scene_manager = get_module("SceneManager");
+        @syscall(0,0x15,6,scene_manager,"Ending",0);
+        @syscall(0,0x15,3,scene_manager);
+        end_event_script(param_1);
+    }
+
+    int event_script = get_module("EventScript");
+    fade_out(0,0,0,30);
+    set_object_position(dialog_mew_object_id,0,20,-170);
+    set_player_at(0,20,-158);
+    face_player_towards_object_instantly(dialog_mew_object_id);
+    @syscall(0,0x15,0xca,event_script,-1);
+    wait_frames(30);
+    update_npc_state(param_1);
+    fade_in(0,0,0,30);
+    reset_camera();
+    reset_object_after_event(dialog_mew_object_id);
+    restore_player_control();
+    end_event_script(param_1);
+}
+
+
+void special_spawn_conditions(int param_1){
+    spawn_object_if_missing(DIALOG_MEW_OBJECT_ID);
+    set_object_position(DIALOG_MEW_OBJECT_ID,-3,20,-150);
+    set_object_rotation_instantly(DIALOG_MEW_OBJECT_ID,0,0,0);
+    reset_object_after_event(DIALOG_MEW_OBJECT_ID);
+
+    spawn_object_if_missing(PIPLUP_OBJECT_ID);
+    set_object_position(PIPLUP_OBJECT_ID,0,0,-3);
+    set_object_rotation_instantly(PIPLUP_OBJECT_ID,0,180,0);
+    reset_object_after_event(PIPLUP_OBJECT_ID);
+
+    spawn_object_if_missing(CHARMANDER_OBJECT_ID);
+    set_object_position(CHARMANDER_OBJECT_ID,13,0,-3);
+    set_object_rotation_instantly(CHARMANDER_OBJECT_ID,0,180,0);
+    reset_object_after_event(CHARMANDER_OBJECT_ID);
+
+    spawn_object_if_missing(CHIKORITA_OBJECT_ID);
+    set_object_position(CHIKORITA_OBJECT_ID,-13,0,-3);
+    set_object_rotation_instantly(CHIKORITA_OBJECT_ID,0,180,0);
+    reset_object_after_event(CHIKORITA_OBJECT_ID);
+}
+
+void reset_field_audio(){
+    int event_script = get_module("EventScript");
+    int sound_manager = get_module("SoundManager");
+    @syscall(0,0x15,0x1f5,event_script,0x1832,10);
+    wait_frames(10);
+    @syscall(0,0x15,0x191,event_script,30);
+    @syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+}
+
+void setup_field(int param_1){
+    reset_field_audio();
+    lock_player_and_get_accessor();
+    setup_player_for_zone();
+    special_spawn_conditions(param_1);
+    update_npc_state(param_1);
+    update_prisma_state();
+}
+
+void A07_Z01_INIT(int param_1){
+    int event_script = get_module("EventScript");
+    @syscall(0,0x15,0x65,event_script,0,0,0,1);
+    setup_field(param_1);
+    clear_wand_check();
+    fade_in(0,0,0,0x1e);
+    end_event_script(param_1);
+}
+
+int get_next_rainbow_level(int global_manager){
+    int rainbow_level = @syscall(0,0x15,1,global_manager,"f0701RainbowLevel");
+    int next_level = 0;
+    int friend_count = @syscall(0,0x15,0x42,global_manager);
+    if(rainbow_level != 4){
+        if(friend_count >= 100 && friend_count < 150 && rainbow_level < 2){
+            next_level = 2;
+        }
+        else if(friend_count >= 150 && friend_count < 193 && rainbow_level < 3){
+            next_level = 3;
+        }
+        else if(friend_count >= 193){
+            next_level = 4;
+        }
+    }
+    return next_level;
+}
+
+void offer_mew_power_competition(int param_1, int object_id, int object_accessor){
+    int response = show_yes_no_question(param_1,"71_60110");
+    if(response == 1){
+        show_npc_dialog(param_1,"71_60140");
+        mew_power_competition(param_1,object_id);
+    }
+    else{
+        show_npc_dialog(param_1,"71_60150");
+    }
+}
+
+void run_prisma_completion_scene(
+    int param_1,
+    int object_id,
+    int object_accessor,
+    int event_script,
+    int global_manager,
+    int next_level
+){
+    show_npc_dialog(param_1,"71_60190");
+    fade_out(0,0,0,30);
+    update_prisma_completion_state(5);
+
+    spawn_object_if_missing(object_id);
+    set_object_position(object_id,-4,80,-375);
+    set_object_rotation_instantly(object_id,0,145,0);
+    set_player_at(7,80,-375);
+    set_player_rotation(0,202,0);
+
+    spawn_object_if_missing(PIPLUP_OBJECT_ID);
+    set_object_position(PIPLUP_OBJECT_ID,10,80,-393);
+    set_object_rotation_instantly(PIPLUP_OBJECT_ID,0,301,0);
+    lock_npc_and_get_accessor(PIPLUP_OBJECT_ID);
+
+    spawn_object_if_missing(CHARMANDER_OBJECT_ID);
+    set_object_position(CHARMANDER_OBJECT_ID,-2,80,-395);
+    face_object_towards_player_synchronously(CHARMANDER_OBJECT_ID,0);
+    lock_npc_and_get_accessor(CHARMANDER_OBJECT_ID);
+
+    spawn_object_if_missing(CHIKORITA_OBJECT_ID);
+    set_object_position(CHIKORITA_OBJECT_ID,-12,80,-369);
+    set_object_rotation_instantly(CHIKORITA_OBJECT_ID,0,167,0);
+    lock_npc_and_get_accessor(CHIKORITA_OBJECT_ID);
+    @syscall(0,0x15,0xca,event_script,-1);
+
+    if(next_level != 4){
+        vec3 camera_position = vec3{.x = 59.43,.y = 87.37,.z = -354.34};
+        vec3 camera_target = vec3{.x = 10.81,.y = 99.64,.z = -379.35};
+        @syscall(0,0x15,0xcb,event_script);
+        @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
+        @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
+        wait_frames(30);
+        fade_in(0,0,0,30);
+        wait_frames(30);
+        fade_out(0xff,0xff,0xff,4);
+        fade_in(0xff,0xff,0xff,4);
+        fade_out(0xff,0xff,0xff,8);
+        play_sound_effect(1999,0);
+        update_prisma_completion_state(7);
+        fade_in(0xff,0xff,0xff,8);
+        wait_frames(400);
+        fade_out(0xff,0xff,0xff,30);
+        update_prisma_completion_state(5);
+    }
+
+    if(next_level == 2){
+        update_prisma_part2_completion_state(3);
+        play_sound_effect(0x805,0);
+        wait_frames(30);
+        fade_in(0xff,0xff,0xff,30);
+        wait_frames(210);
+        face_player_towards_object_synchronously(object_id,1);
+        @syscall(0,0x15,2,object_accessor,0x1c,10);
+        @syscall(0,0x15,0x28,object_accessor,0x97d,0,1.0,1.0);
+        show_npc_dialog(param_1,"71_60210");
+        fade_out(0,0,0,30);
+        update_prisma_part2_completion_state(4);
+    }
+    else if(next_level == 3){
+        update_prisma_part2_completion_state(5);
+        play_sound_effect(0x805,0);
+        wait_frames(30);
+        fade_in(0xff,0xff,0xff,30);
+        wait_frames(210);
+        face_player_towards_object_synchronously(object_id,1);
+        @syscall(0,0x15,2,object_accessor,0x1c,10);
+        @syscall(0,0x15,0x28,object_accessor,0x97d,0,1.0,1.0);
+        show_npc_dialog(param_1,"71_60220");
+        fade_out(0,0,0,30);
+        update_prisma_part2_completion_state(6);
+    }
+    else if(next_level == 4){
+        @syscall(0,0x15,4,event_script,3,1);
+        end_event_script(param_1);
+    }
+
+    @syscall(0,0x15,0,global_manager,"f0701RainbowLevel",next_level);
+    spawn_object_if_missing(object_id);
+    set_object_position(object_id,-3,20,-150);
+    set_player_at(-3,20,-142);
+    face_object_towards_player_synchronously(object_id,0);
+    face_player_towards_object_synchronously(object_id,0);
+    reset_object_after_event(object_id);
+
+    spawn_object_if_missing(PIPLUP_OBJECT_ID);
+    set_object_position(PIPLUP_OBJECT_ID,0,0,-3);
+    set_object_rotation_instantly(PIPLUP_OBJECT_ID,0,180,0);
+    reset_object_after_event(PIPLUP_OBJECT_ID);
+    spawn_object_if_missing(CHARMANDER_OBJECT_ID);
+    set_object_position(CHARMANDER_OBJECT_ID,13,0,-3);
+    set_object_rotation_instantly(CHARMANDER_OBJECT_ID,0,180,0);
+    reset_object_after_event(CHARMANDER_OBJECT_ID);
+    spawn_object_if_missing(CHIKORITA_OBJECT_ID);
+    set_object_position(CHIKORITA_OBJECT_ID,-13,0,-3);
+    set_object_rotation_instantly(CHIKORITA_OBJECT_ID,0,180,0);
+    reset_object_after_event(CHIKORITA_OBJECT_ID);
+    @syscall(0,0x15,0xca,event_script,-1);
+    update_prisma_completion_state(6);
+    wait_frames(30);
+    fade_in(0,0,0,30);
+}
+
+void mew_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    int field_info = get_module("mnFieldInfo");
+    @syscall(0,0x15,0x28,field_info,1);
+
+    int mew_accessor = lock_npc_and_get_accessor(DIALOG_MEW_OBJECT_ID);
+    set_npc_state(DIALOG_MEW_OBJECT_ID,4);
+    face_player_and_npc(DIALOG_MEW_OBJECT_ID,0);
+    @syscall(0,0x15,2,mew_accessor,0x1c,10);
+    @syscall(0,0x15,0x28,mew_accessor,0x97d,0,1.0,1.0);
+
+    if(GOAL == 1){
+        int next_level = get_next_rainbow_level(global_manager);
+        if(next_level != 0){
+            run_prisma_completion_scene(
+                param_1,
+                DIALOG_MEW_OBJECT_ID,
+                mew_accessor,
+                event_script,
+                global_manager,
+                next_level
+            );
+        }
+    }
+    else{
+        offer_mew_power_competition(
+            param_1,DIALOG_MEW_OBJECT_ID,mew_accessor
+        );
+    }
+
+    restore_player_control();
+    reset_object_after_event(DIALOG_MEW_OBJECT_ID);
+    @syscall(0,0x15,0xca,event_script,20);
+    reset_camera();
+    update_npc_state(param_1);
+    end_event_script(param_1);
+}
+
+bool is_bestfriend(int object_id){
+    int global_manager = get_module("GlobalManager");
+    int dispos_manager = get_module("DisposManager");
+    int friendship_id = @syscall(0,0x15,0xe,dispos_manager,object_id);
+    return @syscall(0,0x15,0x4b,global_manager,friendship_id) == 1;
+}
+
+bool is_location_checked(int object_id){
+    return is_bestfriend(object_id);
+}
+
+void check_location(int object_id){
+    set_bestfriend(object_id);
+}
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}

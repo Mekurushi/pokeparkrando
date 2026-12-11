@@ -1,0 +1,66 @@
+[[edits]]
+table = "pokemonDispositionData"
+row = 30
+
+[edits.set]
+unlock_id = { value = 0xFFFFFFFF }
+
+[[edits]]
+table = "pokemonDispositionData"
+row = 0
+
+[edits.set]
+field_position_candidates = { value = 0x10 }
+walking_ai_disabled = { value = 0x0 }
+
+[[edits]]
+table = "itemKindTotalNumData"
+row = 1
+
+[edits.set]
+amount = { value = 6 }
+
+[[appends]]
+table = "itemDispositionData"
+
+[appends.row]
+object_id = { value = 11007 }
+object_type = { value = 6 }
+item_kind = { value = 7 }
+position_x = { value = 0.0 }
+position_y = { value = 0.0 }
+position_z = { value = 0.0 }
+rotation_y = { value = 0.0 }
+unknown_0x18 = { value = 0.0 }
+unknown_0x1c = { value = 0.0 }
+unknown_0x20 = { value = 0.0 }
+
+[[appends]]
+table = "itemDispositionData"
+
+[appends.row]
+object_id = { value = 11008 }
+object_type = { value = 6 }
+item_kind = { value = 7 }
+position_x = { value = 0.0 }
+position_y = { value = 0.0 }
+position_z = { value = 0.0 }
+rotation_y = { value = 0.0 }
+unknown_0x18 = { value = 0.0 }
+unknown_0x1c = { value = 0.0 }
+unknown_0x20 = { value = 0.0 }
+
+[[appends]]
+table = "itemDispositionData"
+
+[appends.row]
+object_id = { value = 11009 }
+object_type = { value = 6 }
+item_kind = { value = 7 }
+position_x = { value = 0.0 }
+position_y = { value = 0.0 }
+position_z = { value = 0.0 }
+rotation_y = { value = 0.0 }
+unknown_0x18 = { value = 0.0 }
+unknown_0x1c = { value = 0.0 }
+unknown_0x20 = { value = 0.0 }

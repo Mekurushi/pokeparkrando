@@ -8,7 +8,7 @@ addi sp, sp, 0x10
 blr
 
 .org 0x80366348 ; free space for pointers
-.long PATCHER_VERSION
+.long PATCHER_VERSION_MAJOR
 .long PLAYER_NAME
 .long GIVE_ITEM_ARRAY
 .long SHOULD_PRINT_AP_BUFFER
@@ -41,5 +41,8 @@ bl set_frame_limit_wrapper
 
 .org 0x8016bd80 ; wrapping set_frame_limit
 bl set_frame_limit_wrapper
+
+.org 0x80075b6c ; AI difficulty request
+bl ai_difficulty_request_wrapper
 
 .close

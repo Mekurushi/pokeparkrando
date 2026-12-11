@@ -1,0 +1,75 @@
+[[edits]]
+table = "EnterZoneScriptList"
+row = 0
+
+[edits.set]
+maximum_chapter = { value = 0xffffffff }
+
+[[edits]]
+table = "TimeOutScriptList"
+row = 0
+
+[edits.set]
+name = { value = "EA04_Z01_D1W" }
+entrypoint = { value = "EA04_Z01_D1W" }
+
+[[edits]]
+table = "TimeOutScriptList"
+row = 2
+
+[edits.set]
+name = { value = "EA04_Z01_D5W" }
+entrypoint = { value = "EA04_Z01_D5W" }
+
+[[edits]]
+table = "TimeOutScriptList"
+row = 3
+
+[edits.set]
+name = { value = "EA04_Z01_D4W" }
+entrypoint = { value = "EA04_Z01_D4W" }
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 1
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 2
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 3
+
+# removing snorlax until location is added
+[[removes]]
+table = "HitThunderboltScriptList"
+row = 0
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 1
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 2
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 3
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 4
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 5
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 6
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 7

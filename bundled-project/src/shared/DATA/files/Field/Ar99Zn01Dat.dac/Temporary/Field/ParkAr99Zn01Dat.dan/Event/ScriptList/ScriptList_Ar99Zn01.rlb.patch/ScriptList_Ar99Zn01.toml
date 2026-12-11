@@ -1,0 +1,49 @@
+[[edits]]
+table = "EnterZoneScriptList"
+row = 1
+
+[edits.set]
+chapter_range_condition_enabled = { value = 0 }
+minimum_chapter = { value = 0 }
+maximum_chapter = { value = 0 }
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 0
+
+# TODO: enable again and make independent when they come in as new locations
+[[removes]]
+table = "TouchAreaScriptList"
+row = 0
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 1
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 3
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 4
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 5
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 6
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 7
+
+[[removes]]
+table = "HitDashScriptList"
+row = 0
+
+[[removes]]
+table = "HitThunderboltScriptList"
+row = 0

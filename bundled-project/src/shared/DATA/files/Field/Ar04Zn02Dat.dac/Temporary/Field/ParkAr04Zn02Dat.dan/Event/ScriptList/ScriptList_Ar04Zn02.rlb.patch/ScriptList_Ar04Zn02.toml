@@ -1,0 +1,58 @@
+[[edits]]
+table = "EnterZoneScriptList"
+row = 0
+
+[edits.set]
+maximum_chapter = { value = 0x7fffffff }
+
+[[edits]]
+table = "TimeOutScriptList"
+row = 1
+
+[edits.set]
+name = { value = "EA04_Z02_D2W" }
+entrypoint = { value = "EA04_Z02_D2W" }
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 1
+
+[[removes]]
+table = "EnterZoneScriptList"
+row = 2
+
+[[removes]]
+table = "HitDashScriptList"
+row = 0
+
+[[removes]]
+table = "HitDashScriptList"
+row = 1
+
+[[removes]]
+table = "HitDashScriptList"
+row = 2
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 1
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 2
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 3
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 4
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 5
+
+[[removes]]
+table = "TouchAreaScriptList"
+row = 6

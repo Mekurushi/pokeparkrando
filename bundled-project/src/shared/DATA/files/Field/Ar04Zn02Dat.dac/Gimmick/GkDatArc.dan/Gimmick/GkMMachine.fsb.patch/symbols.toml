@@ -1,0 +1,9 @@
+base_address = 0x50000
+
+[functions]
+get_module = 0x50044
+spawn_drill_result = 0x50b90
+STEP02 = 0x50eac
+STEP03 = 0x50fdc
+STEP04 = 0x51030
+STEP06 = 0x511b4

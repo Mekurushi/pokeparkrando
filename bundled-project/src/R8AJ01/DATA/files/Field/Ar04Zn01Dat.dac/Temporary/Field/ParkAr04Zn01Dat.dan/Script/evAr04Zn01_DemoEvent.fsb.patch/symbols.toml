@@ -1,0 +1,15 @@
+base_address = 0x50000
+
+[functions]
+get_module = 0x50044
+fade_out_sound = 0x513f4
+end_event_script = 0x50080
+EA04_Z01_D01 = 0x58048
+EA04_Z01_D04 = 0x58e28
+EA04_Z01_D05 = 0x59148
+ZONECHANGETR = 0x57f90
+
+[data]
+ECHANGE_A_ACTOR = 0x58af0
+ECHANGE_B_ACTOR = 0x58af4
+set_chapter = 0x54a10

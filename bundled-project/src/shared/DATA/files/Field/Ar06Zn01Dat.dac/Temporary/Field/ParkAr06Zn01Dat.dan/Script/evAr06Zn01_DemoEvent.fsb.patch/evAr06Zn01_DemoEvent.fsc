@@ -1,0 +1,48 @@
+extern int get_module(string name);
+extern void end_event_script(int param_1);
+extern void EA06_Z01_D02(int param_1);
+extern void EA06_Z01_D03(int param_1);
+extern void spawn_object_if_missing(int object_id);
+extern void set_object_position(int object_id, int x, int y, int z);
+extern void set_object_rotation_instantly(int object_id, int x, int y, int z);
+extern static int ECHANGE_A_ACTOR;
+extern static int ECHANGE_B_ACTOR;
+
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+export void EA06_Z01_D2W(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+        int event_script = get_module("EventScript");
+        ECHANGE_A_ACTOR = @syscall(0,0x15,300,event_script,param_1,"PikachuPos");
+        end_event_script(param_1);
+    }
+    else{
+        EA06_Z01_D02(param_1);
+    }
+}
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
+export void EA06_Z01_D3W(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+        int event_script = get_module("EventScript");
+        ECHANGE_B_ACTOR = @syscall(0,0x15,300,event_script,param_1,"PikachuPos");
+        end_event_script(param_1);
+    }
+    else{
+        EA06_Z01_D03(param_1);
+    }
+}
+
+void special_spawn_conditions(int param_1){
+    const int CHATOT_OBJECT_ID = 0x1ba;
+
+    spawn_object_if_missing(CHATOT_OBJECT_ID);
+    set_object_position(CHATOT_OBJECT_ID,-100,0,192);
+    set_object_rotation_instantly(CHATOT_OBJECT_ID,0,91,0);
+}

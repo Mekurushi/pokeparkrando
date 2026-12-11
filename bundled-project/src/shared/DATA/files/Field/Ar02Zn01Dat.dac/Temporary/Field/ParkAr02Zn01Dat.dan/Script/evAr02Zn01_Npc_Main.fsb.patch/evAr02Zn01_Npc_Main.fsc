@@ -1,0 +1,1598 @@
+extern int get_module(string name);
+extern int collect_most_completed_attraction_ids(int[16]& attraction_ids);
+extern int run_selection_dialog(int pokemon_id, int dialog_mode, string dialog_id);
+extern void run_chikorita_quiz(int param_1);
+extern int show_yes_no_question(int param_1, string dialog_id);
+extern void configure_npc(int object_id);
+extern int spawn_object_if_missing(int object_id);
+extern void friendship_banner(string message_id);
+extern void despawn(int obj_id);
+extern void despawn_field();
+extern void drop_held_item_animation();
+extern void end_event_script(int param_1);
+extern void fade_out_audio(int frames, bool fade_channel_6, bool fade_channel_8, bool fade_channel_7);
+extern void fade_out_bgm(int frames);
+extern void fade_out_sound(int sound_id);
+extern void fade_in(int red, int green, int blue, int frames);
+extern void face_player_and_npc(int object_id, int param_2);
+extern void face_player_towards_object_synchronously(int object_id, int param_2);
+extern int lock_npc_and_get_accessor(int obj_id);
+extern int lock_player_and_get_accessor();
+extern void open_gate(int gate_id, int state);
+extern void play_sound_effect(int sound_id, int fade_in_frames);
+extern void rotate_object(int object_id, int x, int y, int z);
+extern void set_berry_counter_visible(bool visible);
+extern void set_bestfriend(int object_id);
+extern void set_player_at(int x, int y, int z);
+extern void set_player_rotation(int x, int y, int z);
+extern void setup_player_for_zone();
+extern void clear_wand_check();
+extern void SETGIMMICK(int param_1);
+extern void update_npc_story_state(int param_1);
+
+extern int run_dash_shop_dialog(
+    int param_1,
+    int object_id,
+    string initial_dialog_id,
+    string question_dialog_id,
+    string accepted_dialog_id,
+    string success_dialog_id,
+    string insufficient_berries_dialog_id,
+    string declined_dialog_id,
+    int berry_cost,
+    string level_flag,
+    int new_level
+);
+extern int run_thunderbolt_shop_dialog(
+    int param_1,
+    int object_id,
+    string initial_dialog_id,
+    string question_dialog_id,
+    string accepted_dialog_id,
+    string success_dialog_id,
+    string insufficient_berries_dialog_id,
+    string declined_dialog_id,
+    int berry_cost,
+    string level_flag,
+    int new_level
+);
+extern int run_health_shop_dialog(
+    int param_1,
+    int object_id,
+    string initial_dialog_id,
+    string question_dialog_id,
+    string accepted_dialog_id,
+    string success_dialog_id,
+    string insufficient_berries_dialog_id,
+    string declined_dialog_id,
+    int berry_cost,
+    string level_flag,
+    int new_level
+);
+extern int run_iron_tail_shop_dialog(
+    int param_1,
+    int object_id,
+    string initial_dialog_id,
+    string question_dialog_id,
+    string accepted_dialog_id,
+    string success_dialog_id,
+    string insufficient_berries_dialog_id,
+    string declined_dialog_id,
+    int berry_cost,
+    string level_flag,
+    int new_level
+);
+extern void run_double_dash_unlock_dialog(
+    int param_1,
+    int object_id,
+    string initial_dialog_id,
+    string success_dialog_id,
+    string unlock_flag
+);
+extern void show_message_box(int mode, string message_id);
+extern void show_npc_dialog(int param_1, string dialog_id);
+extern void show_npc_dialog_mode_0(int param_1, string dialog_id);
+extern void show_unlock_cutscene_at_current_position(
+	int param_1,
+	int object_id,
+	string dialog_id,
+	int camera_preset,
+	int param_5
+);
+extern void wait_frames(int frames);
+extern void travel_to(int zone, int area, int position);
+extern void EA02_Z01_D02(int param_1);
+extern void EA02_Z01_D04(int param_1);
+
+extern int collect_meadow_zone_friendship_left_count();
+extern int collect_beach_zone_friendship_left_count();
+extern int collect_ice_zone_friendship_left_count();
+extern int collect_cavern_zone_friendship_left_count();
+extern int collect_magma_zone_friendship_left_count();
+extern int collect_haunted_zone_friendship_left_count();
+extern int collect_granite_zone_friendship_left_count();
+extern int collect_flower_zone_friendship_left_count();
+
+extern static int[16] most_completed_attraction_ids;
+
+config int SKYGARDEN_PRISMA_COUNT;
+config int TREEHOUSE_PIPLUP_SKYBALLOON_ZONE;
+config int TREEHOUSE_PIPLUP_SKYBALLOON_AREA;
+config int TREEHOUSE_PIPLUP_SKYBALLOON_POSITION;
+config int TREEHOUSE_MEADOW_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_MEADOW_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_MEADOW_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int TREEHOUSE_BEACH_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_BEACH_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_BEACH_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int TREEHOUSE_ICE_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_ICE_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_ICE_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int TREEHOUSE_CAVERN_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_CAVERN_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_CAVERN_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int TREEHOUSE_MAGMA_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_MAGMA_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_MAGMA_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int TREEHOUSE_HAUNTED_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_HAUNTED_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_HAUNTED_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int TREEHOUSE_GRANITE_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_GRANITE_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_GRANITE_DRIFBLIM_FAST_TRAVEL_POSITION;
+config int TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_ZONE;
+config int TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_AREA;
+config int TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_POSITION;
+
+void reset_field_audio(){
+	int event_script = get_module("EventScript");
+	int sound_manager = get_module("SoundManager");
+	@syscall(0,0x15,0x1f5,event_script,0x1832,10);
+	wait_frames(10);
+	@syscall(0,0x15,0x191,event_script,30);
+	@syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+}
+
+void A02_Z01_INIT(int param_1){
+	int global_manager = get_module("GlobalManager");
+	int event_script = get_module("EventScript");
+	reset_field_audio();
+	@syscall(0,0x15,0x65,event_script,0,0,0,1);
+
+	lock_player_and_get_accessor();
+	setup_player_for_zone();
+
+    int staff_roll = @syscall(0,0x15,1,global_manager,"rfStaffRoll");
+	if(staff_roll == 1){
+		set_player_at(-1368,0x53,0x25a);
+		set_player_rotation(0,0xed,0);
+		@syscall(0,0x15,0,global_manager,"rfStaffRoll",0);
+	}
+
+	update_gate_states();
+	update_treehouse_spawns_2(param_1);
+	update_npc_story_state(param_1);
+	SETGIMMICK(param_1);
+
+	show_treehouse_unlock_scenes(param_1);
+	fade_in(0,0,0,0x1e);
+	clear_wand_check();
+	end_event_script(param_1);
+}
+
+void update_gate_states(){
+    int global_manager = get_module("GlobalManager");
+    @syscall(0,0x15,0x2d,global_manager,5,2,4);
+
+    // mewadow
+    open_gate(0x4e28,2);
+
+    // beach
+    if(@syscall(0,0x15,0x51,global_manager,2) != 0){
+        open_gate(0x4e29,2);
+    }
+    // cavern
+    if(@syscall(0,0x15,0x51,global_manager,8) != 0){
+        open_gate(0x4e2a,2);
+    }
+    // haunted
+    if(@syscall(0,0x15,0x51,global_manager,0xb) != 0){
+        open_gate(0x4e2b,2);
+    }
+    // granite
+    if(@syscall(0,0x15,0x51,global_manager,0xc) != 0){
+        open_gate(0x4e2c,2);
+    }
+}
+
+void update_treehouse_spawns(int unk){
+    int global_manager = get_module("GlobalManager");
+
+    if(@syscall(0,0x15,0x51,global_manager,8) != 1){
+        despawn(0x57);
+    }
+
+    if(@syscall(0,0x15,0x51,global_manager,6) != 1){
+        despawn(0x55);
+    }
+
+    if(@syscall(0,0x15,0x51,global_manager,2) != 1){
+        despawn(0x56);
+    }
+}
+
+void update_treehouse_spawns_2(int unk){
+    int global_manager = get_module("GlobalManager");
+
+    if(@syscall(0,0x15,0x51,global_manager,8) != 1){
+        despawn(0x57);
+    }
+
+    if(@syscall(0,0x15,0x51,global_manager,6) != 1){
+        despawn(0x55);
+    }
+
+    if(@syscall(0,0x15,0x51,global_manager,2) != 1){
+        despawn(0x56);
+    }
+    if(
+		get_prisma_amount() < SKYGARDEN_PRISMA_COUNT
+	){
+        despawn(0x52);
+    }
+}
+
+config bool SKIP_UNLOCK_SCENES;
+
+void show_treehouse_unlock_scenes(int param_1){
+    if(SKIP_UNLOCK_SCENES){
+        return;
+    }
+
+    // TODO: create new text for this
+	int global_manager = get_module("GlobalManager");
+
+    // piplup
+	if(get_prisma_amount() >= SKYGARDEN_PRISMA_COUNT){
+		show_unlock_cutscene_at_current_position(
+			param_1,0x52,"21_60180",10,0
+		);
+	}
+
+    // ponyta
+	if(@syscall(0,0x15,0x51,global_manager,6) == 1){
+		show_unlock_cutscene_at_current_position(
+			param_1,0x55,"21_60401",10,0
+		);
+	}
+
+    // bibarel
+	if(@syscall(0,0x15,0x51,global_manager,2) == 1){
+		show_unlock_cutscene_at_current_position(
+			param_1,0x56,"21_60430",10,0
+		);
+	}
+
+    // primeape
+	if(@syscall(0,0x15,0x51,global_manager,8) == 1){
+		show_unlock_cutscene_at_current_position(
+			param_1,0x57,"21_60700",10,0
+		);
+	}
+}
+
+void simple_npc_dialog(int param_1, int object_id, int sound_id, string dialog_id){
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
+    show_npc_dialog(param_1,dialog_id);
+    end_event_script(param_1);
+}
+
+// eA02_Z01_00
+void buneary_dialog(int param_1){
+    const int object_id = 0x38;
+    simple_npc_dialog(param_1,object_id,0x9b9,"21_10050");
+}
+
+// eA02_Z01_01
+void corphish_dialog(int param_1){
+    const int object_id = 0x39;
+    simple_npc_dialog(param_1,object_id,0xb3f,"21_10110");
+}
+
+// eA02_Z01_02
+void starly_dialog(int param_1){
+    const int object_id = 0x3a;
+    simple_npc_dialog(param_1,object_id,0xbe4,"21_10170");
+}
+
+// eA02_Z01_03
+void lotad_dialog(int param_1){
+    const int object_id = 0x3b;
+    simple_npc_dialog(param_1,object_id,0xaa9,"21_10230");
+}
+
+// eA02_Z01_04
+void eevee1_dialog(int param_1){
+    const int object_id = 0x3c;
+    simple_npc_dialog(param_1,object_id,0xd79,"21_10290");
+}
+
+// eA02_Z01_05
+void eevee2_dialog(int param_1){
+    const int object_id = 0x3d;
+    simple_npc_dialog(param_1,object_id,0x1094,"21_10350");
+}
+
+// eA02_Z01_06
+void teddiursa_dialog(int param_1){
+    const int object_id = 0x3e;
+    simple_npc_dialog(param_1,object_id,0x12b0,"21_10410");
+}
+
+// eA02_Z01_07
+void wynaut_dialog(int param_1){
+    const int object_id = 0x3f;
+    simple_npc_dialog(param_1,object_id,0xae5,"21_10470");
+}
+
+// eA02_Z01_08
+void eevee3_dialog(int param_1){
+    const int object_id = 0x40;
+    simple_npc_dialog(param_1,object_id,0xda6,"21_10530");
+}
+
+// eA02_Z01_09
+void eevee4_dialog(int param_1){
+    const int object_id = 0x41;
+    simple_npc_dialog(param_1,object_id,0xe0f,"21_10580");
+}
+
+// eA02_Z01_10
+void cranidos_dialog(int param_1){
+    const int object_id = 0x42;
+    simple_npc_dialog(param_1,object_id,0xfa4,"21_10630");
+}
+
+// eA02_Z01_11
+void torchic_dialog(int param_1){
+    const int object_id = 0x43;
+    simple_npc_dialog(param_1,object_id,0xce3,"21_10680");
+}
+
+// eA02_Z01_12
+void charmander_dialog(int param_1){
+    const int object_id = 0x44;
+    simple_npc_dialog(param_1,object_id,0x13cd,"21_10730");
+}
+
+// eA02_Z01_14
+void meowth_dialog(int param_1){
+    const int object_id = 0x46;
+    simple_npc_dialog(param_1,object_id,0x1085,"21_10820");
+}
+
+// eA02_Z01_15
+void riolu_dialog(int param_1){
+    const int object_id = 0x47;
+    simple_npc_dialog(param_1,object_id,0xa31,"21_10860");
+}
+
+// eA02_Z01_16
+void duskull_dialog(int param_1){
+    const int object_id = 0x48;
+    simple_npc_dialog(param_1,object_id,0xab8,"21_10900");
+}
+
+// eA02_Z01_18
+void skorupi_dialog(int param_1){
+    const int object_id = 0x4a;
+    simple_npc_dialog(param_1,object_id,0xac7,"21_10980");
+}
+
+// eA02_Z01_20
+void furret_dialog(int param_1){
+    const int object_id = 0x4c;
+    simple_npc_dialog(param_1,object_id,0x1283,"21_11040");
+}
+
+// eA02_Z01_21
+void budew_dialog(int param_1){
+    const int object_id = 0x4d;
+    simple_npc_dialog(param_1,object_id,0xfe0,"21_11070");
+}
+
+// eA02_Z01_22
+void eevee5_dialog(int param_1){
+    const int object_id = 0x4e;
+    simple_npc_dialog(param_1,object_id,0x13eb,"21_11100");
+}
+
+// eA02_Z01_23
+void eevee6_dialog(int param_1){
+    const int object_id = 0x4f;
+    simple_npc_dialog(param_1,object_id,0x95f,"21_11130");
+}
+
+// eA02_Z01_27
+void misdreavus_dialog(int param_1){
+    const int object_id = 0x53;
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xcd4,0,1.0,1.0);
+    show_npc_dialog(param_1,"21_60220");
+    end_event_script(param_1);
+}
+
+// eA02_Z01_32
+void chatot_dialog(int param_1){
+    const int object_id = 0x58;
+    lock_player_and_get_accessor();
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0x96e,0,1.0,1.0);
+    show_npc_dialog_mode_0(param_1,"21_11310");
+    // TODO: hint system or similar
+    end_event_script(param_1);
+}
+
+// eA02_Z01_33
+void unknown_npc1_dialog(int param_1){
+    const int object_id = 0x59;
+}
+
+// eA02_Z01_34
+void unknown_npc2_dialog(int param_1){
+    const int object_id = 0x5a;
+}
+
+// eA02_Z01_35
+void unknown_npc3_dialog(int param_1){
+    const int object_id = 0x5b;
+}
+
+// eA02_Z01_36
+void unknown_npc4_dialog(int param_1){
+    const int object_id = 0x5c;
+}
+
+// eA02_Z01_37
+void unknown_npc5_dialog(int param_1){
+    const int object_id = 0x5d;
+}
+
+// eA02_Z01_38
+void unknown_npc6_dialog(int param_1){
+    const int object_id = 0x5e;
+}
+
+// eA02_Z01_39
+void unknown_npc7_dialog(int param_1){
+    const int object_id = 0x5f;
+}
+
+// eA02_Z01_40
+void unknown_npc8_dialog(int param_1){
+    const int object_id = 0x60;
+}
+
+// eA02_Z01_29
+void ponyta_dialog(int param_1){
+    int player_accessor = lock_player_and_get_accessor();
+    int global_manager = get_module("GlobalManager");
+    int object_id = 0x55;
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+
+    int power_up_dash = @syscall(0,0x15,1,global_manager,"f0201PowerUpDash");
+    int power_up_level = @syscall(0,0x15,1,global_manager,"f0201LevelPonyta");
+
+    //double dash
+    if(power_up_dash == 0){
+        run_double_dash_unlock_dialog(param_1,object_id,"21_60401","21_60402","f0201PowerUpDash");
+        @syscall(0,0x15,2,player_accessor,0x4c,5);
+        play_sound_effect(0x7fd,0);
+        show_message_box(1,"21_00440");
+        show_message_box(1,"21_00490");
+    }
+    else if(power_up_level == 0){
+        int accepted = run_dash_shop_dialog(
+            param_1,
+            object_id,
+            "21_60280",
+            "21_60340",
+            "21_60380",
+            "21_60390",
+            "21_60400",
+            "21_60370",
+            0x15e,
+            "f0201LevelPonyta",
+            1
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00450");
+        }
+    }
+    else if(power_up_level == 1){
+        int accepted = run_dash_shop_dialog(
+            param_1,
+            object_id,
+            "21_60300",
+            "21_60350",
+            "21_60380",
+            "21_60390",
+            "21_60400",
+            "21_60370",
+            1000,
+            "f0201LevelPonyta",
+            2
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00450");
+        }
+    }
+    else if(power_up_level == 2){
+        int accepted = run_dash_shop_dialog(
+            param_1,
+            object_id,
+            "21_60310",
+            "21_60360",
+            "21_60380",
+            "21_60390",
+            "21_60400",
+            "21_60370",
+            0x5dc,
+            "f0201LevelPonyta",
+            3
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00450");
+        }
+    }
+    else{
+        @syscall(0,0x15,2,object_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,object_accessor,0x1382,0,1.0,1.0);
+        if(power_up_dash == 0){
+            show_npc_dialog(param_1,"21_60321");
+        }
+        else{
+            show_npc_dialog(param_1,"21_60320");
+        }
+    }
+
+    rotate_object(object_id,0,0xae,0);
+    end_event_script(param_1);
+}
+
+// eA02_Z01_25
+void electabuzz_dialog(int param_1){
+    int player_accessor = lock_player_and_get_accessor();
+    int global_manager = get_module("GlobalManager");
+    int object_id = 0x51;
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    int power_up_level = @syscall(0,0x15,1,global_manager,"f0201LevelEleboo");
+
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0x950,0,1.0,1.0);
+
+    if(power_up_level == 0){
+        int accepted = run_thunderbolt_shop_dialog(
+            param_1,
+            object_id,
+            "21_60010",
+            "21_60070",
+            "21_60130",
+            "21_60140",
+            "21_60150",
+            "21_60120",
+            0x15e,
+            "f0201LevelEleboo",
+            1
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00390");
+        }
+    }
+    else if(power_up_level == 1){
+        int accepted = run_thunderbolt_shop_dialog(
+            param_1,
+            object_id,
+            "21_60020",
+            "21_60080",
+            "21_60130",
+            "21_60140",
+            "21_60150",
+            "21_60120",
+            1000,
+            "f0201LevelEleboo",
+            2
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00400");
+        }
+    }
+    else if(power_up_level == 2){
+        int accepted = run_thunderbolt_shop_dialog(
+            param_1,
+            object_id,
+            "21_60030",
+            "21_60090",
+            "21_60130",
+            "21_60140",
+            "21_60150",
+            "21_60120",
+            0x5dc,
+            "f0201LevelEleboo",
+            3
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00410");
+        }
+    }
+    else if(power_up_level == 3){
+        show_npc_dialog(param_1,"21_60060");
+    }
+
+    rotate_object(object_id,0,0xb3,0);
+    end_event_script(param_1);
+}
+
+// eA02_Z01_30
+void bibarel_dialog(int param_1){
+    int player_accessor = lock_player_and_get_accessor();
+    int global_manager = get_module("GlobalManager");
+    int object_id = 0x56;
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    int power_up_level = @syscall(0,0x15,1,global_manager,"f0201LevelBeadaru");
+
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xbf3,0,1.0,1.0);
+
+    if(power_up_level == 0){
+        int accepted = run_health_shop_dialog(
+            param_1,
+            object_id,
+            "21_60430",
+            "21_60470",
+            "21_60510",
+            "21_60520",
+            "21_60530",
+            "21_60500",
+            0x15e,
+            "f0201LevelBeadaru",
+            1
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00430");
+        }
+    }
+    else if(power_up_level == 1){
+        int accepted = run_health_shop_dialog(
+            param_1,
+            object_id,
+            "21_60440",
+            "21_60480",
+            "21_60510",
+            "21_60520",
+            "21_60530",
+            "21_60500",
+            1000,
+            "f0201LevelBeadaru",
+            2
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00430");
+        }
+    }
+    else if(power_up_level == 2){
+        int accepted = run_health_shop_dialog(
+            param_1,
+            object_id,
+            "21_60450",
+            "21_60490",
+            "21_60510",
+            "21_60520",
+            "21_60530",
+            "21_60500",
+            0x5dc,
+            "f0201LevelBeadaru",
+            3
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00430");
+        }
+    }
+    else if(power_up_level == 3){
+        show_npc_dialog(param_1,"21_60460");
+    }
+
+    rotate_object(object_id,0,0xb2,0);
+    end_event_script(param_1);
+}
+
+// eA02_Z01_31
+void primeape_dialog(int param_1){
+    int player_accessor = lock_player_and_get_accessor();
+    int global_manager = get_module("GlobalManager");
+    int object_id = 0x57;
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+    int power_up_level = @syscall(0,0x15,1,global_manager,"f0201LevelOkorizaru");
+
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xe1e,0,1.0,1.0);
+
+    if(power_up_level == 0){
+        int accepted = run_iron_tail_shop_dialog(
+            param_1,
+            object_id,
+            "21_60700",
+            "21_60750",
+            "21_60800",
+            "21_60810",
+            "21_60820",
+            "21_60790",
+            0x15e,
+            "f0201LevelOkorizaru",
+            1
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00460");
+            show_message_box(1,"21_00500");
+        }
+    }
+    else if(power_up_level == 1){
+        int accepted = run_iron_tail_shop_dialog(
+            param_1,
+            object_id,
+            "21_60710",
+            "21_60760",
+            "21_60800",
+            "21_60810",
+            "21_60820",
+            "21_60790",
+            1000,
+            "f0201LevelOkorizaru",
+            2
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00470");
+        }
+    }
+    else if(power_up_level == 2){
+        int accepted = run_iron_tail_shop_dialog(
+            param_1,
+            object_id,
+            "21_60720",
+            "21_60770",
+            "21_60800",
+            "21_60810",
+            "21_60820",
+            "21_60790",
+            0x5dc,
+            "f0201LevelOkorizaru",
+            3
+        );
+        if(accepted == 1){
+            @syscall(0,0x15,2,player_accessor,0x4c,5);
+            play_sound_effect(0x7fd,0);
+            show_message_box(1,"21_00470");
+        }
+    }
+    else{
+        show_npc_dialog(param_1,"21_60740");
+    }
+
+    rotate_object(object_id,0,0xb7,0);
+    end_event_script(param_1);
+}
+
+config bool REMOVE_TRANSITION_CUTSCENES;
+
+void ETAXIDEMO(int param_1){
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        int event_script = get_module("EventScript");
+        int sound_manager = get_module("SoundManager");
+
+        fade_out_bgm(30);
+        @syscall(0,0x15,0x16,sound_manager,6,0.0);
+        @syscall(0,0x15,0x16,sound_manager,8,0.0);
+        @syscall(0,0x15,0x16,sound_manager,7,0.0);
+        despawn_field();
+        spawn_object_if_missing(0x54);
+        @syscall(0,0x15,0xca,event_script,-1);
+        EA02_Z01_D02(param_1);
+        @syscall(0,0x15,0,global_manager,"fFuwarideDemo",1);
+        @syscall(0,0x15,0x16,sound_manager,6,1.0);
+        @syscall(0,0x15,0x16,sound_manager,8,1.0);
+        @syscall(0,0x15,0x16,sound_manager,7,1.0);
+    }
+    end_event_script(param_1);
+}
+
+void choose_fast_travel_destination(int param_1, int object_id, int current_destination){
+    int field_info = get_module("mnFieldInfo");
+    @syscall(0,0x15,0x28,field_info,0);
+    int global_manager = get_module("GlobalManager");
+
+    int option_count = 0;
+    int meeting_place_option = 0;
+    int meadow_option = 0;
+    int beach_option = 0;
+    int ice_option = 0;
+    int cavern_option = 0;
+    int magma_option = 0;
+    int haunted_option = 0;
+    int granite_option = 0;
+    int flower_option = 0;
+
+    if(current_destination != 0x15){
+        @syscall(0,0x15,0x29,field_info,"02_80000");
+        option_count = option_count + 1;
+        meeting_place_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0101FuwarideTaxiStop") == 1 &&
+        current_destination != 0xb
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80010");
+        option_count = option_count + 1;
+        meadow_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0301FuwarideTaxiStop") == 1 &&
+        current_destination != 0x1f
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80020");
+        option_count = option_count + 1;
+        beach_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0302FuwarideTaxiStop") == 1 &&
+        current_destination != 0x20
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80030");
+        option_count = option_count + 1;
+        ice_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0401FuwarideTaxiStop") == 1 &&
+        current_destination != 0x29
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80040");
+        option_count = option_count + 1;
+        cavern_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0402FuwarideTaxiStop") == 1 &&
+        current_destination != 0x2a
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80050");
+        option_count = option_count + 1;
+        magma_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0501FuwarideTaxiStop") == 1 &&
+        current_destination != 0x33
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80070");
+        option_count = option_count + 1;
+        haunted_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0601FuwarideTaxiStop") == 1 &&
+        current_destination != 0x3d
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80080");
+        option_count = option_count + 1;
+        granite_option = option_count;
+    }
+    if(
+        @syscall(0,0x15,1,global_manager,"f0602FuwarideTaxiStop") == 1 &&
+        current_destination != 0x3e
+    ){
+        @syscall(0,0x15,0x29,field_info,"02_80090");
+        option_count = option_count + 1;
+        flower_option = option_count;
+    }
+
+    // adding a second close if there is no fast travel option available;
+    // because the list selection dialog implementation clamps list entry count to 2-10
+    // and even loosening the clamp breaks at 1 entry; so this is the best possible behavior right now
+    if(option_count == 0){
+        @syscall(0,0x15,0x29,field_info,"02_80100");
+    }
+    @syscall(0,0x15,0x29,field_info,"02_80100");
+    int selected_option = run_selection_dialog(0x62,0,"02_80130") + 1;
+    int destination = 99;
+    if(selected_option == meeting_place_option){
+        destination = 0x15;
+    }
+    else if(selected_option == meadow_option){
+        destination = 0xb;
+    }
+    else if(selected_option == beach_option){
+        destination = 0x1f;
+    }
+    else if(selected_option == ice_option){
+        destination = 0x20;
+    }
+    else if(selected_option == cavern_option){
+        destination = 0x29;
+    }
+    else if(selected_option == magma_option){
+        destination = 0x2a;
+    }
+    else if(selected_option == haunted_option){
+        destination = 0x33;
+    }
+    else if(selected_option == granite_option){
+        destination = 0x3d;
+    }
+    else if(selected_option == flower_option){
+        destination = 0x3e;
+    }
+    @syscall(0,0x15,0,global_manager,"rfFuwarideTaxi",destination);
+}
+
+// eA02_Z01_28
+void drifblim_dialog(int param_1){
+    int object_id = 0x54;
+    int player_accessor = lock_player_and_get_accessor();
+    int event_script = get_module("EventScript");
+    int global_manager = get_module("GlobalManager");
+    int field_info = get_module("mnFieldInfo");
+
+    drop_held_item_animation();
+    @syscall(0,0x15,0,global_manager,"rfFuwarideTaxi",0);
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    face_player_and_npc(object_id,0);
+
+    int service_count = @syscall(0,0x15,1,global_manager,"fFuwarideService");
+    // friendship event state
+    int service_dialog_state = @syscall(0,0x15,1,global_manager,"fTalkFuwarideService");
+    if(service_count == 3 && service_dialog_state == 0){
+        @syscall(0,0x15,2,object_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+        show_npc_dialog_mode_0(param_1,"02_80151");
+        @syscall(0,0x15,0,global_manager,"fTalkFuwarideService",1);
+        @syscall(0,0x15,2,player_accessor,0x4c,5);
+        play_sound_effect(0x7fa,0);
+        @syscall(0,0x15,0x11,field_info,0,"02_80153");
+        wait_frames(180);
+        @syscall(0,0x15,0x12,field_info);
+        check_location(object_id);
+    }
+
+    service_dialog_state = @syscall(0,0x15,1,global_manager,"fTalkFuwarideService");
+    if(service_count == 10 && service_dialog_state == 1){
+        @syscall(0,0x15,2,object_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+        show_npc_dialog_mode_0(param_1,"02_80152");
+        @syscall(0,0x15,0,global_manager,"fTalkFuwarideService",2);
+    }
+
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+
+    int berry_cost = 0;
+    if(service_count >= 0){
+        if(service_count < 3){
+            set_berry_counter_visible(true);
+            show_npc_dialog_mode_0(param_1,"02_80110");
+            berry_cost = 20;
+        }
+        else if(service_count < 10){
+            set_berry_counter_visible(true);
+            show_npc_dialog_mode_0(param_1,"02_80111");
+            berry_cost = 10;
+        }
+        else{
+            show_npc_dialog_mode_0(param_1,"02_80112");
+        }
+    }
+    else{
+        show_npc_dialog_mode_0(param_1,"02_80112");
+    }
+
+    @syscall(0,0x15,2,object_accessor,0x1b,10);
+    @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+    int berry_count = @syscall(0,0x15,0x15,global_manager);
+    if(berry_count < berry_cost){
+        show_npc_dialog_mode_0(param_1,"02_80120");
+        set_berry_counter_visible(false);
+        rotate_object(object_id,0,0x83,0);
+    }
+    else{
+        choose_fast_travel_destination(param_1,object_id,0x15);
+        int destination = @syscall(0,0x15,1,global_manager,"rfFuwarideTaxi");
+
+        @syscall(0,0x15,2,object_accessor,0x1b,10);
+        @syscall(0,0x15,0x28,object_accessor,0xef0,0,1.0,1.0);
+        if(destination == 99){
+            show_npc_dialog_mode_0(param_1,"02_80140");
+            set_berry_counter_visible(false);
+            rotate_object(object_id,0,0x83,0);
+        }
+        else{
+            @syscall(0,0x15,0x14,global_manager,-berry_cost);
+            show_npc_dialog_mode_0(param_1,"02_80150");
+            set_berry_counter_visible(false);
+            @syscall(0,0x15,0,global_manager,"fFuwarideService",service_count + 1);
+            drop_held_item_animation();
+            fade_out_audio(30,false,false,false);
+            @syscall(0,0x15,4,event_script,2,1);
+        }
+    }
+
+    end_event_script(param_1);
+}
+
+// eA02_Z01_13
+void mime_jr_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int global_manager = get_module("GlobalManager");
+    int field_info = get_module("mnFieldInfo");
+    const int object_id = 0x45;
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    int pokemon_id = @syscall(0,0x15,0x19,object_accessor);
+
+    face_player_and_npc(object_id,0);
+    @syscall(0,0x15,0x28,object_accessor,0x941,0,1.0,1.0);
+
+    if(is_location_checked(object_id) == false){
+        show_npc_dialog(param_1,"21_60541");
+        friendship_banner("21_00150");
+        check_location(object_id);
+    }
+
+    show_npc_dialog(param_1,"21_60540");
+    @syscall(0,0x15,0x28,field_info,1);
+    @syscall(0,0x15,0x29,field_info,"21_60580");
+    @syscall(0,0x15,0x29,field_info,"21_60590");
+    @syscall(0,0x15,0x29,field_info,"21_60600");
+    @syscall(0,0x15,0x29,field_info,"21_60610");
+    @syscall(0,0x15,0x29,field_info,"21_60620");
+    @syscall(0,0x15,0x29,field_info,"21_60560");
+
+    int selection = run_selection_dialog(pokemon_id,1,"21_60550");
+    if(selection == 0){
+        int attraction_played_count = @syscall(0,0x15,0x64,global_manager);
+        if(attraction_played_count < 60000){
+            @syscall(0,0x15,0xe,field_info,0,attraction_played_count);
+            show_npc_dialog(param_1,"21_60640");
+        }
+        else{
+            show_npc_dialog(param_1,"21_60641");
+        }
+    }
+    else if(selection == 1){
+        int most_completed_attraction_id_count = collect_most_completed_attraction_ids(&most_completed_attraction_ids);
+        int most_completed_attraction_id = 0;
+        if(most_completed_attraction_id_count != 0){
+            most_completed_attraction_id = most_completed_attraction_ids[0];
+        }
+
+        string dialog_id = "21_60650";
+        if(most_completed_attraction_id == 1){
+            dialog_id = "21_60651";
+        }
+        else if(most_completed_attraction_id == 2){
+            dialog_id = "21_60652";
+        }
+        else if(most_completed_attraction_id == 3){
+            dialog_id = "21_60653";
+        }
+        else if(most_completed_attraction_id == 4){
+            dialog_id = "21_60654";
+        }
+        else if(most_completed_attraction_id == 5){
+            dialog_id = "21_60655";
+        }
+        else if(most_completed_attraction_id == 6){
+            dialog_id = "21_60656";
+        }
+        else if(most_completed_attraction_id == 8){
+            dialog_id = "21_60657";
+        }
+        else if(most_completed_attraction_id == 9){
+            dialog_id = "21_60658";
+        }
+        else if(most_completed_attraction_id == 10){
+            dialog_id = "21_60659";
+        }
+        else if(most_completed_attraction_id == 0xb){
+            dialog_id = "21_60660";
+        }
+        else if(most_completed_attraction_id == 0xc){
+            dialog_id = "21_60661";
+        }
+        else if(most_completed_attraction_id == 0xe){
+            dialog_id = "21_60662";
+        }
+        else if(most_completed_attraction_id == 0xf){
+            dialog_id = "21_60663";
+        }
+        show_npc_dialog(param_1,dialog_id);
+    }
+    else if(selection == 2){
+        int power_comp_count = @syscall(0,0x15,0x8f,global_manager);
+        if(power_comp_count < 60000){
+            @syscall(0,0x15,0xe,field_info,0,power_comp_count);
+            show_npc_dialog(param_1,"21_60665");
+        }
+        else{
+            show_npc_dialog(param_1,"21_60666");
+        }
+    }
+    else if(selection == 3){
+        int power_comp_count = @syscall(0,0x15,0x8f,global_manager);
+        int won_power_comp_count = @syscall(0,0x15,0x92,global_manager);
+        int power_comp_win_percentage = won_power_comp_count * 100 / power_comp_count;
+        @syscall(0,0x15,0xe,field_info,0,power_comp_win_percentage);
+        show_npc_dialog(param_1,"21_60670");
+    }
+    else if(selection == 4){
+        int berry_count = @syscall(0,0x15,0x1a,global_manager);
+        if(berry_count < 60000){
+            @syscall(0,0x15,0xe,field_info,0,berry_count);
+            show_npc_dialog(param_1,"21_60680");
+        }
+        else{
+            show_npc_dialog(param_1,"21_60681");
+        }
+    }
+    else if(selection == 5){
+        show_npc_dialog(param_1,"21_60621");
+    }
+    
+	rotate_object(object_id,0,0xdc,0);
+    end_event_script(param_1);
+}
+
+// eA02_Z01_17
+void abra_dialog(int param_1){
+    lock_player_and_get_accessor();
+    int event_script = get_module("EventScript");
+    int field_info = get_module("mnFieldInfo");
+    const int object_id = 0x49;
+    int object_accessor = lock_npc_and_get_accessor(object_id);
+    int pokemon_id = @syscall(0,0x15,0x19,object_accessor);
+
+    face_player_towards_object_synchronously(object_id,1);
+    @syscall(0,0x15,0xd7,event_script,object_id);
+    @syscall(0,0x15,0x28,object_accessor,0xeb4,0,1.0,1.0);
+
+    if(is_location_checked(object_id) == false){
+        show_npc_dialog(param_1,"21_60992");
+        friendship_banner("21_00160");
+        check_location(object_id);
+    }
+
+    show_npc_dialog(param_1,"21_60990");
+    int friendship_left_total = collect_meadow_zone_friendship_left_count();
+    friendship_left_total = friendship_left_total + collect_beach_zone_friendship_left_count();
+    friendship_left_total = friendship_left_total + collect_ice_zone_friendship_left_count();
+    friendship_left_total = friendship_left_total + collect_cavern_zone_friendship_left_count();
+    friendship_left_total = friendship_left_total + collect_magma_zone_friendship_left_count();
+    friendship_left_total = friendship_left_total + collect_haunted_zone_friendship_left_count();
+    friendship_left_total = friendship_left_total + collect_granite_zone_friendship_left_count();
+    friendship_left_total = friendship_left_total + collect_flower_zone_friendship_left_count();
+    if(friendship_left_total == 0){
+        show_npc_dialog(param_1,"21_60991");
+        end_event_script(param_1);
+    }
+
+    @syscall(0,0x15,0x28,field_info,1);
+    @syscall(0,0x15,0x29,field_info,"21_61010");
+    @syscall(0,0x15,0x29,field_info,"21_61020");
+    @syscall(0,0x15,0x29,field_info,"21_61030");
+    @syscall(0,0x15,0x29,field_info,"21_61040");
+    @syscall(0,0x15,0x29,field_info,"21_61050");
+    @syscall(0,0x15,0x29,field_info,"21_61070");
+    @syscall(0,0x15,0x29,field_info,"21_61080");
+    @syscall(0,0x15,0x29,field_info,"21_61090");
+    @syscall(0,0x15,0x29,field_info,"21_61100");
+
+    int selection = run_selection_dialog(pokemon_id,1,"21_61000");
+
+    @syscall(0,0x15,0x28,object_accessor,0xeb4,0,1.0,1.0);
+    if(selection == 8){
+        @syscall(0,0x15,2,object_accessor,0xb,10);
+        show_npc_dialog(param_1,"21_61200");
+    }
+    else{
+        @syscall(0,0x15,2,object_accessor,0x1d,10);
+        show_npc_dialog(param_1,"21_61110");
+        @syscall(0,0x15,0x28,object_accessor,0xeb4,0,1.0,1.0);
+        if(selection == 0){
+			int meadow_friendship_left_count = collect_meadow_zone_friendship_left_count();
+			if(meadow_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61121");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,meadow_friendship_left_count);
+				show_npc_dialog(param_1,"21_61120");
+			}
+        }
+        else if(selection == 1){
+			int beach_friendship_left_count = collect_beach_zone_friendship_left_count();
+			if(beach_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61131");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,beach_friendship_left_count);
+				show_npc_dialog(param_1,"21_61130");
+			}
+        }
+        else if(selection == 2){
+			int ice_friendship_left_count = collect_ice_zone_friendship_left_count();
+			if(ice_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61141");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,ice_friendship_left_count);
+				show_npc_dialog(param_1,"21_61140");
+			}
+        }
+        else if(selection == 3){
+			int cavern_friendship_left_count = collect_cavern_zone_friendship_left_count();
+			if(cavern_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61151");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,cavern_friendship_left_count);
+				show_npc_dialog(param_1,"21_61150");
+			}
+        }
+        else if(selection == 4){
+			int magma_friendship_left_count = collect_magma_zone_friendship_left_count();
+			if(magma_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61161");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,magma_friendship_left_count);
+				show_npc_dialog(param_1,"21_61160");
+			}
+        }
+        else if(selection == 5){
+			int haunted_friendship_left_count = collect_haunted_zone_friendship_left_count();
+			if(haunted_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61171");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,haunted_friendship_left_count);
+				show_npc_dialog(param_1,"21_61170");
+			}
+        }
+        else if(selection == 6){
+			int granite_friendship_left_count = collect_granite_zone_friendship_left_count();
+			if(granite_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61181");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,granite_friendship_left_count);
+				show_npc_dialog(param_1,"21_61180");
+			}
+        }
+        else if(selection == 7){
+			int flower_friendship_left_count = collect_flower_zone_friendship_left_count();
+			if(flower_friendship_left_count == 0){
+				show_npc_dialog(param_1,"21_61191");
+			}
+			else{
+				@syscall(0,0x15,0xe,field_info,0,flower_friendship_left_count);
+				show_npc_dialog(param_1,"21_61190");
+			}
+        }
+    }
+
+    end_event_script(param_1);
+}
+
+// eA02_Z01_19
+void burmy_dialog(int param_1){
+	lock_player_and_get_accessor();
+	int event_script = get_module("EventScript");
+	int global_manager = get_module("GlobalManager");
+	int field_info = get_module("mnFieldInfo");
+	const int object_id = 0x4b;
+	int object_accessor = lock_npc_and_get_accessor(object_id);
+	int unk_1 = @syscall(0,0x15,0x19,object_accessor);
+
+	face_player_towards_object_synchronously(object_id,1);
+	@syscall(0,0x15,0xd7,event_script,object_id);
+	@syscall(0,0x15,0x28,object_accessor,0x1076,0,1.0,1.0);
+
+	if(is_location_checked(object_id) == false){
+		show_npc_dialog(param_1,"21_60831");
+		friendship_banner("21_00140");
+		check_location(object_id);
+	}
+
+	show_npc_dialog(param_1,"21_60830");
+	@syscall(0,0x15,0x28,field_info,1);
+	@syscall(0,0x15,0x29,field_info,"21_60850");
+	@syscall(0,0x15,0x29,field_info,"21_60860");
+	@syscall(0,0x15,0x29,field_info,"21_60870");
+	@syscall(0,0x15,0x29,field_info,"21_60880");
+	@syscall(0,0x15,0x29,field_info,"21_60890");
+	@syscall(0,0x15,0x29,field_info,"21_60900");
+	@syscall(0,0x15,0x29,field_info,"21_60910");
+
+	int selection = run_selection_dialog(unk_1,1,"21_60840");
+
+	if(selection == 0){
+		show_npc_dialog(param_1,"21_60920");
+	}
+	else if(selection == 1){
+		show_npc_dialog(param_1,"21_60930");
+	}
+	else if(selection == 2){
+		show_npc_dialog(param_1,"21_60940");
+	}
+	else if(selection == 3){
+		show_npc_dialog(param_1,"21_60950");
+	}
+	else if(selection == 4){
+		show_npc_dialog(param_1,"21_60960");
+	}
+	else if(selection == 5){
+		show_npc_dialog(param_1,"21_60970");
+	}
+	else if(selection == 6){
+		show_npc_dialog(param_1,"21_60980");
+	}
+
+	end_event_script(param_1);
+}
+
+// eA02_Z01_24
+void chikorita_dialog(int param_1){
+	lock_player_and_get_accessor();
+	const int object_id = 0x50;
+	int object_accessor = lock_npc_and_get_accessor(object_id);
+
+	face_player_and_npc(object_id,0);
+	@syscall(0,0x15,2,object_accessor,0x1b,10);
+	@syscall(0,0x15,0x28,object_accessor,0x13dc,0,1.0,1.0);
+
+	show_npc_dialog(param_1,"21_11190");
+	run_chikorita_quiz(param_1);
+	rotate_object(object_id,0,0x2f,0);
+	end_event_script(param_1);
+}
+
+void EBALLOONDEMO(int param_1){
+
+    // stubbing out cutscene animation in a way so it can be easily toggled by options
+    if(REMOVE_TRANSITION_CUTSCENES){
+    }
+    else{
+        int global_manager = get_module("GlobalManager");
+        int event_script = get_module("EventScript");
+        EA02_Z01_D04(param_1);
+        @syscall(0,0x15,0,global_manager,"fBalloonMove",1);
+    }
+
+    end_event_script(param_1);
+}
+
+// eA02_Z01_26
+void piplup_dialog(int param_1){
+	lock_player_and_get_accessor();
+	int event_script = get_module("EventScript");
+	const int object_id = 0x52;
+	int object_accessor = lock_npc_and_get_accessor(object_id);
+
+	face_player_and_npc(object_id,0);
+	@syscall(0,0x15,2,object_accessor,0x1b,10);
+	@syscall(0,0x15,0x28,object_accessor,0x98c,0,1.0,1.0);
+
+	int prisma_amount = get_prisma_amount();
+	if(prisma_amount >= SKYGARDEN_PRISMA_COUNT){
+		show_npc_dialog(param_1,"21_60180");
+		int response = show_yes_no_question(param_1,"21_80050");
+
+		@syscall(0,0x15,2,object_accessor,0x1b,10);
+		@syscall(0,0x15,0x28,object_accessor,0x98c,0,1.0,1.0);
+		if(response == 0){
+			show_npc_dialog(param_1,"21_80060");
+		}
+		else{
+			show_npc_dialog(param_1,"21_80070");
+			fade_out_audio(30,true,true,true);
+			despawn_field();
+			configure_npc(0x52);
+			configure_npc(0x44);
+			configure_npc(0x50);
+			@syscall(0,0x15,4,event_script,0,1);
+		}
+	}
+	else{
+		show_npc_dialog(param_1,"21_60171");
+	}
+
+	end_event_script(param_1);
+}
+
+void EBALLOONAREA(int param_1){
+	int sound_manager = get_module("SoundManager");
+	fade_out_sound(0xf);
+	@syscall(0,0x15,0x16,sound_manager,2,1.0);
+	@syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+	@syscall(0,0x15,0x16,sound_manager,6,1.0);
+	@syscall(0,0x15,0x16,sound_manager,7,1.0);
+	travel_to(
+		TREEHOUSE_PIPLUP_SKYBALLOON_ZONE,
+		TREEHOUSE_PIPLUP_SKYBALLOON_AREA,
+		TREEHOUSE_PIPLUP_SKYBALLOON_POSITION
+	);
+}
+
+void STAXIAREA(int param_1){
+	int global_manager = get_module("GlobalManager");
+	int event_script = get_module("EventScript");
+	int sound_manager = get_module("SoundManager");
+	@syscall(0,0x15,100,event_script,0,0,0,0x3c);
+	int destination = @syscall(0,0x15,1,global_manager,"rfFuwarideTaxi");
+	@syscall(0,0x15,0x16,sound_manager,6,1.0);
+	@syscall(0,0x15,0x16,sound_manager,8,1.0);
+	@syscall(0,0x15,0x16,sound_manager,7,1.0);
+	fade_out_sound(0xf);
+	@syscall(0,0x15,400,event_script,3,0);
+
+	if(destination == 0xb){
+		travel_to(
+			TREEHOUSE_MEADOW_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_MEADOW_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_MEADOW_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+	else if(destination == 0x15){
+		travel_to(2,1,5);
+	}
+	else if(destination == 0x1f){
+		travel_to(
+			TREEHOUSE_BEACH_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_BEACH_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_BEACH_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+	else if(destination == 0x20){
+		travel_to(
+			TREEHOUSE_ICE_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_ICE_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_ICE_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+	else if(destination == 0x29){
+		travel_to(
+			TREEHOUSE_CAVERN_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_CAVERN_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_CAVERN_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+	else if(destination == 0x2a){
+		travel_to(
+			TREEHOUSE_MAGMA_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_MAGMA_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_MAGMA_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+	else if(destination == 0x33){
+		travel_to(
+			TREEHOUSE_HAUNTED_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_HAUNTED_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_HAUNTED_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+	else if(destination == 0x34){
+		travel_to(5,2,0);
+	}
+	else if(destination == 0x3d){
+		travel_to(
+			TREEHOUSE_GRANITE_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_GRANITE_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_GRANITE_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+	else if(destination == 0x3e){
+		travel_to(
+			TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_ZONE,
+			TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_AREA,
+			TREEHOUSE_FLOWER_DRIFBLIM_FAST_TRAVEL_POSITION
+		);
+	}
+}
+
+void update_balloon_visibility(){
+	int object_manager = get_module("ObjectManager");
+	int unfinished_balloon_id = @syscall(0,0x15,4,object_manager,0x4e26);
+	int unfinished_balloon = @syscall(0,0x15,1,object_manager,unfinished_balloon_id);
+	int completed_balloon_id = @syscall(0,0x15,4,object_manager,0x4e27);
+	int completed_balloon = @syscall(0,0x15,1,object_manager,completed_balloon_id);
+
+	int prisma_amount = get_prisma_amount();
+	if(prisma_amount >= SKYGARDEN_PRISMA_COUNT){
+		@syscall(0,0x15,0x1a,unfinished_balloon);
+	}
+	else{
+		@syscall(0,0x15,0x1a,unfinished_balloon);
+		@syscall(0,0x15,0x1a,completed_balloon);
+	}
+}
+
+int get_prisma_amount(){
+	int global_manager = get_module("GlobalManager");
+	int prisma_amount = 0;
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,0);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,1);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,2);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,3);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,4);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,5);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,6);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,8);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,9);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,0xa);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,0xb);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,0xc);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,0xe);
+	prisma_amount = prisma_amount + @syscall(0,0x15,0x51,global_manager,0xf);
+	return prisma_amount;
+}
+
+void check_location(int object_id){
+    set_bestfriend(object_id);
+}
+
+bool is_location_checked(int obj_id){
+    return is_bestfriend(obj_id);
+}
+
+bool is_bestfriend(int obj_id){
+    int global_manager = get_module("GlobalManager");
+    int disp_manager = get_module("DisposManager");
+    int friend_id = @syscall(0,0x15,0xe,disp_manager,obj_id);
+    int is_best_friend = @syscall(0,0x15,0x4b,global_manager,friend_id);
+    return is_best_friend == 1;
+}
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
