@@ -425,6 +425,10 @@ fn build_config() -> BuildConfig {
             BuildConfigValue::Boolean(true),
         ),
         (
+            "SKIP_UNLOCK_SCENES".into(),
+            BuildConfigValue::Boolean(true),
+        ),
+        (
             "MEADOW_ZONE_MAIN_AREA_BULBASAUR_ATTRACTION_ID".into(),
             BuildConfigValue::Integer(0xf),
         ),
