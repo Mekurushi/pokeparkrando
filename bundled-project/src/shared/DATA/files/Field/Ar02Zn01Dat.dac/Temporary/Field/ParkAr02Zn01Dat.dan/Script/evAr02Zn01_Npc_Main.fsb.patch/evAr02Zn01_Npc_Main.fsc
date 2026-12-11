@@ -232,7 +232,13 @@ void update_treehouse_spawns_2(int unk){
     }
 }
 
+config bool SKIP_UNLOCK_SCENES;
+
 void show_treehouse_unlock_scenes(int param_1){
+    if(SKIP_UNLOCK_SCENES){
+        return;
+    }
+
     // TODO: create new text for this
 	int global_manager = get_module("GlobalManager");
 
