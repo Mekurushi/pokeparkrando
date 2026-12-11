@@ -19,5 +19,5 @@ pub use parkforge::{
     BuildConfig, BuildConfigValue, BuildDiagnostic, BuildProgress, GameId, RebuildProgress,
     check_project,
 };
-pub use patcher::{PatchProgress, Patcher};
+pub use patcher::{AdditionalPatchConfig, PatchProgress, Patcher};
 pub const PATCHER_VERSION: &str = env!("CARGO_PKG_VERSION");

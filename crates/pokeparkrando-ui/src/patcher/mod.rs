@@ -1,5 +1,6 @@
 mod component;
 mod import;
+mod local_options;
 mod patch;
 mod patch_file;
 mod presentation;

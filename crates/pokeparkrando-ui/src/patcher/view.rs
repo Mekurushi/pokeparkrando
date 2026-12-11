@@ -1,5 +1,6 @@
 use eframe::egui;
 
+use super::local_options::PatcherLocalOptions;
 use super::presentation::{
     ImportPresentation, OperationProgress, OriginalPresentationReadiness,
     OriginalSelectionPresentation, OutputPresentation, PatchActionBlockReason, PatcherReady,
@@ -18,6 +19,7 @@ pub(super) enum PatcherAction {
     ImportOriginal,
     SelectPatchFile,
     SelectOriginal(pokeparkrando_core::GameId),
+    SetLocalOptions(PatcherLocalOptions),
     CreatePatchedIso,
 }
 
@@ -36,10 +38,15 @@ impl<'a> PatcherView<'a> {
             PatcherScreen::Ready(ready) => {
                 let patch_file_action = Self::show_patch_file_step(ui, ready);
                 ui.add_space(8.0);
+                let local_options_action = Self::show_local_options(ui, ready);
+                ui.add_space(8.0);
                 let original_action = Self::show_original_step(ui, ready);
                 ui.add_space(8.0);
                 let output_action = Self::show_output_step(ui, ready);
-                patch_file_action.or(original_action).or(output_action)
+                patch_file_action
+                    .or(local_options_action)
+                    .or(original_action)
+                    .or(output_action)
             }
             PatcherScreen::Failed => {
                 Self::show_failed(ui);
@@ -85,6 +92,64 @@ impl<'a> PatcherView<'a> {
                     patch_file.player_name(),
                     patch_file.seed()
                 ));
+            }
+        });
+        action
+    }
+
+    fn show_local_options(ui: &mut egui::Ui, ready: &PatcherReady<'_>) -> Option<PatcherAction> {
+        let mut action = None;
+        let _section = ui.group(|ui| {
+            ui.set_min_width(ui.available_width());
+            let _heading = ui.heading("Patcher options");
+            let _description = ui
+                .label("Options not included in the patch file and do not affect randomizer logic");
+            ui.add_space(4.0);
+
+            let local_options = ready.local_options();
+            let mut updated_options = local_options.options().clone();
+            let mut options_changed = false;
+            let mut remove_transition_cutscenes = updated_options.remove_transition_cutscenes();
+            if ui
+                .add_enabled(
+                    local_options.enabled(),
+                    egui::Checkbox::new(
+                        &mut remove_transition_cutscenes,
+                        "Remove transition cutscenes",
+                    ),
+                )
+                .changed()
+            {
+                updated_options.set_remove_transition_cutscenes(remove_transition_cutscenes);
+                options_changed = true;
+            }
+            let _description = ui.indent("Remove transition cutscenes", |ui| {
+                ui.label(
+                    egui::RichText::new("Skips cutscenes that play when moving between areas")
+                        .weak(),
+                )
+            });
+
+            ui.add_space(6.0);
+            let mut skip_unlock_scenes = updated_options.skip_unlock_scenes();
+            if ui
+                .add_enabled(
+                    local_options.enabled(),
+                    egui::Checkbox::new(&mut skip_unlock_scenes, "Skip Pokemon unlock scenes"),
+                )
+                .changed()
+            {
+                updated_options.set_skip_unlock_scenes(skip_unlock_scenes);
+                options_changed = true;
+            }
+            let _description = ui.indent("Skip Pokemon unlock scenes", |ui| {
+                ui.label(
+                    egui::RichText::new("Skips the scenes that play when Pokemon are unlocked")
+                        .weak(),
+                )
+            });
+            if options_changed {
+                action = Some(PatcherAction::SetLocalOptions(updated_options));
             }
         });
         action

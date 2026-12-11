@@ -93,7 +93,13 @@ void special_spawn_conditions(int param_1){
     set_object_rotation_instantly(CHATOT_OBJECT_ID,0,170,0);
 }
 
+config bool SKIP_UNLOCK_SCENES;
+
 void do_unlock_scenes(int param_1){
+    if(SKIP_UNLOCK_SCENES){
+        return;
+    }
+
     int global_manager = get_module("GlobalManager");
 
     if(has_wand_check() == 1){

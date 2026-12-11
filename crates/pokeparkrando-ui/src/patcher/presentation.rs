@@ -6,6 +6,7 @@ use pokeparkrando_core::{
 };
 
 use super::import::ImportState;
+use super::local_options::PatcherLocalOptions;
 use super::patch::PatchState;
 use super::patch_file::PatchFileState;
 use super::state::{OriginalStatusReadiness, PatcherState};
@@ -22,6 +23,7 @@ pub(super) struct PatcherReady<'a> {
     active_step: PatcherStep,
     original_selected: bool,
     select_patch_file_enabled: bool,
+    local_options: LocalOptionsPresentation,
     import: ImportPresentation,
     output: OutputPresentation<'a>,
 }
@@ -30,6 +32,11 @@ pub(super) struct PatchFilePresentation<'a> {
     path: &'a Path,
     player_name: &'a str,
     seed: &'a str,
+}
+
+pub(super) struct LocalOptionsPresentation {
+    options: PatcherLocalOptions,
+    enabled: bool,
 }
 
 pub(super) struct OriginalPresentation<'a> {
@@ -105,6 +112,7 @@ impl<'a> PatcherScreen<'a> {
         patch_file: Option<&'a PatchFileState>,
         import: &'a ImportState,
         patch: &'a PatchState,
+        local_options: &PatcherLocalOptions,
     ) -> Self {
         match state {
             PatcherState::Unavailable => Self::Unavailable,
@@ -151,6 +159,10 @@ impl<'a> PatcherScreen<'a> {
                     ),
                     original_selected,
                     select_patch_file_enabled: actions_enabled,
+                    local_options: LocalOptionsPresentation {
+                        options: local_options.clone(),
+                        enabled: actions_enabled,
+                    },
                     import: project_import(import, actions_enabled),
                     output: project_output(
                         patch,
@@ -185,12 +197,26 @@ impl<'a> PatcherReady<'a> {
         self.select_patch_file_enabled
     }
 
+    pub(super) fn local_options(&self) -> &LocalOptionsPresentation {
+        &self.local_options
+    }
+
     pub(super) fn import(&self) -> &ImportPresentation {
         &self.import
     }
 
     pub(super) fn output(&self) -> &OutputPresentation<'a> {
         &self.output
+    }
+}
+
+impl LocalOptionsPresentation {
+    pub(super) fn options(&self) -> &PatcherLocalOptions {
+        &self.options
+    }
+
+    pub(super) fn enabled(&self) -> bool {
+        self.enabled
     }
 }
 

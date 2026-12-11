@@ -63,7 +63,13 @@ void special_spawn_conditions(int param_1){
     reset_object_after_event(CHATOT_OBJECT_ID);
 }
 
+config bool SKIP_UNLOCK_SCENES;
+
 void do_unlock_scenes(int param_1){
+    if(SKIP_UNLOCK_SCENES){
+        return;
+    }
+
     int global_manager = get_module("GlobalManager");
 
     if(has_wand_check() == 1){

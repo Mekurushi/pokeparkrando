@@ -7,6 +7,7 @@ use eframe::egui;
 use rfd::FileDialog;
 
 use super::import::{ImportEvent, ImportFailure, ImportOutcome, ImportState};
+use super::local_options::PatcherLocalOptions;
 use super::patch::{PatchEvent, PatchFailure, PatchOutcome, PatchState};
 use super::patch_file::PatchFileState;
 use super::presentation::PatcherScreen;
@@ -18,6 +19,7 @@ pub(crate) struct PatcherComponent {
     import: ImportState,
     patch: PatchState,
     patch_file: Option<PatchFileState>,
+    local_options: PatcherLocalOptions,
     pending_errors: VecDeque<PatcherError>,
 }
 
@@ -54,6 +56,7 @@ impl PatcherComponent {
             import: ImportState::default(),
             patch: PatchState::default(),
             patch_file: None,
+            local_options: PatcherLocalOptions::default(),
             pending_errors,
         }
     }
@@ -90,6 +93,7 @@ impl PatcherComponent {
             self.patch_file.as_ref(),
             &self.import,
             &self.patch,
+            &self.local_options,
         );
         let action = PatcherView::new(&screen).show(ui);
         event.or_else(|| action.and_then(|action| self.handle_action(action, ui.ctx())))
@@ -106,6 +110,13 @@ impl PatcherComponent {
             PatcherAction::SelectOriginal(game_id) => {
                 self.state.select_original(&game_id);
                 self.patch.reset();
+                None
+            }
+            PatcherAction::SetLocalOptions(options) => {
+                if self.local_options != options {
+                    self.local_options = options;
+                    self.patch.reset();
+                }
                 None
             }
             PatcherAction::CreatePatchedIso => self.choose_patch_destination(context),
@@ -139,22 +150,29 @@ impl PatcherComponent {
     ) -> Option<PatcherEvent> {
         let patcher = self.state.patcher_handle()?;
         let appkprk = self.patch_file.as_ref()?.contents().clone();
+        let additional_config = self.local_options.additional_config();
         let (sender, receiver) = mpsc::channel();
         let context = context.clone();
         let worker = thread::Builder::new()
             .name("iso-patch".to_owned())
             .spawn(move || {
                 let progress_sender = sender.clone();
-                let result = patcher.patch_to_iso(
-                    &game_id,
+                let result = match pokeparkrando_core::Patcher::build_config(
                     &appkprk,
-                    &destination,
-                    |progress| {
-                        let _sent = progress_sender.send(PatchEvent::Progress(progress));
-                        context.request_repaint();
-                    },
-                    |_diagnostic| {},
-                );
+                    &additional_config,
+                ) {
+                    Ok(config) => patcher.patch_to_iso(
+                        &game_id,
+                        config,
+                        &destination,
+                        |progress| {
+                            let _sent = progress_sender.send(PatchEvent::Progress(progress));
+                            context.request_repaint();
+                        },
+                        |_diagnostic| {},
+                    ),
+                    Err(error) => Err(error.into()),
+                };
                 let _sent = sender.send(PatchEvent::Finished(result));
                 context.request_repaint();
             });

@@ -20,6 +20,47 @@ pub enum PatchProgress {
     Rebuild(RebuildProgress),
 }
 
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AdditionalPatchConfig {
+    remove_transition_cutscenes: bool,
+    skip_unlock_scenes: bool,
+}
+
+impl Default for AdditionalPatchConfig {
+    fn default() -> Self {
+        Self {
+            remove_transition_cutscenes: true,
+            skip_unlock_scenes: false,
+        }
+    }
+}
+
+impl AdditionalPatchConfig {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    #[must_use]
+    pub fn with_remove_transition_cutscenes(mut self, enabled: bool) -> Self {
+        self.remove_transition_cutscenes = enabled;
+        self
+    }
+
+    #[must_use]
+    pub fn with_skip_unlock_scenes(mut self, enabled: bool) -> Self {
+        self.skip_unlock_scenes = enabled;
+        self
+    }
+
+    pub fn skip_unlock_scenes(&self) -> bool {
+        self.skip_unlock_scenes
+    }
+
+    pub fn remove_transition_cutscenes(&self) -> bool {
+        self.remove_transition_cutscenes
+    }
+}
+
 #[derive(Debug)]
 pub struct Patcher {
     workspace_root: PathBuf,
@@ -27,7 +68,10 @@ pub struct Patcher {
 }
 
 impl Patcher {
-    pub fn build_config(appkprk: &Appkprk) -> Result<BuildConfig, EntranceConfigError> {
+    pub fn build_config(
+        appkprk: &Appkprk,
+        additional_config: &AdditionalPatchConfig,
+    ) -> Result<BuildConfig, EntranceConfigError> {
         let mut config = BuildConfig::from_iter([
             (
                 "PLAYER_NAME".to_owned(),
@@ -74,7 +118,11 @@ impl Patcher {
             ),
             (
                 "REMOVE_TRANSITION_CUTSCENES".to_owned(),
-                BuildConfigValue::Boolean(true),
+                BuildConfigValue::Boolean(additional_config.remove_transition_cutscenes()),
+            ),
+            (
+                "SKIP_UNLOCK_SCENES".to_owned(),
+                BuildConfigValue::Boolean(additional_config.skip_unlock_scenes()),
             ),
             (
                 "PATCHER_VERSION_MAJOR".to_owned(),
@@ -156,7 +204,7 @@ impl Patcher {
     pub fn patch_to_iso<P, D>(
         &self,
         game_id: &GameId,
-        appkprk: &Appkprk,
+        config: BuildConfig,
         destination_iso: &Path,
         mut progress: P,
         diagnostics: D,
@@ -184,7 +232,7 @@ impl Patcher {
             &revision_sources,
             source_mounts,
             &build_destination,
-            Self::build_config(appkprk)?,
+            config,
             |build_progress| progress(PatchProgress::Building(build_progress)),
             diagnostics,
         )

@@ -125,7 +125,13 @@ void AR01ZN01_DEF(int param_1){
     return;
 }
 
+config bool SKIP_UNLOCK_SCENES;
+
 void do_unlock_scenes(int param_1){
+    if(SKIP_UNLOCK_SCENES){
+        return;
+    }
+
     int global_manager = get_module("GlobalManager");
     if(has_wand_check() == 1){
         fade_out(0,0,0,60);
