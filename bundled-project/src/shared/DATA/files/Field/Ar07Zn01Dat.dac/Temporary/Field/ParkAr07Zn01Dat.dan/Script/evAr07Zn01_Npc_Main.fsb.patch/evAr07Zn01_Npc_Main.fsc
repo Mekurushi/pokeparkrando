@@ -717,7 +717,17 @@ void special_spawn_conditions(int param_1){
     reset_object_after_event(CHIKORITA_OBJECT_ID);
 }
 
+void reset_field_audio(){
+    int event_script = get_module("EventScript");
+    int sound_manager = get_module("SoundManager");
+    @syscall(0,0x15,0x1f5,event_script,0x1832,10);
+    wait_frames(10);
+    @syscall(0,0x15,0x191,event_script,30);
+    @syscall(0,0x15,0x16,sound_manager,0xc,1.0);
+}
+
 void setup_field(int param_1){
+    reset_field_audio();
     lock_player_and_get_accessor();
     setup_player_for_zone();
     special_spawn_conditions(param_1);
