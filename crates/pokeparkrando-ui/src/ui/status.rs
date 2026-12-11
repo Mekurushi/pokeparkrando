@@ -1,5 +1,7 @@
 use eframe::egui;
 
+use super::theme;
+
 #[derive(Clone, Copy)]
 pub(crate) enum StatusTone {
     Neutral,
@@ -8,42 +10,13 @@ pub(crate) enum StatusTone {
     Error,
 }
 
-struct StatusPalette {
-    neutral: egui::Color32,
-    accent: egui::Color32,
-    success: egui::Color32,
-    error: egui::Color32,
-}
-
-impl StatusPalette {
-    fn from_visuals(visuals: &egui::Visuals) -> Self {
-        let (accent, success) = if visuals.dark_mode {
-            (
-                egui::Color32::from_rgb(110, 170, 235),
-                egui::Color32::from_rgb(120, 200, 130),
-            )
-        } else {
-            (
-                egui::Color32::from_rgb(0, 90, 158),
-                egui::Color32::from_rgb(30, 110, 50),
-            )
-        };
-        Self {
-            neutral: visuals.weak_text_color(),
-            accent,
-            success,
-            error: visuals.error_fg_color,
-        }
-    }
-}
-
 pub(crate) fn status_label(ui: &mut egui::Ui, text: &str, tone: StatusTone) -> egui::Response {
-    let palette = StatusPalette::from_visuals(ui.visuals());
+    let palette = theme::palette(ui.visuals().dark_mode);
     let color = match tone {
-        StatusTone::Neutral => palette.neutral,
-        StatusTone::Accent => palette.accent,
-        StatusTone::Success => palette.success,
-        StatusTone::Error => palette.error,
+        StatusTone::Neutral => palette.secondary_text,
+        StatusTone::Accent => palette.accent_text,
+        StatusTone::Success => palette.success_text,
+        StatusTone::Error => palette.error_text,
     };
     let text = egui::RichText::new(text).color(color);
     match tone {

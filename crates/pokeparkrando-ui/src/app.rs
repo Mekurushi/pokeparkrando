@@ -16,6 +16,7 @@ pub(crate) struct PokeparkRandoApp {
 
 impl PokeparkRandoApp {
     pub(crate) fn new(context: &CreationContext<'_>) -> Self {
+        crate::ui::configure_theme(&context.egui_ctx);
         let workspace = WorkspaceComponent::restore(context.storage);
         let patcher = PatcherComponent::new(workspace.root());
         Self {
