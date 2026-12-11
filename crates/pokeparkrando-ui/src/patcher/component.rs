@@ -157,22 +157,20 @@ impl PatcherComponent {
             .name("iso-patch".to_owned())
             .spawn(move || {
                 let progress_sender = sender.clone();
-                let result = match pokeparkrando_core::Patcher::build_config(
-                    &appkprk,
-                    &additional_config,
-                ) {
-                    Ok(config) => patcher.patch_to_iso(
-                        &game_id,
-                        config,
-                        &destination,
-                        |progress| {
-                            let _sent = progress_sender.send(PatchEvent::Progress(progress));
-                            context.request_repaint();
-                        },
-                        |_diagnostic| {},
-                    ),
-                    Err(error) => Err(error.into()),
-                };
+                let result =
+                    match pokeparkrando_core::Patcher::build_config(&appkprk, &additional_config) {
+                        Ok(config) => patcher.patch_to_iso(
+                            &game_id,
+                            config,
+                            &destination,
+                            |progress| {
+                                let _sent = progress_sender.send(PatchEvent::Progress(progress));
+                                context.request_repaint();
+                            },
+                            |_diagnostic| {},
+                        ),
+                        Err(error) => Err(error.into()),
+                    };
                 let _sent = sender.send(PatchEvent::Finished(result));
                 context.request_repaint();
             });

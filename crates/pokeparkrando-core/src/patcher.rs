@@ -68,6 +68,10 @@ pub struct Patcher {
 }
 
 impl Patcher {
+    #[allow(
+        clippy::too_many_lines,
+        reason = "keeping build configuration mappings together makes them easier to audit"
+    )]
     pub fn build_config(
         appkprk: &Appkprk,
         additional_config: &AdditionalPatchConfig,

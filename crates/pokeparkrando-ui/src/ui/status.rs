@@ -13,10 +13,10 @@ pub(crate) enum StatusTone {
 pub(crate) fn status_label(ui: &mut egui::Ui, text: &str, tone: StatusTone) -> egui::Response {
     let palette = theme::palette(ui.visuals().dark_mode);
     let color = match tone {
-        StatusTone::Neutral => palette.secondary_text,
-        StatusTone::Accent => palette.accent_text,
-        StatusTone::Success => palette.success_text,
-        StatusTone::Error => palette.error_text,
+        StatusTone::Neutral => palette.secondary,
+        StatusTone::Accent => palette.accent,
+        StatusTone::Success => palette.success,
+        StatusTone::Error => palette.error,
     };
     let text = egui::RichText::new(text).color(color);
     match tone {
