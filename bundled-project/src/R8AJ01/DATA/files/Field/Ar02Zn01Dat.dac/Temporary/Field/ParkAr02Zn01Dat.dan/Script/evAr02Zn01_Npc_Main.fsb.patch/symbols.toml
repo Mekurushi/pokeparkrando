@@ -107,3 +107,4 @@ STAXIAREA = 0x57adc
 
 [data]
 most_completed_attraction_ids = 0x63f24
+set_chapter = 0x54a10

@@ -93,3 +93,4 @@ electrode_dialog = 0x5ccdc
 has_wand_check = 0x54b78
 show_unlock_cutscene_at_position = 0x55eb4
 show_unlock_cutscene_at_current_position = 0x55840
+set_chapter = 0x54a18

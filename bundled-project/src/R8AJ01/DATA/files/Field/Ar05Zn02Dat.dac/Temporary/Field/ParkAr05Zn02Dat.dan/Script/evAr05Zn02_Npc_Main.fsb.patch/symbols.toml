@@ -102,3 +102,4 @@ set_berry_counter_visible = 0x5751c
 attraction_show_yes_no_question = 0x52074
 fade_out = 0x51e9c
 enter_attraction = 0x56b3c
+set_chapter = 0x54a10

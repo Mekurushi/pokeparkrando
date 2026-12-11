@@ -13,3 +13,4 @@ set_object_rotation_instantly = 0x53764
 [data]
 ECHANGE_A_ACTOR = 0x58644
 ECHANGE_B_ACTOR = 0x58648
+set_chapter = 0x54a18

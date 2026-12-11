@@ -1575,3 +1575,8 @@ bool is_bestfriend(int obj_id){
     int is_best_friend = @syscall(0,0x15,0x4b,global_manager,friend_id);
     return is_best_friend == 1;
 }
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}

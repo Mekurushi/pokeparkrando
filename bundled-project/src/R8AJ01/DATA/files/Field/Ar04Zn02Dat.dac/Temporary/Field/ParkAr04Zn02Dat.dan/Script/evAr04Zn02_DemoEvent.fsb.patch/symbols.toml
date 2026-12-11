@@ -6,3 +6,4 @@ fade_out_sound = 0x513f4
 end_event_script = 0x50080
 EA04_Z02_D02 = 0x58634
 ZONECHANGETR = 0x57f44
+set_chapter = 0x54a10

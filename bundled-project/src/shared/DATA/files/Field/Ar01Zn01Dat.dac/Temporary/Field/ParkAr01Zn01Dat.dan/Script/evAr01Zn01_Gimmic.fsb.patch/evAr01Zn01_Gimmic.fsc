@@ -58,6 +58,11 @@ export void TAXI_STOP(int param_1){
     return;
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 
 // unused preserved if somewhen necessary again
 int weedle_tree_gimmic_logic(int object_id){

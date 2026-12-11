@@ -48,3 +48,8 @@ void EMAPA04_Z02(int param_1){
 
     end_event_script(param_1);
 }
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}

@@ -70,6 +70,11 @@ void A99_Z01_INIT(int param_1){
     end_event_script(param_1);
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 // EA99_Z01_00
 void chatot1_dialog(int param_1){
     lock_player_and_get_accessor();

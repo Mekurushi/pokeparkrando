@@ -2289,6 +2289,11 @@ string get_quiz_question_id(int quiz_id, int round, int question, int field) {
   return "";
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 string get_quiz_dialog_id(int quiz_id, int kind, int index) {
   if (quiz_id == 0) {
     if (kind == QUIZ_DIALOG_INTRO) {

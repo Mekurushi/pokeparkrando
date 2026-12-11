@@ -107,3 +107,4 @@ absol_friendship_scene = 0x5acc8
 fade_out_sound = 0x513f4
 travel_to = 0x57788
 STAXIAREA = 0x57f88
+set_chapter = 0x54a18

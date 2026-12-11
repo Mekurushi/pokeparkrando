@@ -39,3 +39,4 @@ BOX_COIL1 = 0x58ffc
 BOX_COIL2 = 0x59540
 BOX_COIL3 = 0x59a84
 TAXI_STOP = 0x5a310
+set_chapter = 0x54a18

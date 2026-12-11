@@ -118,4 +118,5 @@ phanpy2_dialog = 0x68614
 machamp2_dialog = 0x68878
 gible2_dialog = 0x62690
 chatot_dialog = 0x62ad0
+set_chapter = 0x54a10
 

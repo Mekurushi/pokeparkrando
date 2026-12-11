@@ -12,3 +12,4 @@ ZONECHANGETR = 0x57f90
 [data]
 ECHANGE_A_ACTOR = 0x58af0
 ECHANGE_B_ACTOR = 0x58af4
+set_chapter = 0x54a10

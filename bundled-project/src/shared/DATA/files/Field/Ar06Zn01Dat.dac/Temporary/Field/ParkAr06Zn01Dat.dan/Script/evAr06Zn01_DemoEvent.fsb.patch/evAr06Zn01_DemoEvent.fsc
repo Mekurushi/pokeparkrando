@@ -22,6 +22,11 @@ export void EA06_Z01_D2W(int param_1){
     }
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 export void EA06_Z01_D3W(int param_1){
     // stubbing out cutscene animation in a way so it can be easily toggled by options
     if(REMOVE_TRANSITION_CUTSCENES){

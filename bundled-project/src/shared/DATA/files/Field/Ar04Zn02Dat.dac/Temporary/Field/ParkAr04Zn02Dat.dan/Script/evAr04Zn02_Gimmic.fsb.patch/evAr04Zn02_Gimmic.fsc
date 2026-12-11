@@ -25,7 +25,6 @@ extern void fade_in_bgm(int frames);
 extern void set_player_at(int x, int y, int z);
 extern void set_player_rotation(int x, int y, int z);
 extern int get_chapter();
-extern void set_chapter(int chapter);
 extern void unlock_pokemon(int object_id);
 extern int object_id_to_friend_id(int object_id);
 extern int is_unlock_scene_played(int friend_id);
@@ -49,6 +48,11 @@ bool is_unlocked(int object_id){
   }
   int is_unlocked = @syscall(0,0x15,0x29,global_manager,unlock_id);
   return is_unlocked == 1;
+}
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
 }
 
 void spawn_if_unlocked(int object_id, float x, float y, float z, float rotation_x, float rotation_y, float rotation_z){

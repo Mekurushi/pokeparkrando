@@ -46,6 +46,11 @@ bool is_unlocked(int object_id){
   return is_unlocked == 1;
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 export void TRUCKA_POS1(int param_1){
     lock_player_and_get_accessor();
     int global_manager = get_module("GlobalManager");

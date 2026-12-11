@@ -14,3 +14,4 @@ set_player_at = 0x52fc0
 set_player_rotation = 0x530cc
 EMAPA05_Z01 = 0x57e10
 EMAPA05_Z03 = 0x57f90
+set_chapter = 0x54a10

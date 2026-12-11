@@ -40,6 +40,11 @@ void A05_Z03_INIT(int param_1){
     end_event_script(param_1);
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 void rotom_dialog(int param_1){
     const int ROTOM_OBJECT_ID = 0x19f;
     const int FRIENDSHIP_COUNT = 65;

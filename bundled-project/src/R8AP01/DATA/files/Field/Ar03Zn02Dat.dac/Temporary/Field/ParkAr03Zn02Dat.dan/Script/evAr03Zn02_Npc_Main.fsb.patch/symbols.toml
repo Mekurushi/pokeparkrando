@@ -123,3 +123,4 @@ smoochum3_dialog = 0x6b498
 chatot_dialog = 0x650b4
 EA03_Z02_D04 = 0x5a68c
 EA03_Z02_D02 = 0x599b0
+set_chapter = 0x54a18

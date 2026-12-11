@@ -46,3 +46,4 @@ unknown_npc1_dialog = 0x5c5a4
 unknown_npc2_dialog = 0x5c738
 unknown_npc3_dialog = 0x5c8cc
 unknown_npc4_dialog = 0x5ca60
+set_chapter = 0x54a18

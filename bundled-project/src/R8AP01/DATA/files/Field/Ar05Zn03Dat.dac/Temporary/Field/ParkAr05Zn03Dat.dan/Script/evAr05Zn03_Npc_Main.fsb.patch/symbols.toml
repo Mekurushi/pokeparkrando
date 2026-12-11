@@ -26,3 +26,4 @@ reset_object_after_event = 0x51268
 reset_camera = 0x51ab8
 complete_event = 0x54bd0
 clear_wand_check = 0x54b4c
+set_chapter = 0x54a18

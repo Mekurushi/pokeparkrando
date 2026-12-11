@@ -33,3 +33,4 @@ restore_player_control = 0x5113c
 RETURN_AT12 = 0x59e64
 blaziken_dialog = 0x58b1c
 charmander_dialog = 0x59d6c
+set_chapter = 0x54a10

@@ -55,6 +55,11 @@ void EMAPA99_Z01(int param_1){
     return;
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 void EMAPA01_Z02(int param_1){
     int event_script = get_module("EventScript");
     lock_player_and_get_accessor();

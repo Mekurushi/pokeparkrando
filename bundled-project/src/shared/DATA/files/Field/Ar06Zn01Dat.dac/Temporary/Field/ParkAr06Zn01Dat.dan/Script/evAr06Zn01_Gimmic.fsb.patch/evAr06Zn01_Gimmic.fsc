@@ -32,6 +32,11 @@ export void special_spawn_condition(int param_1){
     set_object_rotation_instantly(CHATOT_OBJECT_ID,0,91,0);
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 export void TAXI_STOP(int param_1){
     int global_manager = get_module("GlobalManager");
     lock_player_and_get_accessor();

@@ -1245,3 +1245,8 @@ string get_quiz_dialog_id(int quiz_id, int kind, int index){
     if(kind == QUIZ_DIALOG_CORRECT){ return "52_12240"; }
     return "52_12250";
 }
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}

@@ -1378,3 +1378,8 @@ void check_location(int object_id){
     }
     set_bestfriend(object_id);
 }
+
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}

@@ -52,3 +52,4 @@ fade_in_bgm = 0x514d8
 despawn = 0x54624
 start_power_competition = 0x5c798
 set_bestfriend = 0x54950
+set_chapter = 0x54a18

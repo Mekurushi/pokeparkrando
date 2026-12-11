@@ -23,3 +23,4 @@ SETITEMS = 0x582bc
 
 TAXI_STOP = 0x58e74
 RECYCLE = 0x58838
+set_chapter = 0x54a18

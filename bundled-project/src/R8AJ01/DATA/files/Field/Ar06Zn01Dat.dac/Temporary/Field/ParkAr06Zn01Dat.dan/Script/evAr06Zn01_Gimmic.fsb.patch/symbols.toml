@@ -30,3 +30,4 @@ SWITCHE = 0x58f8c
 SETBOXA = 0x57e10
 despawn_field = 0x512e8
 run_rotating_bridge_switch = 0x58498
+set_chapter = 0x54a10

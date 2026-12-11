@@ -17,3 +17,4 @@ show_message_box = 0x50ca4
 restore_player_control = 0x5113c
 BOOKSHELF = 0x57f04
 JAR_BIRIRI = 0x58260
+set_chapter = 0x54a10

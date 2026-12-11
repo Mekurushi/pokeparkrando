@@ -102,3 +102,4 @@ torkoal8_dialog = 0x64124
 vulpix3_dialog = 0x643c8
 vulpix4_dialog = 0x64668
 magmortar2_dialog = 0x64908
+set_chapter = 0x54a10

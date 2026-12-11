@@ -49,6 +49,11 @@ export void TAXI_STOP(int param_1){
     return;
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 export void REVIVEMAMMOO(int param_1){
     int object_manager = get_module("ObjectManager");
     int ice_object_id = @syscall(0,0x15,4,object_manager,0x4e30);

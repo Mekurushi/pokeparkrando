@@ -13,3 +13,4 @@ set_player_rotation = 0x530cc
 fade_in = 0x51f1c
 restore_player_control = 0x5113c
 end_event_script = 0x50080
+set_chapter = 0x54a10

@@ -45,6 +45,11 @@ export void TAXI_STOP(int param_1){
     return;
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 export void RECYCLE(int param_1){
     int global_manager = get_module("GlobalManager");
     int recycle_count = @syscall(0,0x15,1,global_manager,"fRecycleBox");

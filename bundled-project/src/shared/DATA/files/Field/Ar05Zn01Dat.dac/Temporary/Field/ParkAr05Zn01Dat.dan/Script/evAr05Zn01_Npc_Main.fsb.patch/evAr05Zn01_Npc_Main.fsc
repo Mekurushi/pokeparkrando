@@ -135,6 +135,11 @@ void do_unlock_scenes(int param_1){
     }
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 void setup_field(int param_1){
     lock_player_and_get_accessor();
     setup_player_for_zone();

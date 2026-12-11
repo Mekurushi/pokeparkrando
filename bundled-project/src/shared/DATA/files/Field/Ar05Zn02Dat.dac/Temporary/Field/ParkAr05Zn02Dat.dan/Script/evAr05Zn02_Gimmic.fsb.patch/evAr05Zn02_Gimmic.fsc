@@ -29,6 +29,11 @@ void BOOKSHELF(int param_1){
     end_event_script(param_1);
 }
 
+// stub out set_chapter
+void set_chapter(int chapter){
+    return;
+}
+
 bool is_unlocked(int object_id){
     int dispos_manager = get_module("DisposManager");
     int global_manager = get_module("GlobalManager");

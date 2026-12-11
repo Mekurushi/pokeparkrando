@@ -9,3 +9,4 @@ face_player_towards_object_synchronously = 0x533b4
 show_message_box = 0x50ca4
 restore_player_control = 0x5113c
 TAXI_STOP = 0x58a20
+set_chapter = 0x54a18
