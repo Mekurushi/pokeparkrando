@@ -46,4 +46,17 @@ bl set_frame_limit_wrapper
 .org 0x8007558c ; AI difficulty request
 bl ai_difficulty_request_wrapper
 
+; The HBM depends on specific order in the u8 archive, but ParkForge used archive library only supports in filename order
+; home.csv moves from original entry 4 to sorted entry 5
+.org 0x8002daf4
+li r7, 5
+
+; config.txt moves from original entry 5 to sorted entry 4
+.org 0x8002db0c
+li r7, 4
+
+; Use sorted entry 4 for the config.txt metadata lookup
+.org 0x8002db4c
+li r7, 4
+
 .close
