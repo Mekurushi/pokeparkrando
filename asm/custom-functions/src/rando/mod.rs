@@ -321,6 +321,8 @@ fn apply_immediate_pokemon_unlocks(item_id: u16) {
 pub fn give_death() -> u32 {
     unsafe {
         if DEATH_TRIGGER {
+            stop_quiz_music();
+
             let attraction = lookup_module(&ModuleName::MnAtInfo.as_ptr());
             let mn_lobby = lookup_module(&ModuleName::MnLobby.as_ptr());
 
@@ -355,6 +357,18 @@ pub fn give_death() -> u32 {
         }
     }
     1
+}
+
+fn stop_quiz_music() {
+    unsafe {
+        let event_script = lookup_module(&ModuleName::EventScript.as_ptr());
+        if event_script.is_null() || (*event_script).vtable.is_null() {
+            return;
+        }
+
+        let params = [0x1832, 0];
+        ((*(*event_script).vtable).syscall_handler)(event_script, 0x1F5, params.as_ptr());
+    }
 }
 
 const FONT_SIZE: f32 = 0.4f32;
