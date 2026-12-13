@@ -345,6 +345,7 @@ export void SWITCHC_ON(int param_1){
     int drill_switch = @syscall(0,0x15,1,global_manager,"f0402Drill_Switch");
     if(drill_switch == 0){
         @syscall(0,0x15,0,global_manager,"f0402Drill_Switch",1);
+        @syscall(0,0x15,0,global_manager,"f0402Drill",1);
     }else{
         end_event_script(param_1);
         return;
