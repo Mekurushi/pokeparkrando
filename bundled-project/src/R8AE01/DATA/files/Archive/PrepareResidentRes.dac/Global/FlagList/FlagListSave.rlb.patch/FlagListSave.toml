@@ -257,7 +257,7 @@ flag_name = { value = "f0602BattleCounterNum" }
 bit_width = { value = 4 }
 [[edits]]
 table = "FlagTable"
-row = 139
+row = 145
 
 [edits.set]
 flag_name = { value = "f9901CelebiPowerComp" }
