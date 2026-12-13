@@ -586,7 +586,9 @@ void drifblim_dialog(int param_1){
             set_berry_counter_visible(false);
         }
         else{
-            @syscall(0,0x15,0x14,global_manager,-berry_cost);
+            if(berry_cost > 0){
+                @syscall(0,0x15,0x14,global_manager,-berry_cost);
+            }
             show_npc_dialog_mode_0(param_1,"02_80150");
             set_berry_counter_visible(false);
             @syscall(0,0x15,0,global_manager,"fFuwarideService",service_count + 1);
