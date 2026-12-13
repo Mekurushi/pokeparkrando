@@ -96,12 +96,8 @@ export void DOOR(int param_1){
 }
 
 export void TAXI_STOP(int param_1){
-    int global_manager = get_module("GlobalManager");
-    lock_player_and_get_accessor();
-    face_player_towards_object_synchronously(0x4e22,1);
-    show_message_box(0,"02_80160");
-
     if(UNLOCK_FAST_TRAVEL_WITH_TAXI_STOP == true){
+        int global_manager = get_module("GlobalManager");
         int taxi_stop_unlocked = @syscall(0,0x15,1,global_manager,"f0501FuwarideTaxiStop");
         if(taxi_stop_unlocked == 0){
             int field_info = get_module("mnFieldInfo");
@@ -110,10 +106,16 @@ export void TAXI_STOP(int param_1){
             wait_frames(90);
             @syscall(0,0x15,0x12,field_info);
             @syscall(0,0x15,0,global_manager,"f0501FuwarideTaxiStop",1);
+            end_event_script(param_1);
+            return;
         }
     }
 
+    lock_player_and_get_accessor();
+    face_player_towards_object_synchronously(0x4e22,1);
+    show_message_box(0,"02_80160");
     restore_player_control();
+
     end_event_script(param_1);
     return;
 }
