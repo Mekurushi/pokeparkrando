@@ -35,4 +35,4 @@ row = 1
 
 [edits.set]
 walking_ai_disabled = { value = 0x0 }
-field_position_candidates = { value = 0x19 }
+field_position_candidates = { value = 0x8 }
