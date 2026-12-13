@@ -146,7 +146,7 @@ void do_unlock_scenes(int param_1){
     if(@syscall(0,0x15,0x29,global_manager,7) == 1){
         show_unlock_cutscene_at_position(param_1,10,"11_00160",0,0,336.9,23.0,-1075.0);
     }
-    
+
     // magikarp
     if(@syscall(0,0x15,0x29,global_manager,0x8) == 1){
         show_unlock_cutscene_at_position(param_1,0xb,"11_00170",0,0,784.0,24.0,-1415.0);
@@ -1387,13 +1387,15 @@ void power_competition_dialog(
     string repeat_win_dialog_id
 ){
     lock_player_and_get_accessor();
-    lock_npc_and_get_accessor(object_id);
+    int object_accessor = lock_npc_and_get_accessor(object_id);
     face_player_and_npc(object_id,0);
+
+    @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
     int response = show_yes_no_question(param_1,question_dialog_id);
     if (response == 1) {
         int hasWon = start_power_competition(param_1,0x0,object_id);
         special_spawn_condition(param_1);
-        int object_accessor = get_object_accessor(param_1,object_id,true);
+        object_accessor = get_object_accessor(param_1,object_id,true);
         fade_in(0,0,0,0x3c);
         @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
         if (hasWon == -1) {
@@ -1433,8 +1435,9 @@ void power_competition_dialog_with_win_count_check(
     string win_count_not_met_dialog_id
 ){
     lock_player_and_get_accessor();
-    lock_npc_and_get_accessor(object_id);
+    int object_accessor = lock_npc_and_get_accessor(object_id);
     face_player_and_npc(object_id,0);
+    @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
     int global_manager = get_module("GlobalManager");
     int has_required_num = @syscall(0,0x15,1,global_manager,"f0101BattleCounter");
     if(has_required_num == 1){
@@ -1443,7 +1446,7 @@ void power_competition_dialog_with_win_count_check(
         if (response == 1) {
             int hasWon = start_power_competition(param_1,0,object_id);
             special_spawn_condition(param_1);
-            int object_accessor = get_object_accessor(param_1,object_id,true);
+            object_accessor = get_object_accessor(param_1,object_id,true);
             fade_in(0,0,0,0x3c);
             @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
             if (hasWon == -1) {
@@ -1488,8 +1491,9 @@ void power_competition_dialog_with_friendship_count_check(
     string friendship_count_not_met_dialog_id
 ){
     lock_player_and_get_accessor();
-    lock_npc_and_get_accessor(object_id);
+    int object_accessor = lock_npc_and_get_accessor(object_id);
     face_player_and_npc(object_id,0);
+    @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
     int global_manager = get_module("GlobalManager");
     int friendship_num = @syscall(0,0x15,0x42,global_manager);
     if(friendship_num >= friendship_count){
@@ -1498,7 +1502,7 @@ void power_competition_dialog_with_friendship_count_check(
         if (response == 1) {
             int hasWon = start_power_competition(param_1,0,object_id);
             special_spawn_condition(param_1);
-            int object_accessor = get_object_accessor(param_1,object_id,true);
+            object_accessor = get_object_accessor(param_1,object_id,true);
             fade_in(0,0,0,0x3c);
             @syscall(0,0x15,0x28,object_accessor,sound_id,0,1.0,1.0);
             if (hasWon == -1) {
