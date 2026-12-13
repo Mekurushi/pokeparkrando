@@ -438,69 +438,10 @@ void rescue_magikarp_cutscene(int param_1){
     int global_manager = get_module("GlobalManager");
 
     despawn(0x36);
+    check_location(0x36);
     @syscall(0,0x15,0x11,field_info,1,"11_00170");
     wait_frames(0xB4);
     @syscall(0,0x15,0x12,field_info);
-
-    /*wait_frames(0x14);
-    int player = lock_player_and_get_accessor();
-
-    vec3 player_position;
-    vec3 player_rotation;
-    @syscall(0,0x15,0x13,player,&player_position);
-    @syscall(0,0x15,0x16,player,&player_rotation);
-
-    fade_out_bgm(0x1e);
-    fade_out(0,0,0,0x3c);
-    despawn_player_object();
-    despawn(0x36);
-    despawn_field();
-    configure_npc(0xb);
-    lock_npc_and_get_accessor(0xb);
-    set_object_position(0xb,0x310,0x18,-1415);
-    set_object_rotation(0xb,0,0x9a,0);
-    check_location(0x36);
-
-    vec3 camera_position = vec3{
-    .x = 792.17,
-    .y = 32.2,
-    .z = -1432.97
-    };
-    vec3 camera_target= vec3{
-    .x = 168.73,
-    .y = -204.49,
-    .z = 91.38
-    };;
-    @syscall(0,0x15,0xcb,event_script);
-    @syscall(0,0x15,0xcc,event_script,-1,&camera_position);
-    @syscall(0,0x15,0xcd,event_script,-1,&camera_target);
-    set_event_frame_visible_with_fade(0);
-    @syscall(0,0x15,400,event_script,0,0);
-    wait_frames(0x1e);
-    fade_in(0,0,0,0x3c);
-    play_sound_effect(0x7e7,0);
-    @syscall(0,0x15,0x11,field_info,1,"11_00170");
-    wait_frames(0x5a);
-    reset_object_after_event(0xb);
-    wait_frames(0x5a);
-    @syscall(0,0x15,0x12,field_info);
-    wait_frames(0x3c);
-    fade_out(0,0,0,0x3c);
-    hide_event_frame(false);
-    spawn_player_object();
-
-    player = lock_player_and_get_accessor();
-    @syscall(0,0x15,7,player,player_position.x,player_position.y,player_position.z);
-    @syscall(0,0x15,8,player,player_position.x,player_position.y,player_position.z);
-    @syscall(0,0x15,0x22,player,player_position.x,player_position.y,player_position.z,1);
-    @syscall(0,0x15,9,player,player_rotation.x,player_rotation.y,player_rotation.z);
-    @syscall(0,0x15,0xca,event_script,-1);
-    respawn_field();
-    special_spawn_condition(param_1);
-    wait_frames(0x1e);
-    fade_in_bgm(0x1e);
-    fade_in(0,0,0,0x3c);
-    restore_player_control();*/
     return;
 }
 
