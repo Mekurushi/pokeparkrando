@@ -82,7 +82,7 @@ export void DOOR(int param_1){
         fade_in(0,0,0,30);
 
         @syscall(0,0x15,0x28,drifloon_accessor,0xee1,0,1.0,1.0);
-        do_dialog_with_scene(param_1,0x142,"51_60090",0);
+        do_dialog_with_scene(param_1,0x142,"51_60081",0);
 
         reset_object_after_event(0x142);
         fade_out(0,0,0,30);
