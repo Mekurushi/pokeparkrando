@@ -16,6 +16,7 @@ unlock_id = { value = 0xFFFFFFFF }
 # original spawn was in circle area, changed it so it doesn't break ap logic
 field_position_candidates = { value = 0x1 }
 skill_game_start_position_group = { value = 0x19 }
+skill_game_type = { value = 0x1 }
 
 # Ponyta
 [[edits]]
@@ -27,6 +28,7 @@ unlock_id = { value = 0x1a }
 # original spawn was in main area, changed it to circle too so it doesn't break ap logic
 field_position_candidates = { value = 0x4 }
 skill_game_start_position_group = { value = 0x1b }
+skill_game_type = { value = 0x1 }
 
 # Charmander
 [[edits]]
