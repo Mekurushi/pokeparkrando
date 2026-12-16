@@ -3318,7 +3318,7 @@ dependencies = [
 
 [[package]]
 name = "pokeparkrando-core"
-version = "1.2.6"
+version = "1.2.7"
 dependencies = [
  "base64 0.22.1",
  "include_dir",
@@ -3332,7 +3332,7 @@ dependencies = [
 
 [[package]]
 name = "pokeparkrando-ui"
-version = "1.2.6"
+version = "1.2.7"
 dependencies = [
  "eframe",
  "pokeparkrando-core",
