@@ -821,7 +821,7 @@ void chatot_dialog(int param_1){
 
 // eA06_Z01_27
 void jirachi_dialog(int param_1){
-    power_competition_dialog(param_1,0x1bb,0x1472,"61_00490","61_12540","61_12550","61_12580","61_12592","61_12590");
+    power_competition_dialog(param_1,0x1bb,0x1472,"61_00481","61_12540","61_12550","61_12580","61_12592","61_12590");
 }
 
 // eA06_Z01_28
