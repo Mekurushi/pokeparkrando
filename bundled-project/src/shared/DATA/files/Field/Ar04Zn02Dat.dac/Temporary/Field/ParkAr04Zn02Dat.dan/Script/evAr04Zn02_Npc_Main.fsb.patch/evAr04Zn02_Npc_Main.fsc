@@ -209,7 +209,7 @@ void RETURN_AT11(int param_1){
 
     setup_field(param_1);
     lock_player_and_get_accessor();
-    set_player_at(-0x3d,-0x63,-0x25f);
+    set_player_at(-61,-99,-607);
     set_player_rotation(0,0x4d,0);
     @syscall(0,0x15,0xca,event_script,0);
 
