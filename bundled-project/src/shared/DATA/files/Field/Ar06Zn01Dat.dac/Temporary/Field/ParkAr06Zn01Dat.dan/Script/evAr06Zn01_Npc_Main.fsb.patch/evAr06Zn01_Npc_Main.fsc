@@ -334,7 +334,7 @@ void staraptor_dialog(int param_1){
 
 // eA06_Z01_19
 void porygonz_dialog(int param_1){
-    quiz_dialog(param_1,0x1b3,0x14ea,0,"61_00430","61_12040","61_12050","61_12070","61_12090","61_12080");
+    quiz_dialog(param_1,0x1b3,0x14ea,0,"61_00430","61_12040","61_12050","61_12070","61_60200","61_12080");
 }
 
 // eA06_Z01_20
@@ -1269,7 +1269,7 @@ int start_quiz(int param_1, int object_id, int quiz_id, int player_accessor){
                param_1,object_accessor,player_accessor,get_quiz_question_id(quiz_id,round,question,0),
                get_quiz_question_id(quiz_id,round,question,1),get_quiz_question_id(quiz_id,round,question,2),
                get_quiz_question_id(quiz_id,round,question,3),get_quiz_question_id(quiz_id,round,question,4),
-               get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_CORRECT,0),
+               get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_CORRECT,round),
                get_quiz_dialog_id(quiz_id,QUIZ_DIALOG_WRONG,0)) != 1){
             @syscall(0,0x15,0x1f5,event_script,0x1832,10);
             wait_frames(10);
@@ -1406,12 +1406,13 @@ string get_quiz_dialog_id(int quiz_id, int kind, int index){
         return "61_12100";
     }
     if(kind == QUIZ_DIALOG_ROUND_INTRO){
-        if(index == 0){ return "61_60250"; }
-        if(index == 1){ return "61_60220"; }
-        if(index == 2){ return "61_12140"; }
+        if(index == 0){ return "61_60220"; }
         return "61_12120";
     }
-    if(kind == QUIZ_DIALOG_CORRECT){ return "61_12140"; }
+    if(kind == QUIZ_DIALOG_CORRECT){
+        if(index == 0){ return "61_60250"; }
+        return "61_12140";
+    }
     return "61_12150";
     }
     return "";
