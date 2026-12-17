@@ -1,0 +1,17 @@
+# Normalize text files across development platforms
+* text=auto eol=lf
+
+# Native Windows command scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary application
+*.ico binary
+*.png binary
+*.key binary
+*.exe binary
+*.dll binary
+*.zip binary
+*.iso binary
+*.fbs binary
+*.rlb binary
