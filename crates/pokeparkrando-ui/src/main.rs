@@ -1,4 +1,7 @@
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 use eframe::egui;
+use rfd::{MessageDialog, MessageLevel};
 
 mod app;
 mod close_guard;
@@ -17,7 +20,17 @@ const APP_TITLE: &str = concat!(
 );
 const ICON: &[u8] = include_bytes!("../../../assets/icon.png");
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() {
+    if let Err(error) = run() {
+        let _shown = MessageDialog::new()
+            .set_level(MessageLevel::Error)
+            .set_title("Pokepark Archipelago Patcher could not start")
+            .set_description(format!("The application could not start:\n\n{error}"))
+            .show();
+    }
+}
+
+fn run() -> Result<(), Box<dyn std::error::Error>> {
     let icon = eframe::icon_data::from_png_bytes(ICON)?;
     let options = eframe::NativeOptions {
         centered: true,
