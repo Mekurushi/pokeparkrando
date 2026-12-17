@@ -267,7 +267,50 @@ void flygon_dialog(int param_1){
 
 // eA06_Z01_11
 void togekiss_dialog(int param_1){
-    power_competition_dialog(param_1,0x1ab,0x11de,"61_00350","61_11240","61_11250","61_11270","61_11290","61_11280");
+    const int TOGEKISS_OBJECT_ID = 0x1ab;
+    const int PLATFORM_OBJECT_ID = 0x4e3a;
+
+    lock_player_and_get_accessor();
+    int togekiss_accessor = lock_npc_and_get_accessor(TOGEKISS_OBJECT_ID);
+    face_player_and_npc(TOGEKISS_OBJECT_ID,0);
+
+    int object_manager = get_module("ObjectManager");
+    int platform_handle = @syscall(0,0x15,4,object_manager,PLATFORM_OBJECT_ID);
+    int platform_accessor = @syscall(0,0x15,1,object_manager,platform_handle);
+
+    @syscall(0,0x15,0x28,togekiss_accessor,0x11de,0,1.0,1.0);
+    int response = show_yes_no_question(param_1,"61_11240");
+    if(response == 1){
+        @syscall(0,0x15,0,platform_accessor,1);
+        show_npc_dialog(param_1,"61_11260");
+
+        int has_won = start_power_competition(param_1,0,TOGEKISS_OBJECT_ID);
+        @syscall(0,0x15,0,platform_accessor,0);
+        special_spawn_conditions(param_1);
+        togekiss_accessor = get_object_accessor(param_1,TOGEKISS_OBJECT_ID,true);
+        fade_in(0,0,0,0x3c);
+        @syscall(0,0x15,0x28,togekiss_accessor,0x11de,0,1.0,1.0);
+
+        if(has_won == -1){
+            show_npc_dialog(param_1,"61_11270");
+        }
+        else{
+            give_berries(has_won);
+            if(!is_location_checked(TOGEKISS_OBJECT_ID)){
+                show_npc_dialog(param_1,"61_11290");
+                friendship_banner("61_00350");
+                check_location(TOGEKISS_OBJECT_ID);
+            }
+            else{
+                show_npc_dialog(param_1,"61_11280");
+            }
+        }
+        complete_event();
+    }
+    else{
+        show_npc_dialog(param_1,"61_11250");
+    }
+    end_event_script(param_1);
 }
 
 // eA06_Z01_12
