@@ -1,0 +1,16 @@
+base_address = 0x50000
+
+[functions]
+get_module = 0x50044
+FUN_00050de4 = 0x50de4
+FUN_000512ac = 0x512ac
+FUN_00051544 = 0x51544
+EVENT = 0x5261c
+
+[data]
+current_score = 0x50eac
+restart_score = 0x50eb0
+data_50ed0 = 0x50ed0
+data_50efc = 0x50efc
+data_50f20 = 0x50f20
+data_52614 = 0x52614

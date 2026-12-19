@@ -1,0 +1,52 @@
+extern int get_module(string name);
+extern void FUN_00052580(int param_1);
+extern void FUN_00053068(int param_1);
+extern void FUN_0005375c(int param_1);
+extern void FUN_000553e4(int param_1);
+extern void FUN_0005552c(int param_1);
+extern void FUN_000557c0(int param_1);
+extern void FUN_00057a5c(int param_1);
+extern void FUN_00057fd8(int param_1);
+extern void FUN_00058720(int param_1);
+
+extern static int data_50a60;
+
+config bool FINISH_ATTRACTIONS_EARLY;
+
+void FUN_00051018(int param_1){
+    FUN_000553e4(param_1);
+    FUN_00058720(param_1);
+    FUN_0005375c(param_1);
+    FUN_00052580(param_1);
+    FUN_00053068(param_1);
+    FUN_000557c0(param_1);
+    FUN_00057a5c(param_1);
+    FUN_00057fd8(param_1);
+    FUN_0005552c(param_1);
+    if(data_50a60 != 0){
+        data_50a60 = data_50a60 - 1;
+    }
+
+    // patched the early finish in the function here because it is called at the right place
+    // and we can avoid rewriting the whole EVENT function for now
+    if(FINISH_ATTRACTIONS_EARLY){
+        int value_1 = @syscall(0,0x15,1,param_1);
+        int state = @syscall(0,0x15,0x11,value_1);
+        if(state == 0x10003){
+            int attraction_info = @syscall(0,0x15,0x1e,value_1);
+            int current_score = @syscall(0,0x15,0x19,attraction_info,0);
+            int global_manager = get_module("GlobalManager");
+            int prisma_goal = @syscall(0,0x15,0x67,global_manager,10);
+            bool is_prisma_location_checked = @syscall(0,0x15,0x68,global_manager,10) != 0;
+            int ranking_index = @syscall(0,0x15,0x2c,value_1);
+            int pokemon_id = @syscall(0,0x15,0x58,global_manager,10,ranking_index);
+            int value_5a = @syscall(0,0x15,0x5a,global_manager,pokemon_id);
+            int bonus_goal = @syscall(0,0x15,0x6c,global_manager,value_5a);
+
+            // TODO: when the remove prisma attraction location config is in the patchfile make it also dependent on it
+            if(current_score > bonus_goal && (is_prisma_location_checked || current_score > prisma_goal)){
+                @syscall(0,0x15,0x12,value_1,0x10004);
+            }
+        }
+    }
+}

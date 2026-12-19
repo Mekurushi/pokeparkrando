@@ -148,6 +148,28 @@ impl<'a> PatcherView<'a> {
                         .weak(),
                 )
             });
+
+            ui.add_space(6.0);
+            let mut finish_attractions_early = updated_options.finish_attractions_early();
+            if ui
+                .add_enabled(
+                    local_options.enabled(),
+                    egui::Checkbox::new(&mut finish_attractions_early, "Finish Attractions early"),
+                )
+                .changed()
+            {
+                updated_options.set_finish_attractions_early(finish_attractions_early);
+                options_changed = true;
+            }
+            let _description = ui.indent("Finish Attractions early", |ui| {
+                ui.label(
+                    egui::RichText::new(
+                        "Finish Attractions as soon as the target goal is reached, without waiting for the time limit",
+                    )
+                    .weak(),
+                )
+            });
+
             if options_changed {
                 action = Some(PatcherAction::SetLocalOptions(updated_options));
             }
