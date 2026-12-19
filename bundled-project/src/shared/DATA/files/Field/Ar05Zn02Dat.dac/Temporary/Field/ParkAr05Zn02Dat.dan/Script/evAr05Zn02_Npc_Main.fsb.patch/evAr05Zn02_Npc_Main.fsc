@@ -520,7 +520,8 @@ void dusknoir_dialog(int param_1){
 }
 
 void darkrai_dialog(int param_1){
-    power_competition_dialog(param_1,0x182,0x149f,"52_00420","52_12340","52_12350","52_12370","52_12391","52_12380");
+    // TODO: proper texts once BMG support is available
+    power_competition_dialog(param_1,0x182,0x149f,"52_00411","52_12340","52_12350","52_12370","52_12391","52_12380");
 }
 
 config bool REMOVE_TRANSITION_CUTSCENES;

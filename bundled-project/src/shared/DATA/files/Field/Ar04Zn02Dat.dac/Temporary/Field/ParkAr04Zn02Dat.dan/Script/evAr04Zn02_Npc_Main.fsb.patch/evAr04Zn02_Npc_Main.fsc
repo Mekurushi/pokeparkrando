@@ -830,7 +830,8 @@ void ponyta2_dialog(int param_1){
 }
 
 void groudon_dialog(int param_1){
-    power_competition_dialog(param_1,0x120,0x1463,"42_00520","42_12340","42_12350","42_12370","42_12391","42_12380");
+    // TODO: proper texts once BMG support is available
+    power_competition_dialog(param_1,0x120,0x1463,"42_00510","42_12340","42_12350","42_12370","42_12391","42_12380");
 }
 
 void meditite_dialog(int param_1){
