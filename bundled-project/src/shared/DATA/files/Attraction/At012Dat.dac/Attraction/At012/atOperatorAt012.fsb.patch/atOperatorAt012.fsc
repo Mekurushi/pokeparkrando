@@ -1,0 +1,80 @@
+extern int get_module(string name);
+
+extern static int countdown;
+
+config bool FINISH_ATTRACTIONS_EARLY;
+
+void UPDATE(int caller){
+    int value_1 = @syscall(0,0x15,1,caller);
+    int attraction_info = @syscall(0,0x15,0x1e,value_1);
+    int state = @syscall(0,0x15,0x11,value_1);
+
+    if(state == 0x10002){
+        int state_time = @syscall(0,0x15,0x14,value_1);
+        if(state_time == 0x3c){
+            @syscall(0,0x15,10,attraction_info,3);
+        }
+        state_time = @syscall(0,0x15,0x14,value_1);
+        if(state_time > 0xef){
+            @syscall(0,0x15,0x12,value_1,0x10003);
+        }
+    }
+    else if(state == 0x10003){
+        if(FINISH_ATTRACTIONS_EARLY){
+            int current_score = @syscall(0,0x15,0x19,attraction_info,0);
+            int global_manager = get_module("GlobalManager");
+            int prisma_goal = @syscall(0,0x15,0x67,global_manager,11);
+            bool is_prisma_location_checked = @syscall(0,0x15,0x68,global_manager,11) != 0;
+            int ranking_index = @syscall(0,0x15,0x2c,value_1);
+            int pokemon_id = @syscall(0,0x15,0x58,global_manager,11,ranking_index);
+            int value_5a = @syscall(0,0x15,0x5a,global_manager,pokemon_id);
+            int bonus_goal = @syscall(0,0x15,0x6c,global_manager,value_5a);
+
+            // TODO: when the remove prisma attraction location config is in the patchfile make it also dependent on it
+            if(current_score > bonus_goal && (is_prisma_location_checked || current_score > prisma_goal)){
+                @syscall(0,0x15,0x12,value_1,0x10004);
+            }
+        }
+
+        countdown = countdown - 1;
+        int value_10 = @syscall(0,0x15,10,value_1,0);
+        value_10 = @syscall(0,0x15,7,value_10);
+        @syscall(0,0x15,4,attraction_info,countdown,value_10);
+        if(countdown < 1){
+            @syscall(0,0x15,0x12,value_1,0x10004);
+        }
+        else if((countdown / 0x3c) * 0x3c == countdown && countdown < 0x12d){
+            if(countdown == 300){
+                @syscall(0,0x15,0x26,attraction_info,1);
+            }
+            int value_1f = @syscall(0,0x15,0x1f,value_1);
+            @syscall(0,0x15,2,value_1f,0x90);
+        }
+    }
+    else if(state == 0x10004){
+        int state_time = @syscall(0,0x15,0x14,value_1);
+        if(state_time == 0x78){
+            @syscall(0,0x15,0x28,value_1,0x3c);
+        }
+        state_time = @syscall(0,0x15,0x14,value_1);
+        if(state_time > 0xb3){
+            @syscall(0,0x15,0x12,value_1,0x10005);
+        }
+    }
+    else if(state == 0x10005){
+        int state_time = @syscall(0,0x15,0x14,value_1);
+        if(state_time > 0x3b){
+            @syscall(0,0x15,0x20,value_1);
+            int value_37 = @syscall(0,0x15,0x37,value_1);
+            if(value_37 == 0){
+                @syscall(0,0x15,0x12,value_1,0x10006);
+            }
+        }
+    }
+    else if(state == 0x10006){
+        int state_time = @syscall(0,0x15,0x14,value_1);
+        if(state_time > 0x3d){
+            @syscall(0,0x15,0x19,value_1);
+        }
+    }
+}

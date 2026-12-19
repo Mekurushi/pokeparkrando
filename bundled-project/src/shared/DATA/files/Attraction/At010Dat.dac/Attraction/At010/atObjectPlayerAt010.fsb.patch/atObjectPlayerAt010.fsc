@@ -1,0 +1,103 @@
+extern int get_module(string name);
+extern void FUN_00050de4(int caller, int param_2, int param_3);
+extern void FUN_000512ac(int caller, string param_2, string param_3, int param_4);
+extern void FUN_00051544(int caller, int animation_id, int param_3);
+
+extern static int current_score;
+extern static int restart_score;
+extern static int[11] data_50ed0;
+extern static int data_50efc;
+extern static int data_50f20;
+extern static int data_52614;
+
+config bool FINISH_ATTRACTIONS_EARLY;
+
+void EVENT(int caller, int event_id, int[16]& event_data){
+    int value_1 = @syscall(0,0x15,1,caller);
+    int caller_accessor = @syscall(0,0x15,2,caller);
+    @syscall(0,0x15,9,caller_accessor);
+    @syscall(0,0x15,0xd,caller_accessor);
+    int value_1e = @syscall(0,0x15,0x1e,value_1);
+    @syscall(0,0x15,8,caller_accessor);
+    @syscall(0,0x15,4,caller);
+
+    if(event_id == 0x10001){
+        int state = event_data[0];
+        if(state == 0x10003){
+            @syscall(0,0x15,9,caller,1);
+            @syscall(0,0x15,6,value_1e,0,0);
+            @syscall(0,0x15,1,value_1e,1);
+        }
+        else if(state == 0x10004){
+            FUN_00051544(caller,0,10);
+            FUN_00050de4(caller,0x2da,0);
+            FUN_00050de4(caller,0x2db,0);
+            FUN_00050de4(caller,0x2dc,0);
+        }
+        else if(state == 0x10005){
+            int ranking_index = @syscall(0,0x15,0x2c,value_1);
+            FUN_000512ac(caller,"CameraResultPos","CameraResult",ranking_index);
+            @syscall(0,0x15,9,caller,6);
+        }
+    }
+    else if(event_id == 1){
+        int awarded_points = event_data[0];
+        current_score = current_score + awarded_points;
+        restart_score = restart_score + awarded_points;
+        if(current_score > 99999){
+            current_score = 99999;
+        }
+
+        int restart_score_limit = @syscall(0,0x15,0x23,value_1,"RestartParam",1);
+        if(restart_score > restart_score_limit){
+            restart_score = restart_score_limit;
+        }
+
+        @syscall(0,0x15,6,value_1e,current_score,0);
+        data_52614 = restart_score;
+        int data_index = 0;
+        while(data_index < 11){
+            @syscall(0,0x15,0x1b,value_1,data_50ed0[data_index],0xd,&data_52614);
+            data_index = data_index + 1;
+        }
+        @syscall(0,0x15,0x1b,value_1,3,0xd,&data_52614);
+        @syscall(0,0x15,0x1b,value_1,2,0xd,&data_52614);
+
+        if(FINISH_ATTRACTIONS_EARLY){
+            int global_manager = get_module("GlobalManager");
+            int prisma_goal = @syscall(0,0x15,0x67,global_manager,9);
+            bool is_prisma_location_checked = @syscall(0,0x15,0x68,global_manager,9) != 0;
+            int ranking_index = @syscall(0,0x15,0x2c,value_1);
+            int pokemon_id = @syscall(0,0x15,0x58,global_manager,9,ranking_index);
+            int value_5a = @syscall(0,0x15,0x5a,global_manager,pokemon_id);
+            int bonus_goal = @syscall(0,0x15,0x6c,global_manager,value_5a);
+
+            // TODO: when the remove prisma attraction location config is in the patchfile make it also dependent on it
+            if(current_score > bonus_goal && (is_prisma_location_checked || current_score > prisma_goal)){
+                @syscall(0,0x15,0x12,value_1,0x10004);
+            }
+        }
+    }
+    else if(event_id == 9){
+        data_50ed0[data_50efc] = event_data[data_50efc];
+        data_50efc = data_50efc + 1;
+    }
+    else if(event_id == 0xf){
+        restart_score = restart_score / 2;
+        data_50f20 = 0;
+        int data_index = 0;
+        while(data_index < 11){
+            @syscall(0,0x15,0x1b,value_1,data_50ed0[data_index],0xd,&data_52614);
+            data_index = data_index + 1;
+        }
+        @syscall(0,0x15,0x1b,value_1,3,0xd,&data_52614);
+        @syscall(0,0x15,0x1b,value_1,2,0xd,&data_52614);
+        @syscall(0,0x15,10,caller,0,0x14);
+        int value_0b = @syscall(0,0x15,0xb,value_1);
+        @syscall(0,0x15,0x1c,value_1,value_0b,0xc);
+        data_52614 = restart_score;
+    }
+    else if(event_id == 0x10){
+        @syscall(0,0x15,9,caller,1);
+    }
+}

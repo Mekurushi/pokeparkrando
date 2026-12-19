@@ -13,6 +13,69 @@ display-name = "PokePark Wii (NA)"
 display-name = "PokePark Wii (PAL)"
 
 [[games.R8AP01.source-mounts]]
+source = "DATA/files/Attraction/At002Dat.dac/Attraction/At002"
+targets = [
+    "DATA/files/Attraction/At002Dat_Fr.dac/Attraction/At002",
+    "DATA/files/Attraction/At002Dat_Ge.dac/Attraction/At002",
+    "DATA/files/Attraction/At002Dat_It.dac/Attraction/At002",
+    "DATA/files/Attraction/At002Dat_Sp.dac/Attraction/At002",
+]
+
+[[games.R8AP01.source-mounts]]
+source = "DATA/files/Attraction/At007Dat.dac/Attraction/At007"
+targets = [
+    "DATA/files/Attraction/At007Dat_Fr.dac/Attraction/At007",
+    "DATA/files/Attraction/At007Dat_Ge.dac/Attraction/At007",
+    "DATA/files/Attraction/At007Dat_It.dac/Attraction/At007",
+    "DATA/files/Attraction/At007Dat_Sp.dac/Attraction/At007",
+]
+
+[[games.R8AP01.source-mounts]]
+source = "DATA/files/Attraction/At010Dat.dac/Attraction/At010"
+targets = [
+    "DATA/files/Attraction/At010Dat_Fr.dac/Attraction/At010",
+    "DATA/files/Attraction/At010Dat_Ge.dac/Attraction/At010",
+    "DATA/files/Attraction/At010Dat_It.dac/Attraction/At010",
+    "DATA/files/Attraction/At010Dat_Sp.dac/Attraction/At010",
+]
+
+[[games.R8AP01.source-mounts]]
+source = "DATA/files/Attraction/At011Dat.dac/Attraction/At011"
+targets = [
+    "DATA/files/Attraction/At011Dat_Fr.dac/Attraction/At011",
+    "DATA/files/Attraction/At011Dat_Ge.dac/Attraction/At011",
+    "DATA/files/Attraction/At011Dat_It.dac/Attraction/At011",
+    "DATA/files/Attraction/At011Dat_Sp.dac/Attraction/At011",
+]
+
+[[games.R8AP01.source-mounts]]
+source = "DATA/files/Attraction/At012Dat.dac/Attraction/At012"
+targets = [
+    "DATA/files/Attraction/At012Dat_Fr.dac/Attraction/At012",
+    "DATA/files/Attraction/At012Dat_Ge.dac/Attraction/At012",
+    "DATA/files/Attraction/At012Dat_It.dac/Attraction/At012",
+    "DATA/files/Attraction/At012Dat_Sp.dac/Attraction/At012",
+]
+
+[[games.R8AP01.source-mounts]]
+source = "DATA/files/Attraction/At013Dat.dac/Attraction/At013"
+targets = [
+    "DATA/files/Attraction/At013Dat_Fr.dac/Attraction/At013",
+    "DATA/files/Attraction/At013Dat_Ge.dac/Attraction/At013",
+    "DATA/files/Attraction/At013Dat_It.dac/Attraction/At013",
+    "DATA/files/Attraction/At013Dat_Sp.dac/Attraction/At013",
+]
+
+[[games.R8AP01.source-mounts]]
+source = "DATA/files/Attraction/At015Dat.dac/Attraction/At015"
+targets = [
+    "DATA/files/Attraction/At015Dat_Fr.dac/Attraction/At015",
+    "DATA/files/Attraction/At015Dat_Ge.dac/Attraction/At015",
+    "DATA/files/Attraction/At015Dat_It.dac/Attraction/At015",
+    "DATA/files/Attraction/At015Dat_Sp.dac/Attraction/At015",
+]
+
+[[games.R8AP01.source-mounts]]
 source = "DATA/files/Archive/PrepareResidentDat.dac"
 targets = [
     "DATA/files/Archive/PrepareResidentDat_Fr.dac",

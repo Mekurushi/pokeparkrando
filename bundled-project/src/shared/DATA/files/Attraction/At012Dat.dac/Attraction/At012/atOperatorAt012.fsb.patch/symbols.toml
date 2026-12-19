@@ -1,0 +1,8 @@
+base_address = 0x50000
+
+[functions]
+get_module = 0x50044
+UPDATE = 0x50aec
+
+[data]
+countdown = 0x50400

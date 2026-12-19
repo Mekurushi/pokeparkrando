@@ -2,6 +2,7 @@
 pub(super) struct PatcherLocalOptions {
     remove_transition_cutscenes: bool,
     skip_unlock_scenes: bool,
+    finish_attractions_early: bool,
 }
 
 impl Default for PatcherLocalOptions {
@@ -9,6 +10,7 @@ impl Default for PatcherLocalOptions {
         Self {
             remove_transition_cutscenes: true,
             skip_unlock_scenes: false,
+            finish_attractions_early: true,
         }
     }
 }
@@ -30,9 +32,18 @@ impl PatcherLocalOptions {
         self.skip_unlock_scenes = value;
     }
 
+    pub(super) fn finish_attractions_early(&self) -> bool {
+        self.finish_attractions_early
+    }
+
+    pub(super) fn set_finish_attractions_early(&mut self, value: bool) {
+        self.finish_attractions_early = value;
+    }
+
     pub(super) fn additional_config(&self) -> pokeparkrando_core::AdditionalPatchConfig {
         pokeparkrando_core::AdditionalPatchConfig::new()
             .with_remove_transition_cutscenes(self.remove_transition_cutscenes)
             .with_skip_unlock_scenes(self.skip_unlock_scenes)
+            .with_finish_attractions_early(self.finish_attractions_early)
     }
 }

@@ -1357,5 +1357,9 @@ fn build_config() -> BuildConfig {
             "POKEPARK_ENTRANCE_MEADOW_ZONE_GATE_POSITION".into(),
             BuildConfigValue::Integer(0),
         ),
+        (
+            "FINISH_ATTRACTIONS_EARLY".into(),
+            BuildConfigValue::Boolean(true),
+        ),
     ])
 }

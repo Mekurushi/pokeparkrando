@@ -1,0 +1,11 @@
+base_address = 0x50000
+
+[functions]
+get_module = 0x50044
+FUN_0005009c = 0x5009c
+FUN_00050258 = 0x50258
+FUN_00050514 = 0x50514
+UPDATE = 0x5106c
+
+[data]
+data_50080 = 0x50080

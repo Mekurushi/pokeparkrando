@@ -24,6 +24,7 @@ pub enum PatchProgress {
 pub struct AdditionalPatchConfig {
     remove_transition_cutscenes: bool,
     skip_unlock_scenes: bool,
+    finish_attractions_early: bool,
 }
 
 impl Default for AdditionalPatchConfig {
@@ -31,6 +32,7 @@ impl Default for AdditionalPatchConfig {
         Self {
             remove_transition_cutscenes: true,
             skip_unlock_scenes: false,
+            finish_attractions_early: true,
         }
     }
 }
@@ -52,12 +54,22 @@ impl AdditionalPatchConfig {
         self
     }
 
+    #[must_use]
+    pub fn with_finish_attractions_early(mut self, enabled: bool) -> Self {
+        self.finish_attractions_early = enabled;
+        self
+    }
+
     pub fn skip_unlock_scenes(&self) -> bool {
         self.skip_unlock_scenes
     }
 
     pub fn remove_transition_cutscenes(&self) -> bool {
         self.remove_transition_cutscenes
+    }
+
+    pub fn finish_attractions_early(&self) -> bool {
+        self.finish_attractions_early
     }
 }
 
@@ -127,6 +139,10 @@ impl Patcher {
             (
                 "SKIP_UNLOCK_SCENES".to_owned(),
                 BuildConfigValue::Boolean(additional_config.skip_unlock_scenes()),
+            ),
+            (
+                "FINISH_ATTRACTIONS_EARLY".to_owned(),
+                BuildConfigValue::Boolean(additional_config.finish_attractions_early()),
             ),
             (
                 "PATCHER_VERSION_MAJOR".to_owned(),
